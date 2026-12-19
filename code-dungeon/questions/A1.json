@@ -1,0 +1,292 @@
+[
+ {
+  "id": "A1-m1",
+  "tier": "mob",
+  "kind": "ox",
+  "tags": [
+   "값 형식과 참조 형식"
+  ],
+  "q": "C#에서 struct는 값 형식이고, class는 참조 형식이다.",
+  "choices": [
+   "O",
+   "X"
+  ],
+  "answer": 0,
+  "explain": "struct 변수에는 값 자체가 들어 있고, class 변수에는 객체가 있는 곳을 가리키는 참조가 들어 있습니다."
+ },
+ {
+  "id": "A1-m2",
+  "tier": "mob",
+  "kind": "ox",
+  "tags": [
+   "값 형식과 참조 형식"
+  ],
+  "q": "class 변수 두 개에 같은 객체를 넣고 한쪽에서 필드를 바꾸면, 다른 쪽에서는 바뀐 값이 보이지 않는다.",
+  "choices": [
+   "O",
+   "X"
+  ],
+  "answer": 1,
+  "explain": "두 변수가 같은 객체 하나를 가리키므로, 한쪽에서 바꾼 값이 다른 쪽에서도 보입니다."
+ },
+ {
+  "id": "A1-m3",
+  "tier": "mob",
+  "kind": "choice",
+  "tags": [
+   "Unity의 struct"
+  ],
+  "q": "Unity의 Vector3는 어떤 형식인가?",
+  "choices": [
+   "struct",
+   "class",
+   "interface",
+   "enum"
+  ],
+  "answer": 0,
+  "notes": [
+   "Vector3는 struct라서 대입하면 값이 복사됩니다.",
+   "class였다면 대입해도 같은 벡터 하나를 가리켰을 것입니다.",
+   "interface는 해야 할 일의 목록만 정하는 형식입니다.",
+   "enum은 이름을 붙인 정수 목록입니다."
+  ],
+  "explain": "Vector3, Quaternion, Color처럼 작은 수학 값은 struct입니다."
+ },
+ {
+  "id": "A1-m4",
+  "tier": "mob",
+  "kind": "choice",
+  "tags": [
+   "null"
+  ],
+  "q": "참조 형식 변수에 null이 들어 있을 때, 그 변수의 필드를 읽으면 어떻게 되나?",
+  "choices": [
+   "0이 나온다",
+   "NullReferenceException이 난다",
+   "컴파일 오류가 난다",
+   "빈 문자열이 나온다"
+  ],
+  "answer": 1,
+  "notes": [
+   "null은 가리키는 객체가 없다는 뜻이라 읽을 값이 없습니다.",
+   "실행 중에 가리킬 객체가 없어서 예외가 납니다. Unity에서 가장 자주 보는 오류입니다.",
+   "컴파일러는 실행 중에 값이 null인지 대부분 알 수 없어서, 실행할 때 문제가 드러납니다.",
+   "문자열 필드라도 객체가 없으면 읽을 수 없습니다."
+  ],
+  "explain": "인스펙터에서 연결을 빠뜨린 필드가 null로 남아 이 오류가 나는 일이 많습니다.",
+  "story": "S09",
+  "storyFit": "similar"
+ },
+ {
+  "id": "A1-m5",
+  "tier": "mob",
+  "kind": "blank",
+  "tags": [
+   "값 형식과 참조 형식"
+  ],
+  "q": "int, float, bool, Vector3는 모두 ___ 형식이다.",
+  "choices": [
+   "값",
+   "참조",
+   "정적",
+   "추상"
+  ],
+  "answer": 0,
+  "notes": [
+   "모두 struct라서 값 형식입니다.",
+   "string, 배열, class 객체가 참조 형식입니다.",
+   "정적(static)은 형식의 종류가 아니라, 객체 없이 쓰는 멤버라는 표시입니다.",
+   "추상(abstract)은 직접 만들 수 없는 class라는 표시입니다."
+  ],
+  "explain": "C#의 기본 숫자와 bool은 struct이고, 그래서 값 형식입니다."
+ },
+ {
+  "id": "A1-m6",
+  "tier": "mob",
+  "kind": "choice",
+  "tags": [
+   "null"
+  ],
+  "q": "struct PlayerHp가 있을 때 아래 줄을 쓰면 어떻게 되나?",
+  "code": "PlayerHp playerHp = null;",
+  "choices": [
+   "playerHp에 null이 들어간다",
+   "컴파일 오류가 난다",
+   "실행 중에 예외가 난다",
+   "current가 0인 PlayerHp가 된다"
+  ],
+  "answer": 1,
+  "notes": [
+   "값 형식 변수에는 언제나 값이 들어 있어서 null을 넣을 수 없습니다.",
+   "값 형식에는 null을 넣을 수 없어서 컴파일러가 막습니다. null이 필요하면 PlayerHp?(Nullable)를 씁니다.",
+   "실행하기 전에 컴파일러가 먼저 막습니다.",
+   "기본값이 필요하면 default나 new PlayerHp()를 씁니다."
+  ],
+  "explain": "값 형식은 비어 있을 수 없습니다. 비어 있음을 나타내려면 Nullable(PlayerHp?)을 씁니다."
+ },
+ {
+  "id": "A1-m7",
+  "tier": "mob",
+  "kind": "ox",
+  "tags": [
+   "매개변수 전달"
+  ],
+  "q": "메서드에 class 객체를 넘기면 객체 전체가 복사되어 넘어간다.",
+  "choices": [
+   "O",
+   "X"
+  ],
+  "answer": 1,
+  "explain": "넘어가는 것은 객체를 가리키는 참조의 복사본입니다. 그래서 메서드 안에서 필드를 바꾸면 원래 객체가 바뀝니다."
+ },
+ {
+  "id": "A1-e1",
+  "tier": "elite",
+  "kind": "output",
+  "tags": [
+   "값 형식과 참조 형식"
+  ],
+  "q": "마지막 줄이 찍는 값은?",
+  "code": "struct PlayerHp { public int current; }\n\nPlayerHp original = new PlayerHp { current = 10 };\nPlayerHp copied = original;\ncopied.current = 5;\nDebug.Log(original.current);",
+  "choices": [
+   "10",
+   "5",
+   "오류"
+  ],
+  "answer": 0,
+  "explain": "struct는 대입할 때 값이 복사됩니다. copied는 original의 복사본이라 copied를 바꿔도 original은 10 그대로입니다. PlayerHp가 class였다면 5입니다."
+ },
+ {
+  "id": "A1-e2",
+  "tier": "elite",
+  "kind": "output",
+  "tags": [
+   "값 형식과 참조 형식"
+  ],
+  "q": "마지막 줄이 찍는 값은?",
+  "code": "class PlayerHp { public int current; }\n\nPlayerHp original = new PlayerHp { current = 10 };\nPlayerHp copied = original;\ncopied.current = 5;\nDebug.Log(original.current);",
+  "choices": [
+   "10",
+   "5",
+   "오류"
+  ],
+  "answer": 1,
+  "explain": "class는 대입할 때 참조가 복사됩니다. original과 copied가 같은 객체를 가리키므로 copied.current를 바꾸면 original.current도 5입니다."
+ },
+ {
+  "id": "A1-e3",
+  "tier": "elite",
+  "kind": "output",
+  "tags": [
+   "매개변수 전달"
+  ],
+  "q": "마지막 줄이 찍는 값은?",
+  "code": "struct PlayerHp { public int current; }\n\nvoid Heal(PlayerHp target) { target.current += 5; }\n\nPlayerHp playerHp = new PlayerHp { current = 10 };\nHeal(playerHp);\nDebug.Log(playerHp.current);",
+  "choices": [
+   "10",
+   "15",
+   "오류"
+  ],
+  "answer": 0,
+  "explain": "struct를 매개변수로 넘기면 복사본이 넘어갑니다. Heal은 복사본 target의 current만 15로 바꿉니다. 원본을 바꾸려면 ref PlayerHp target으로 받거나, 바꾼 값을 돌려받아 다시 넣습니다."
+ },
+ {
+  "id": "A1-b1",
+  "tier": "boss",
+  "kind": "bug",
+  "tags": [
+   "Unity의 struct"
+  ],
+  "q": "스페이스를 누르면 높이를 바꾸려는 코드가 컴파일되지 않습니다. 문제가 있는 줄을 고르세요.",
+  "code": "public class Jumper : MonoBehaviour {\n    [SerializeField] private float jumpHeight = 2f;\n    void Update() {\n        if (Input.GetKeyDown(KeyCode.Space)) {\n            Vector3 currentPosition = transform.position;\n            transform.position.y = jumpHeight;\n            Debug.Log(\"[Jumper] \" + currentPosition.y);\n        }\n    }\n}",
+  "answer": 5,
+  "lineNote": "이 줄은 문법에 맞습니다. 컴파일러가 막는 줄은 따로 있습니다.",
+  "reason": {
+   "q": "그 줄이 왜 문제인가요?",
+   "choices": [
+    "transform.position은 Vector3의 복사본을 돌려주는 속성이라, 그 복사본의 y를 바꿔도 위치가 바뀌지 않아 컴파일러가 막는다",
+    "Vector3는 읽기 전용 class라서 필드를 바꿀 수 없다",
+    "jumpHeight가 float이라 y에 넣을 수 없다",
+    "Update 안에서는 transform을 바꿀 수 없다"
+   ],
+   "answer": 0,
+   "notes": [
+    "맞습니다. 위치를 바꾸려면 currentPosition.y = jumpHeight; 로 지역 변수를 고친 뒤 transform.position = currentPosition; 으로 통째로 넣습니다.",
+    "Vector3는 struct이고, 지역 변수 currentPosition의 y는 바꿀 수 있습니다.",
+    "Vector3의 y도 float입니다.",
+    "Update에서 transform.position에 새 값을 넣는 것은 흔한 방법입니다."
+   ]
+  },
+  "explain": "C# 컴파일러는 이 줄에서 CS1612 오류를 냅니다. transform.position은 변수가 아니라 값을 돌려주는 속성(property)이기 때문입니다."
+ },
+ {
+  "id": "A1-e4",
+  "tier": "elite",
+  "kind": "output",
+  "tags": [
+   "정수 나눗셈"
+  ],
+  "q": "적이 회피할 방향을 다섯 번 고릅니다. 찍히는 각도를 순서대로 고르세요.",
+  "code": "for (int tryIndex = 0; tryIndex < 5; tryIndex++) {\n    int angle = 30 * (tryIndex % 2 == 0 ? tryIndex / 2 : -(tryIndex / 4 + 1));\n    Debug.Log(angle);\n}",
+  "choices": [
+   "0, -30, 30, -60, 60",
+   "0, -30, 30, -30, 60",
+   "0, 30, -30, 60, -60",
+   "0, -30, 30, -52.5, 60"
+  ],
+  "answer": 1,
+  "notes": [
+   "처음에 의도한 각도입니다. 하지만 tryIndex가 3일 때 3 / 4가 0이라 넷째 값이 -60이 되지 않습니다.",
+   "맞습니다. 홀수 차례(1과 3)에서 tryIndex / 4가 둘 다 0이라 -30이 두 번 나옵니다.",
+   "짝수 차례가 +, 홀수 차례가 -입니다. 부호가 반대입니다.",
+   "3 / 4를 0.75로 계산한 값입니다. int끼리 나누면 소수점 아래를 버려 0이 되고, angle도 int라 소수가 나올 수 없습니다."
+  ],
+  "explain": "C#에서 int끼리 나누면 소수점 아래를 버립니다. tryIndex가 3이면 -(3 / 4 + 1)이 -(0 + 1)이 되어 -30을 한 번 더 보고, -60은 한 번도 보지 않습니다.",
+  "story": "S04",
+  "storyFit": "same"
+ },
+ {
+  "id": "A1-b2",
+  "tier": "boss",
+  "kind": "hypo",
+  "tags": [
+   "가설 세우기"
+  ],
+  "q": "증상: VR 컨트롤러의 트리거를 당겨도 카드 팩이 열리지 않고, 콘솔에는 오류도 없습니다. 원인 후보 두 개를 고르세요.",
+  "choices": [
+   "팩 프리팹에 여는 스크립트가 빠져 있어서, 트리거를 받을 코드가 아예 없다",
+   "트리거 입력이 팩을 여는 함수까지 이어지지 않는다(이벤트 연결이 빠졌거나 다른 오브젝트에 연결됐다)",
+   "팩을 여는 함수 안에서 예외가 난다",
+   "팩 모델의 색이 너무 어둡다"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "notes": [
+   "빠진 스크립트(Missing Script)는 예외를 던지지 않아서, 오류 없이 아무 일도 일어나지 않을 수 있습니다.",
+   "입력은 들어오는데 함수가 불리지 않아도 오류 없이 조용합니다.",
+   "함수 안에서 예외가 나면 콘솔에 빨간 오류가 찍힙니다. 이번 증상과 맞지 않습니다.",
+   "색은 팩이 열리는지와 관계가 없습니다."
+  ],
+  "reason": {
+   "q": "두 후보를 가르기 위해 먼저 해 볼 일은?",
+   "choices": [
+    "실행 중에 팩 오브젝트를 골라 인스펙터에서 스크립트가 붙어 있는지 보고, 여는 함수 첫 줄에 로그를 찍는다",
+    "팩 모델을 새로 만든다",
+    "VR 기기를 다시 연결한다",
+    "로그 없이 프로젝트 전체를 다시 빌드한다"
+   ],
+   "answer": 0,
+   "notes": [
+    "인스펙터에 Missing 표시가 보이면 첫째 후보, 스크립트는 있는데 로그가 안 찍히면 둘째 후보입니다.",
+    "모델은 코드가 불리는지와 관계가 없습니다.",
+    "다른 입력이 잘 들어온다면 기기 문제부터 의심할 까닭이 없습니다.",
+    "원인을 모른 채 다시 빌드하면 같은 증상을 또 보게 됩니다."
+   ]
+  },
+  "explain": "오류 없이 아무 일도 일어나지 않으면, 코드가 아예 불리지 않았을 가능성부터 봅니다. Unity는 파일 이름과 클래스 이름이 다르면 스크립트를 붙이지 못하고, 그 스크립트는 프리팹에서 빠진 채로 남을 수 있습니다.",
+  "story": "S10",
+  "storyFit": "same"
+ }
+]

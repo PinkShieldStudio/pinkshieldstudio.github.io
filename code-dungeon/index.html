@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코드 던전</title>
+<meta name="description" content="C#과 Unity 기초를 하루 10분씩 익히는 도트 그림 퀴즈 던전입니다. PinkShield Study.">
+<link rel="icon" href="data:,"><!-- 공개 사이트에서 favicon.ico 404를 막습니다 -->
+<meta name="claude:search" content="코드 던전은 C#과 Unity 기초를 하루 10분씩 익히는 도트 그림 퀴즈 던전입니다. 분홍 머리 전사가 개념 몹 다섯, 코드 추적 정예 둘, 사고 보스 하나와 차례로 싸우고, 하트 세 개를 다 잃으면 처음부터 다시 합니다. 틀린 문제는 오답 상자에 모였다가 1일, 3일, 7일 뒤에 다시 나타납니다. 학습 퀴즈, 간격 반복 플래시카드, 로그라이크 퀴즈 게임과 비슷합니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/d2coding@1.3.2/d2coding-subset.css">
+<style>
+/* 던전은 밤 장면이라 밝게 · 어둡게 보기 모두 같은 색을 씁니다. 색은 PinkShield Studio 토큰에서 왔습니다 */
+:root{color-scheme:dark;--bg:#161B27;--panel:#232B3A;--panel2:#1c2331;--ink:#F4F5F7;--muted:#9AAEC2;--line:#5B7896;--pink:#E8479A;--deep:#C02F76;--slate:#5B7896;--good:#7fd4a8;--bad:#ff8a8a;
+  --pix:'Galmuri11','Pretendard',system-ui,sans-serif;--mono:'D2Coding',Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Pretendard',system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:4px}
+h1,h2,h3{margin:0;line-height:1.2}
+p{margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.pixel,.pixel img{image-rendering:pixelated;image-rendering:crisp-edges}
+
+header{border-bottom:2px solid var(--line);background:var(--panel2)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;min-height:64px;padding-block:8px}
+.logo{font:700 26px/1 var(--pix);color:var(--pink);letter-spacing:.02em}
+.logo small{display:block;font:400 13px/1.4 var(--pix);color:var(--muted);margin-top:4px;letter-spacing:0}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav button{font:400 15px/1 var(--pix);padding:12px 14px;border-radius:4px;color:var(--muted);min-height:44px}
+nav button[aria-current]{color:var(--ink);box-shadow:inset 0 -3px var(--pink)}
+nav .cnt{display:inline-block;min-width:22px;padding:2px 6px;margin-left:6px;border-radius:10px;background:var(--deep);color:var(--ink);font-size:12px}
+
+/* 무대: 전사와 마물이 마주 섭니다. 벽돌 · 바닥 · 촛불은 캔버스에 도트로 그리고, 한 칸은 전사 도트의 3배입니다 */
+.stage{position:relative;overflow:hidden;background:#11151f;border-bottom:2px solid var(--line)}
+#bg{position:absolute;left:0;top:0;pointer-events:none}
+.stage .field{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:12px;padding-top:8px;padding-bottom:10px;min-height:260px}
+.hero{width:188px}.hero canvas{display:block;width:100%;height:auto;aspect-ratio:94/114}
+.foe{display:flex;flex-direction:column;align-items:center;gap:8px}
+.foe{position:relative}.foe-body{display:block}
+.foe .name{font:400 14px/1.3 var(--pix);color:var(--muted);text-align:center}
+.foe.boss .name{color:var(--pink)}
+.mid{align-self:end;display:flex;flex-direction:column;align-items:center;gap:10px;padding-bottom:6px}
+.hearts{display:flex;gap:var(--cell,6px)}.hearts svg{width:calc(var(--cell,6px) * 7);height:calc(var(--cell,6px) * 6);overflow:visible}
+.floors{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;max-width:280px}
+.floors i{display:block;width:22px;height:10px;border-radius:2px;background:#2f3a4d;box-shadow:inset 0 0 0 1px var(--line)}
+.floors i.done{background:var(--slate)}.floors i.miss{background:var(--deep)}.floors i.now{background:var(--pink)}
+.floors i.boss{width:34px}
+.tier{font:400 14px/1.4 var(--pix);color:var(--muted)}
+/* 전투 연출: 몬스터 · 조각 · 꽃가루는 배경과 같은 칸의 캔버스(#actors)에 그리고, 칸 단위로만 움직입니다 */
+#actors{position:absolute;left:0;top:0;pointer-events:none;z-index:2}
+.stage>#bg,.stage>#actors,.stage>.field{transform:translateX(var(--shake,0px))}
+/* 위쪽 띠(횡스크롤 게임 UI): 왼쪽 분홍방패 하트, 가운데 층 진행, 오른쪽 적 이름 · 체력 */
+.hud{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:8px 16px;padding-top:10px;padding-bottom:2px}
+.hud-player{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.hud-dungeon{display:flex;flex-direction:column;align-items:center;gap:6px}
+.hud-enemy{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}
+.hud-name{font:400 14px/1.2 var(--pix);color:#F4F5F7;text-shadow:1px 1px 0 #0d1018,-1px -1px 0 #0d1018,1px -1px 0 #0d1018,-1px 1px 0 #0d1018}
+.hud-name small{font-size:12px;color:#ff8cc4;margin-left:4px}
+.hud-enemy.boss .hud-name{color:#ff8cc4}
+.hud .tier{text-shadow:1px 1px 0 #0d1018}
+.enemy-hp{display:flex;gap:calc(var(--cell,6px) * 2);padding:var(--cell,6px)}
+.enemy-hp i{display:block;width:calc(var(--cell,6px) * 9);height:calc(var(--cell,6px) * 2);background:#9AAEC2;box-shadow:0 0 0 var(--cell,6px) #0d1018,inset 0 calc(var(--cell,6px) * -1) 0 #5B7896}
+.enemy-hp i.empty{background:#0d1018;box-shadow:0 0 0 var(--cell,6px) #0d1018,inset 0 0 0 1px #5B7896}
+@media (max-width:560px){.hud{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hud-dungeon{grid-column:1/-1;grid-row:2}}
+.floors i.flash{background:#ffe3f1}
+.pop{position:absolute;left:50%;top:calc(var(--cell,6px) * -5);transform:translate(-50%,0);z-index:3;pointer-events:none;white-space:nowrap;
+  font:700 calc(var(--cell,6px) * 4)/1 var(--pix);color:#F4F5F7;
+  text-shadow:var(--cell,6px) 0 0 #0d1018,calc(var(--cell,6px) * -1) 0 0 #0d1018,0 var(--cell,6px) 0 #0d1018,0 calc(var(--cell,6px) * -1) 0 #0d1018,var(--cell,6px) var(--cell,6px) 0 #0d1018,calc(var(--cell,6px) * -1) var(--cell,6px) 0 #0d1018,var(--cell,6px) calc(var(--cell,6px) * -1) 0 #0d1018,calc(var(--cell,6px) * -1) calc(var(--cell,6px) * -1) 0 #0d1018}
+.pop.half{color:#ff8cc4}.pop.critical{color:#E8479A}
+.pop.talk{font-size:calc(var(--cell,6px) * 3);color:#0d1018;background:#F4F5F7;padding:calc(var(--cell,6px) * .5) var(--cell,6px);text-shadow:none;box-shadow:0 0 0 var(--cell,6px) #0d1018}
+.note-fly{position:fixed;z-index:50;background:#ffe3f1;pointer-events:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+nav .motion{font-size:13px;padding:10px 12px}
+nav .motion[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 0 0 2px var(--pink)}
+
+/* 문제 */
+main{padding:22px 0 56px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:6px;padding:20px}
+.qhead{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:12px;font-size:14px;color:var(--muted)}
+.tag{display:inline-block;padding:2px 8px;border-radius:3px;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line);font-size:13px}
+.tag.draft{box-shadow:inset 0 0 0 1px var(--deep);color:#ffc2df}
+.timer{margin-left:auto;font:400 15px/1 var(--pix);color:var(--ink)}
+.q{font-size:19px;line-height:1.6;font-weight:600}
+pre{margin:14px 0 0;padding:14px 16px;background:#11151f;border:1px solid var(--line);border-radius:4px;font:15px/1.65 var(--mono);color:#dfe7ef;overflow-x:auto;white-space:pre}
+.lines{margin:14px 0 0;background:#11151f;border:1px solid var(--line);border-radius:4px;overflow-x:auto}
+.lines button{display:flex;gap:14px;width:100%;text-align:left;padding:4px 14px;min-height:36px;align-items:center;font:15px/1.5 var(--mono);color:#dfe7ef;white-space:pre}
+.lines button span{color:var(--muted);min-width:1.6em;text-align:right;flex:none}
+.lines button:hover{background:#1f2735}
+.lines button.pick{background:#3a2233;box-shadow:inset 3px 0 var(--pink)}
+.lines button.right{background:#1d3a2f;box-shadow:inset 3px 0 var(--good)}
+.choices{display:grid;gap:10px;margin-top:16px}
+.choices.ox{grid-template-columns:1fr 1fr}
+.choices button{min-height:52px;padding:12px 16px;border-radius:4px;background:var(--panel2);box-shadow:inset 0 0 0 2px var(--line);text-align:left;font-size:16px;line-height:1.5}
+.choices.ox button{text-align:center;font:700 26px/1 var(--pix)}
+.choices button:hover:not(:disabled){box-shadow:inset 0 0 0 2px var(--pink)}
+.choices button.pick{box-shadow:inset 0 0 0 2px var(--pink);background:#3a2233}
+.choices button.right{box-shadow:inset 0 0 0 2px var(--good);background:#1d3a2f}
+.choices button.wrong{box-shadow:inset 0 0 0 2px var(--bad);background:#3d2026}
+.choices button:disabled{cursor:default}
+.choices code,.q code,.fb code{font-family:var(--mono);font-size:.95em}
+.seq{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;margin-top:16px;padding:8px;border:2px dashed var(--line);border-radius:4px}
+.seq span{padding:8px 12px;border-radius:4px;background:var(--deep);font:15px/1.4 var(--mono)}
+.seq em{color:var(--muted);font-style:normal;align-self:center;padding-left:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.btn{min-height:48px;padding:12px 22px;border-radius:4px;background:var(--pink);color:#161B27;font:700 16px/1.2 var(--pix)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.step{font:400 14px/1.4 var(--pix);color:var(--pink);margin-top:18px}
+.fb{margin-top:18px;padding:16px;border-radius:4px;background:var(--panel2);border-left:4px solid var(--good)}
+.fb.no{border-color:var(--bad)}.fb.half{border-color:#f0c36b}
+.fb h3{font:700 18px/1.3 var(--pix);margin-bottom:8px}
+.fb p+p{margin-top:8px}
+.fb ul{margin:10px 0 0;padding:0;list-style:none}
+.fb li{padding:6px 0;border-top:1px solid #2f3a4d;font-size:15px;color:var(--muted)}
+.fb li b{color:var(--ink);font-weight:600}
+.fb li.ok b{color:var(--good)}
+.src{font-size:14px;color:var(--muted);margin-top:10px}
+/* PinkShield 버그 기록 카드 */
+details.story{margin-top:14px;border:1px solid #3a4558;border-radius:4px;background:rgba(255,255,255,.03)}
+details.story summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-height:44px;padding:8px 12px;font-weight:600;list-style:none}
+details.story summary::-webkit-details-marker{display:none}
+details.story summary::before{content:'▸';color:var(--pink)}
+details.story[open] summary::before{content:'▾'}
+details.story .fit{color:var(--pink)}
+details.story .tag{font-size:12px;font-weight:400}
+details.story .story-body{padding:0 12px 12px}
+details.story .story-meta{font-size:14px;color:var(--muted)}
+details.story dl{margin:8px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:6px 12px;font-size:15px}
+details.story dt{color:var(--muted);font-weight:600}
+details.story dd{margin:0;color:var(--ink)}
+details.story .story-views{display:flex;gap:6px;margin-top:10px}
+details.story .story-views button{min-height:36px;padding:4px 12px;border-radius:4px;border:1px solid #3a4558;background:transparent;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}
+details.story .story-views button[aria-pressed="true"]{border-color:var(--pink);color:var(--ink)}
+details.story .story-scene{display:none;margin:10px 0 0;padding-left:18px;font-size:15px;color:var(--ink)}
+details.story .story-scene li{margin:4px 0}
+details.story.detailed .story-scene{display:block}
+@media (max-width:480px){details.story dl{grid-template-columns:1fr;gap:2px}details.story dd{margin-bottom:6px}}
+.row.sos{margin-top:22px;padding-top:14px;border-top:1px dashed #2f3a4d}.sosnote{font-size:14px;color:var(--muted)}
+
+/* 첫 화면 */
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.intro h1{font:700 34px/1.2 var(--pix);color:var(--ink)}
+.intro .lede{margin-top:12px;color:var(--muted);font-size:17px}
+.rules{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.rules li{display:flex;gap:10px;font-size:15px}
+.rules b{font:400 14px/1.6 var(--pix);color:var(--pink);min-width:5.5em;flex:none}
+.units{display:grid;gap:14px}
+.unit{background:var(--panel);border:2px solid var(--line);border-radius:6px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+.unit h2{font:700 20px/1.3 var(--pix)}
+.unit h2 small{font:400 14px var(--pix);color:var(--muted);margin-right:8px}
+.unit .stars{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--muted)}
+.unit .stars b{color:var(--pink);font:400 14px var(--pix);letter-spacing:1px}
+.unit .meta{font-size:14px;color:var(--muted)}
+.unit .btn{grid-row:1/3;grid-column:2}
+.opts{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:18px;font-size:15px;color:var(--muted)}
+.opts label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.opts input{width:20px;height:20px;accent-color:var(--pink)}
+.due{margin-top:18px;padding:14px 16px;border-radius:4px;background:#2b1f2c;border:1px solid var(--deep);font-size:15px}
+.note{margin-top:28px;font-size:14px;color:var(--muted)}
+
+/* 정산 · 오답 상자 · 문제 보기 */
+.result h2{font:700 28px/1.2 var(--pix)}
+.result .sub{color:var(--muted);margin-top:8px}
+.bars{margin-top:18px;display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px}
+.bar .track{height:12px;background:#2f3a4d;border-radius:2px;overflow:hidden}
+.bar .track i{display:block;height:100%;background:var(--pink)}
+.bar b{font:400 15px var(--pix);color:var(--pink);letter-spacing:1px}
+.list{margin:16px 0 0;padding:0;list-style:none}
+.list li{padding:14px 0;border-top:1px solid #2f3a4d;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}
+.list .t{font-size:15px}
+.list .m{font-size:13px;color:var(--muted)}
+.list .r{text-align:right;font-size:14px;color:var(--muted)}
+.filter{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.filter button{min-height:40px;padding:8px 14px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font:400 14px var(--pix)}
+.filter button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 0 0 2px var(--pink)}
+details.qv{border-top:1px solid #2f3a4d;padding:12px 0}
+details.qv summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;min-height:36px}
+details.qv summary .tag{font-size:12px}
+details.qv .body{margin-top:10px;font-size:15px}
+details.qv .body ol{margin:10px 0 0;padding-left:22px}
+details.qv .body li{margin:4px 0}
+details.qv .body li.ok{color:var(--good)}
+footer{border-top:1px solid #2f3a4d;padding:22px 0 40px;font-size:14px;color:var(--muted)}
+
+@media (max-width:760px){
+  .intro{grid-template-columns:minmax(0,1fr)}
+  .stage .field{min-height:200px;gap:6px}
+  .hero{width:141px}
+  .floors{max-width:150px}.floors i{width:14px}.floors i.boss{width:22px}
+  .q{font-size:17px}
+}
+@media (max-width:420px){.stage .field{grid-template-columns:auto minmax(0,1fr) auto}.hero{width:94px}.foe .name{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo">코드 던전<small>PinkShield Study · 하루 10분 한 판</small></div>
+  <nav aria-label="메뉴">
+    <button data-go="home" aria-current="page">던전</button>
+    <button data-go="box">오답 상자<span class="cnt" id="boxCnt" hidden></span></button>
+    <button data-go="list" hidden>문제 보기</button><!-- 정답을 모두 보여 주는 검토용 탭: 건우 아티팩트(claude 환경)에서만 보입니다 -->
+    <button class="motion" id="motionToggle" aria-pressed="false">동작 줄이기 · 끔</button>
+  </nav>
+</div></header>
+
+<section class="stage" aria-label="전투 장면">
+  <canvas id="bg" class="pixel" aria-hidden="true"></canvas>
+  <canvas id="actors" class="pixel" aria-hidden="true"></canvas>
+  <p class="sr-only" id="stageLive" aria-live="polite"></p>
+  <div class="wrap hud">
+    <div class="hud-player"><span class="hud-name">분홍방패 <small>HP</small></span><div class="hearts" id="hearts" aria-label="하트"></div></div>
+    <div class="hud-dungeon"><div class="tier" id="tier">던전 입구</div><div class="floors" id="floors" aria-label="층 진행"></div></div>
+    <div class="hud-enemy" id="hudEnemy"><span class="hud-name" id="foeName"></span><div class="enemy-hp" id="enemyHp" aria-label="적 체력"></div></div>
+  </div>
+  <div class="wrap field">
+    <div class="hero pixel" id="hero"><canvas id="heroCanvas" width="94" height="114" role="img" aria-label="분홍 머리 전사 분홍방패가 칼과 분홍 방패를 든 도트 그림"></canvas></div>
+    <div class="gap"></div>
+    <div class="foe" id="foe"></div>
+  </div>
+</section>
+
+<main><div class="wrap" id="view"></div></main>
+<footer><div class="wrap">문제는 모두 AI가 쓴 검토 전 초안입니다. 몹과 정예 문제는 건우가 검토해 고치고, 보스 문제는 단원을 마친 뒤 건우가 직접 고쳐 씁니다. <span id="saveNote">기록은 이 기기의 브라우저에만 남습니다.</span></div></footer>
+
+<script>
+{
+const UNITS = [
+  { id: 'A1', part: 'A. C# 기초', name: '값과 참조', boss: '복사본의 그림자' },
+  { id: 'A2', part: 'A. C# 기초', name: '컬렉션과 반복', boss: '목록을 갉는 벌레' },
+  { id: 'A3', part: 'A. C# 기초', name: 'Unity 실행 순서', boss: '늦게 쓰러지는 기사' }
+];
+const TIER = { review: '다시 나타난 몹 · 오답 복습', mob: '일반 몹 · 개념', elite: '정예 · 코드 추적', boss: '보스 · 사고' };
+const KIND = { ox: 'OX', choice: '4지선다', blank: '빈칸', output: '출력 예측', order: '실행 순서', bug: '버그 찾기', design: '설계 고르기', hypo: '가설 세우기' };
+const GAP = [1, 3, 7]; // 오답 상자: 틀리면 1일 뒤, 맞히면 3일 뒤, 7일 뒤, 세 번 이어서 맞히면 졸업
+const MOB_SEC = 20;
+const Q = {}; let loaded = false;
+const STORIES = {}; // 내가 만난 버그 이야기 (questions/stories.json)
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+if (window.claude?.use) $('nav [data-go="list"]').hidden = false; // 공개 사이트에서는 「문제 보기」를 숨깁니다
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const md = s => esc(s); // 문제 글은 그대로 보여 줍니다
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const starStr = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+
+// ---------- 저장: 계정(db)이 있으면 계정에, 없으면 이 기기에 ----------
+const KEY = 'codeDungeon.v1';
+let save = { v: 1, updatedAt: 0, stars: {}, box: {}, runs: [], settings: { timer: false, reduceMotion: null } };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) save = Object.assign(save, s); } catch {}
+let dbRef = null, writing = false, again = false;
+function persist() {
+  save.updatedAt = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(save)); } catch {}
+  if (dbRef) push();
+}
+async function push() {
+  if (writing) { again = true; return; }
+  writing = true;
+  try { await dbRef.set(JSON.parse(JSON.stringify(save))); } catch {}
+  writing = false;
+  if (again) { again = false; push(); }
+}
+(async () => {
+  try {
+    if (!window.claude?.use) return;
+    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    if (!db || !user) return;
+    const id = await user.id(); if (!id) return;
+    const ref = db.doc('data/users/' + id + '/codedungeon');
+    const snap = await ref.get();
+    dbRef = ref;
+    const saveNote = $('#saveNote'); if (saveNote) saveNote.textContent = '기록은 이 계정에 저장되고, 저장할 수 없을 때는 이 기기에만 남습니다.'; // 계정 저장이 될 때만(공개 사이트에서는 기기 저장)
+    if (snap.exists) {
+      const remote = snap.data();
+      if (remote && remote.v === 1 && (remote.updatedAt || 0) > (save.updatedAt || 0)) {
+        save = Object.assign({ v: 1, updatedAt: 0, stars: {}, box: {}, runs: [], settings: { timer: false, reduceMotion: null } }, JSON.parse(JSON.stringify(remote)));
+        try { localStorage.setItem(KEY, JSON.stringify(save)); } catch {}
+        if (!run) render();
+      } else if ((save.updatedAt || 0) > (remote?.updatedAt || 0)) push();
+    } else if (!snap.metadata?.fromCache && save.updatedAt) push();
+  } catch {}
+})();
+
+// ---------- 문제 불러오기 ----------
+async function loadQuestions() {
+  await Promise.all(UNITS.map(async u => {
+    try { const r = await fetch('questions/' + u.id + '.json'); const list = await r.json(); list.forEach(q => { q.unit = u.id; Q[q.id] = q; }); } catch {}
+  }), (async () => {
+    try { const response = await fetch('questions/stories.json'); const storyList = await response.json(); storyList.forEach(storyItem => { STORIES[storyItem.id] = storyItem; }); } catch {}
+  })());
+  loaded = true;
+}
+
+// ---------- 오답 상자 ----------
+const dueList = () => Object.entries(save.box).filter(([id, b]) => Q[id] && b.due <= today()).sort((a, b) => a[1].due < b[1].due ? -1 : 1).map(([id]) => id);
+function boxMark(id, correct, wasReview) {
+  const b = save.box[id];
+  if (!correct) { save.box[id] = { due: addDays(GAP[0]), streak: 0, miss: (b?.miss || 0) + 1 }; return; }
+  if (!wasReview || !b) return;
+  const s = b.streak + 1;
+  if (s >= 3) delete save.box[id];
+  else save.box[id] = { ...b, streak: s, due: addDays(GAP[s]) };
+}
+
+// ---------- 문제 변형: 답을 외워서 풀지 못하게, 판마다 보기 순서를 섞고 숫자 문제는 값을 새로 뽑습니다 ----------
+// 「문제 보기」 화면과 오답 상자 목록은 JSON의 기본값(Q)을 그대로 보여 주고, 한 판 안에서는 run.runQuestions의 사본만 씁니다
+const randomInteger = (minimum, maximum) => minimum + Math.floor(Math.random() * (maximum - minimum + 1));
+const randomFrom = list => list[Math.floor(Math.random() * list.length)];
+function distinctIntegers(count, minimum, maximum) {
+  const picked = [];
+  while (picked.length < count) { const value = randomInteger(minimum, maximum); if (!picked.includes(value)) picked.push(value); }
+  return picked;
+}
+// 숫자 뒤 조사를 읽는 소리에 맞춥니다(끝자리 0·1·3·6·7·8은 받침이 있음, 1·7·8은 ㄹ 받침이라 「로」)
+function particleAfterNumber(numberText, particle) {
+  const lastDigit = numberText[numberText.length - 1], hasFinalSound = '013678'.includes(lastDigit);
+  if (particle === '으로' || particle === '로') return hasFinalSound && !'178'.includes(lastDigit) ? '으로' : '로';
+  const pairs = { 을: ['을', '를'], 를: ['을', '를'], 이: ['이', '가'], 가: ['이', '가'], 은: ['은', '는'], 는: ['은', '는'] };
+  return pairs[particle][hasFinalSound ? 0 : 1];
+}
+// 글 속 숫자 덩어리(예: 10, -30의 30, 52.5)를 통째로 찾아, 표에 있는 기본 숫자만 새 값으로 바꿉니다. 0.75처럼 표에 없는 숫자는 그대로 둡니다
+const replaceNumbers = (text, numberMap) => String(text).replace(/(\d+(?:\.\d+)?)(으로|로|을|를|이|가|은|는)?/g, (wholeText, numberText, particle) => {
+  if (!Object.prototype.hasOwnProperty.call(numberMap, numberText)) return wholeText;
+  const newNumberText = String(numberMap[numberText]);
+  return newNumberText + (particle ? particleAfterNumber(newNumberText, particle) : '');
+});
+// 숫자 문제 7개: 기본 숫자 → 이번 판 숫자 표. 정답과 오답 보기(흔한 실수에서 나온 값)는 아래 계산식에서 나옵니다
+const NUMBER_VARIANTS = {
+  // struct 대입: 원본은 처음 값 그대로(정답), 복사본에 넣은 값(class로 착각한 실수)
+  'A1-e1': () => { const [startHp, changedHp] = distinctIntegers(2, 3, 40); return { numberMap: { 10: startHp, 5: changedHp } }; },
+  // class 대입: 같은 객체라 바꾼 값(정답), 처음 값(struct로 착각한 실수)
+  'A1-e2': () => { const [startHp, changedHp] = distinctIntegers(2, 3, 40); return { numberMap: { 10: startHp, 5: changedHp } }; },
+  // struct 매개변수: 원본은 그대로(정답), 처음 값 + 회복량(참조로 넘어간다고 착각한 실수)
+  'A1-e3': () => { const startHp = randomInteger(5, 40), healAmount = randomInteger(2, 15); return { numberMap: { 10: startHp, 5: healAmount, 15: startHp + healAmount } }; },
+  // 정수 나눗셈: 넷째 값은 -각도 한 번 더(정답), 의도한 -2배, 0.75로 나눈 -1.75배
+  'A1-e4': () => { const angleStep = randomFrom([10, 15, 20, 25, 35, 40, 45]); return { numberMap: { 30: angleStep, 60: angleStep * 2, '52.5': angleStep * 1.75 } }; },
+  // 도는 중에 지우기: 짝수 둘 + 홀수 하나. 둘째 짝수를 건너뜀(정답), 홀수만(의도), 그대로(안 지워짐)
+  'A2-e1': () => { const [firstEven, secondEven] = distinctIntegers(2, 1, 10).map(half => half * 2), oddNumber = randomInteger(0, 9) * 2 + 1;
+    return { numberMap: { 2: firstEven, 4: secondEven, 5: oddNumber }, codeScope: /\{[^}]*\}/ }; }, // 코드에서는 목록 초기값만 바꿉니다(% 2는 그대로)
+  // Dictionary 대입: 개수 1, 나중 값(정답), 처음 값(덮어쓰지 않는다고 착각한 실수)
+  'A2-e2': () => { const [firstHealth, secondHealth] = distinctIntegers(2, 1, 20).map(step => step * 5); return { numberMap: { 10: firstHealth, 20: secondHealth } }; },
+  // 배열 대입: 같은 배열이라 바꾼 값(정답), 처음 값(복사된다고 착각한 실수)
+  'A2-e3': () => { const [firstScore, secondScore, thirdScore, changedScore] = distinctIntegers(4, 1, 20); return { numberMap: { 1: firstScore, 2: secondScore, 3: thirdScore, 9: changedScore } }; }
+};
+// 보기 순서를 섞고, 정답 번호와 보기별 설명도 같은 순서로 옮깁니다. 여러 정답(가설)은 기본 순서를 지켜 해설의 「첫째·둘째 후보」와 맞춥니다
+function reorderChoices(part) {
+  const newOrder = shuffle(part.choices.map((choice, index) => index)); // newOrder[새 자리] = 기본 번호
+  const positionOf = baseIndex => newOrder.indexOf(baseIndex);
+  return { ...part, choices: newOrder.map(baseIndex => part.choices[baseIndex]), notes: part.notes && newOrder.map(baseIndex => part.notes[baseIndex]),
+    answer: Array.isArray(part.answer) ? part.answer.map(positionOf) : positionOf(part.answer), choiceOrder: newOrder };
+}
+// 실행 순서 카드: 섞은 결과가 정답 순서와 같으면 다시 섞습니다
+function shuffledCards(items) {
+  if (items.length < 2) return [...items];
+  let cards = shuffle(items);
+  while (cards.join('|') === items.join('|')) cards = shuffle(items);
+  return cards;
+}
+// 이번 판에 나올 문제 사본을 만듭니다(Q는 바꾸지 않습니다)
+function makeRunQuestion(baseQuestion) {
+  let question = { ...baseQuestion };
+  const numberVariant = NUMBER_VARIANTS[question.id];
+  if (numberVariant && question.choices) {
+    const { numberMap, codeScope } = numberVariant();
+    const changed = { ...question,
+      code: codeScope ? question.code.replace(codeScope, codePart => replaceNumbers(codePart, numberMap)) : replaceNumbers(question.code, numberMap),
+      choices: question.choices.map(choice => replaceNumbers(choice, numberMap)),
+      notes: question.notes && question.notes.map(note => replaceNumbers(note, numberMap)),
+      explain: question.explain && replaceNumbers(question.explain, numberMap),
+      numberMap };
+    if (new Set(changed.choices).size === changed.choices.length) question = changed; // 보기가 겹치면 이번 판은 기본값으로 둡니다
+  }
+  if (question.kind === 'order') question.cards = shuffledCards(question.items);
+  else if (question.choices && question.kind !== 'ox') question = reorderChoices(question); // OX는 O/X 순서 그대로
+  if (question.reason) question.reason = reorderChoices(question.reason);
+  return question;
+}
+
+// ---------- 한 판 ----------
+let run = null, timerId = null;
+function startRun(unitId) {
+  const pool = Object.values(Q).filter(q => q.unit === unitId);
+  const pick = (tier, n) => shuffle(pool.filter(q => q.tier === tier)).slice(0, n).map(q => q.id);
+  const mobs = pick('mob', 5), elites = pick('elite', 2), boss = pick('boss', 1);
+  const today_ = new Set([...mobs, ...elites, ...boss]);
+  const reviews = dueList().filter(id => !today_.has(id)).slice(0, 3);
+  run = {
+    unit: unitId, hearts: 3, i: 0, left: MOB_SEC, phase: 'ask', sel: null, seq: [], step: 1, hit: null,
+    floors: [...reviews.map(id => ({ id, kind: 'review' })), ...mobs.map(id => ({ id, kind: 'mob' })), ...elites.map(id => ({ id, kind: 'elite' })), ...boss.map(id => ({ id, kind: 'boss' }))],
+    log: [], dead: false
+  };
+  run.runQuestions = Object.fromEntries(run.floors.map(floorItem => [floorItem.id, makeRunQuestion(Q[floorItem.id])]));
+  resetStageMotion(); render();
+}
+const floor = () => run.floors[run.i];
+const cur = () => { // 이번 판 문제 사본(없으면 지금 만듭니다)
+  const floorId = floor().id;
+  run.runQuestions = run.runQuestions || {};
+  return run.runQuestions[floorId] || (run.runQuestions[floorId] = makeRunQuestion(Q[floorId]));
+};
+
+function stopTimer() { clearInterval(timerId); timerId = null; }
+function startTimer() {
+  stopTimer();
+  if (!save.settings.timer) return;
+  const k = floor().kind; if (k !== 'mob' && k !== 'review') return;
+  run.left = MOB_SEC;
+  timerId = setInterval(() => {
+    run.left--; const t = $('#timer'); if (t) t.textContent = run.left + '초';
+    if (run.left <= 5) drawActors(performance.now()); // 남은 5초: 몬스터가 앞으로 기울고 땀
+    if (run.left <= 0) { stopTimer(); judge(null, true); }
+  }, 1000);
+}
+
+function isRight(q, sel) {
+  if (q.kind === 'order') return sel.join('|') === q.items.join('|');
+  if (q.kind === 'hypo') return sel.length === 2 && [...sel].sort().join() === [...q.answer].sort().join();
+  return sel === q.answer;
+}
+// 답을 냅니다. 보스는 답이 맞으면 이유 단계로 넘어갑니다
+function judge(sel, timeout) {
+  const q = cur(), f = floor();
+  stopTimer();
+  if (q.tier === 'boss' && run.step === 1) {
+    if (!timeout && isRight(q, sel)) { run.ans = sel; run.step = 2; run.sel = null; render(); return; }
+    finish(q, f, { right: false, half: false, sel, timeout });
+    return;
+  }
+  if (q.tier === 'boss' && run.step === 2) {
+    const crit = sel === q.reason.answer;
+    finish(q, f, { right: crit, half: !crit, sel: run.ans, rsel: sel });
+    return;
+  }
+  finish(q, f, { right: !timeout && isRight(q, sel), half: false, sel, timeout });
+}
+function finish(q, f, r) {
+  run.phase = 'feedback'; run.r = r;
+  const full = r.right, lost = !r.right && !r.half && !r.sos; // SOS는 하트를 잃지 않고 오답으로만 넣습니다
+  run.log.push({ id: q.id, kind: f.kind, right: full, half: r.half, sos: !!r.sos });
+  boxMark(q.id, full, f.kind === 'review');
+  if (lost) run.hearts--;
+  run.hit = lost ? 'hurt' : 'hit';
+  if (run.hearts <= 0) run.dead = true;
+  persist();
+  playAnswerScene(q, f, r, lost); // 연출은 기다리지 않고, 피드백 카드는 바로 뜹니다
+  render();
+}
+function next() {
+  finishMotion(); // 「다음」을 누르면 연출은 마지막 장으로 건너뜁니다
+  if (run.dead || run.i >= run.floors.length - 1) { settle(); return; }
+  run.i++; run.left = MOB_SEC; run.phase = 'ask'; run.sel = null; run.seq = []; run.step = 1; run.r = null; run.hit = null;
+  stageMotion.hero.restFrame = HERO_FRAME.idle; stageMotion.hero.drawnKey = '';
+  render();
+}
+function settle() {
+  const per = {};
+  run.log.forEach(l => (Q[l.id]?.tags || []).forEach(t => { const p = per[t] || (per[t] = { got: 0, all: 0 }); p.all++; p.got += l.right ? 1 : l.half ? .5 : 0; }));
+  const stars = {};
+  Object.entries(per).forEach(([t, p]) => { const r = p.got / p.all; stars[t] = r === 1 ? 3 : r >= .66 ? 2 : r > 0 ? 1 : 0; save.stars[t] = Math.max(save.stars[t] || 0, stars[t]); });
+  const right = run.log.filter(l => l.right).length;
+  save.runs.unshift({ date: today(), unit: run.unit, clear: !run.dead, right, total: run.floors.length, crit: run.log.some(l => l.kind === 'boss' && l.right) });
+  save.runs = save.runs.slice(0, 60);
+  persist();
+  run = { done: true, unit: run.unit, dead: run.dead, per, stars, log: run.log, total: run.floors.length, floors: run.floors, hearts: run.hearts };
+  render();
+  if (!run.dead) playClearScene();
+}
+
+// ---------- 전투 연출 (설계: 「코드 던전 전투 피드백 설계안」) ----------
+// 무대 위 그림은 모두 배경과 같은 칸(분홍방패 도트 3개)으로 그리고, 색은 아래 8색만 씁니다
+const STAGE_PALETTE = { outline: '#0d1018', slate: '#5B7896', lightSlate: '#9AAEC2', white: '#F4F5F7', pink: '#E8479A', lightPink: '#ff8cc4', palePink: '#ffe3f1', deepPink: '#C02F76' };
+// 칸 지도 글자: k 윤곽, b 몸, d 몸 그늘, h 몸 밝은 쪽, t 흰색(이·눈 반짝·칼날), p 분홍, P 밝은 분홍, q 연분홍, r 진분홍
+const LIGHT_MONSTER_COLORS = { k: STAGE_PALETTE.outline, b: STAGE_PALETTE.lightSlate, d: STAGE_PALETTE.slate, h: STAGE_PALETTE.white, t: STAGE_PALETTE.white, p: STAGE_PALETTE.pink, P: STAGE_PALETTE.lightPink, q: STAGE_PALETTE.palePink, r: STAGE_PALETTE.deepPink };
+const DARK_MONSTER_COLORS = { ...LIGHT_MONSTER_COLORS, b: STAGE_PALETTE.slate, d: STAGE_PALETTE.slate, h: STAGE_PALETTE.lightSlate };
+
+// 분홍방패 스프라이트 시트: 한 칸 94×114도트를 가로로 10칸. Gemini 그림이 오면 같은 칸에 넣기만 하면 됩니다
+const HERO_SHEET_FILE = 'hero-sheet.png';
+const HERO_CELL_WIDTH = 94, HERO_CELL_HEIGHT = 114;
+const HERO_FRAME = { idle: 0, swordDown: 1, shieldBlock: 2, shieldShine: 3, counterReady: 4, slash: 5, hurt: 6, kneel: 7, fallen: 8, victory: 9 };
+// 장면별 프레임 표: [칸 번호, 길이(ms), 흰 번쩍 여부]
+const HERO_SCENES = {
+  attack: [[HERO_FRAME.swordDown, 80], [HERO_FRAME.shieldBlock, 150], [HERO_FRAME.shieldShine, 180], [HERO_FRAME.counterReady, 90], [HERO_FRAME.slash, 220], [HERO_FRAME.slash, 160]],
+  critical: [[HERO_FRAME.swordDown, 80], [HERO_FRAME.shieldBlock, 120], [HERO_FRAME.shieldShine, 140], [HERO_FRAME.counterReady, 80], [HERO_FRAME.slash, 260], [HERO_FRAME.slash, 220]],
+  block: [[HERO_FRAME.shieldBlock, 150], [HERO_FRAME.shieldShine, 180], [HERO_FRAME.shieldShine, 120]],
+  hurt: [[HERO_FRAME.hurt, 80, true], [HERO_FRAME.hurt, 220], [HERO_FRAME.hurt, 400]],
+  defeat: [[HERO_FRAME.hurt, 80, true], [HERO_FRAME.hurt, 300], [HERO_FRAME.kneel, 350], [HERO_FRAME.fallen, 350]]
+};
+
+// 몬스터: 코딩 버그 생물 (디지몬 다마고치처럼 굵은 실루엣 · 큰 눈 · 1칸 윤곽, 캐릭터 모양은 따라 그리지 않음)
+// 칸 지도는 tools/gen_monsters.py로 만들었고, 모두 왼쪽(분홍방패 쪽)을 봅니다
+const BUG_MAP = [
+  '....pk.........kp...',
+  '......k.kkkk..k.....',
+  '......kkhhbdkk......',
+  '.....khhbbbbbdk.....',
+  '....khtkbbbbtkdk....',
+  '....kbkkbbbbkkdk....',
+  '....kbkkbbbbkkdk....',
+  '...khbbbbbbbbbbdk...',
+  '..khbbbbbkkbbbbbdk..',
+  '.khbbbbbbbdbbbbbbdk.',
+  '.kbbbbbbbbdbbbbbbdk.',
+  '.kbbbbbbbbdbbbbbbdk.',
+  '.kdbbbbbbbdbbbbbbdk.',
+  '..kdbbbbbbdbbbbbdk..',
+  '...kdddbbbdbbdddk...',
+  '....kkkddddddkkk....',
+  '..k...kkkkkkk.k...k.'
+];
+const GHOST_MAP = [
+  '......kkkk......',
+  '....kkhhbdkk....',
+  '...khhbbbbbdk...',
+  '..khbbbbbbbbdk..',
+  '.khbbbbbbbbbbdk.',
+  '.kbbkkkbbkkkbdk.',
+  '.kbbkbkbbkbkbdk.',
+  'kdbbkkkbbkkkbbdk',
+  '.kbbbbbbbbbbbdk.',
+  '.kbbbbbbbbbbbdk.',
+  '.kbbbbbkkbbbbdk.',
+  '.kbbbbbkkbbbbdk.',
+  '.kbbbbbpppbbbdk.',
+  '.kbbbbpbbppbbdk.',
+  '.kbbbbpppbpbbdk.',
+  '.kbbbbbpppbbbdk.',
+  '.kbbddbbddbbddk.',
+  '.kddkkddkkddkk..',
+  '..kk..kk..kk....',
+  '................'
+];
+const SNAKE_MAP = [
+  '..........kkkkkk........',
+  '........kkhhbbbdkk......',
+  '...kkkkkhhbbbbbbbdkk....',
+  '.kkhhhhhbbbbbbbbbbbdk...',
+  'khhbbbbbbbdbbbbbdbbbdk..',
+  'kbbtkbbtkbbdddddbbbbdk..',
+  'kbbkkbbkkbbkkkkkdbbbbdk.',
+  'kbbbbbbbbbbk....kdbbbdk.',
+  'kbbbbbdbbbbk.....kbbdbdk',
+  'kdkkkkkbbddk.....kbbbbdk',
+  '.pkbbbbbdkd......kbbbbdk',
+  'p.kbbbbbk........kbbbbdk',
+  '..kbbbbbk........kbbbbdk',
+  '..kdbbbbk........kbbbbdk',
+  '...kbbdbhk......kbbbddk.',
+  '...kdbbbbhkkkkkkbbbbbdk.',
+  '....kbbbbbhhbbbbbbbbdk..',
+  '....kdbbbbbbbbbbbbbbdk..',
+  '.....kddbbdbbbbbdbddk...',
+  '......kkddbbbbbbddkk....',
+  '........kkddddddkk......',
+  '..........kkkkkk........'
+];
+const SHADOW_MAP = [
+  '.......k...........k......',
+  '......khk.kkkkkk..kdk.....',
+  '......kdkkhhhbbdkkkdk.....',
+  '.......khhbbbbbbbdkk......',
+  '......khbbbbbbbbbbdk......',
+  '.....khbbbbbbbbbbbbdk.....',
+  '.....kbbbbbbbbbbbbbdk.....',
+  '....khbbbbbbbbbbbbbbdk....',
+  '....kbbbbtkbbbbtkbbbdk....',
+  '....kbbbbkpbbbbkpbbbdk....',
+  '...khbbbbbbbbbbbbbbbbdk...',
+  '...kbbbbbbbbbbbbbbbbbdk...',
+  '...kbbbbbbbkkkkkbbbbbdk...',
+  '...kbbbbbbbbbbbbbbbbbdk...',
+  '..khbbbbbbbbbbbbbbbbbbdk..',
+  '..kbbbbbbbpppppbbbbbbbdk..',
+  '.khbbbbbbbpbbbpbbbbbbbbdk.',
+  '.kbbbbbbbbpbPPPPPbbbbbbdk.',
+  '.kbbbbbbbbppPbbbPbbbbbbdk.',
+  '.kdbbbbbbbbbPbbbPbbbbbbdk.',
+  '..kbbbbbbbbbPPPPPbbbbbdk..',
+  '..kdbbbbbbbbbbbbbbbbbbdk..',
+  '...kbbbbbbbbbbbbbbbbbdk...',
+  '...kbbdbbbbbbbbbbbbdbdk...',
+  '...kbbkdbbbbbbbbbbdkbdk...',
+  '...kddkkddddddddddkkddk...',
+  '....kk..kkkkkkkkkk..kk....',
+  '..........................'
+];
+const WORM_MAP = [
+  '..p.......p.................',
+  '...k.....k..................',
+  '....kkkkk...................',
+  '..kkhhhhkk..................',
+  '.khhbbbbhhk.................',
+  '.kbbbbbbbbk.................',
+  'khbtkbbtkbhk................',
+  'kbbkkbbkkbbk................',
+  'kbbbbbbbbbbk......kk........',
+  'kdbbbbbbbbbhkkkkkkbdkk......',
+  '.kbbbbbbbbbbhbbbbbbbbdkk....',
+  '.kttkbbbbbbbbbbbbbbbbbbdkk..',
+  '..kkbbbbbbbbbbbbbbbbbbbbbdk.',
+  '...kbbbbbbbbbbbbbbbbbbbbbdk.',
+  '...kddbbbbbbbbbbbbbbbbbbbbdk',
+  '....kkddddbbbbbbbbbbbbbbbbdk',
+  '......kkkkddkdbbdkddkbbbbdk.',
+  '..........kkkkddkkkkddbbddk.',
+  '..............kk....kkddkk..',
+  '......................kk....',
+  '............................',
+  '............................'
+];
+const KNIGHT_MAP = [
+  '..........kppk..........',
+  '........kkhbbdkk........',
+  '.......khhbbbbbdk.......',
+  '......khbbbbbbbbdk......',
+  '.....khbbbbbbbbbbdk.....',
+  '.....kbbbbbbbbbbbdk.....',
+  '.....kbkkpkkkkpkkdk.....',
+  '.....kbkktkkkktkkdk.....',
+  '.....kdbbbbbbbbbbdk.....',
+  '......kdbbbbbbbbdk......',
+  '......kkbbbbbbbdkk......',
+  '.....khhbbbbbbbbbdk.....',
+  '..kkkkbbbbbbbbbbbdkkkk..',
+  '.khhhhbbbbppppbbbbbbbdk.',
+  '.kbbbbbbbbbppbbbbbbbbdk.',
+  '.kbbbbbbbbbkkbbbbbbbbdk.',
+  '.kbbbbbbbbbppbbbbbbbbdk.',
+  '.kbbbbbbbbppppbbbbbbbdk.',
+  '.kddddbbbbbbbbbbbbddddk.',
+  '..kkkkbbbbbbbbbbbdkkkk..',
+  '.....kdbbbbbbbbbbdk.....',
+  '......kbbbbddbbbdk......',
+  '......kbbbbkkbbbdk......',
+  '......kbbbbkkbbbdk......',
+  '......kbbbbkkbbbdk......',
+  '......kddddkkddddk......',
+  '.......kkkk..kkkk.......',
+  '........................'
+];
+const WORM_BEADS = [[23, 14], [19, 12], [15, 13], [11, 12], [7, 11]];
+const PATCH_ON_SHELL = [[12, 10, 'q'], [13, 10, 'P'], [14, 10, 'P'], [15, 10, 'q'], [12, 11, 'q'], [13, 11, 'q'], [14, 11, 'q'], [15, 11, 'q']]; // 반창고
+const SWORD_MAP = ['.k.', 'ktk', 'ktk', 'ktk', 'ktk', 'ktk', 'ktk', 'kpk', 'kdk', '.k.'];
+const HOURGLASS_MAP = ['kkkkk', 'ktttk', '.kpk.', '..k..', '.kpk.', 'kpppk', 'kkkkk'];
+const SWEAT_MAP = ['.t', 'th', 'kh'];
+
+// eyes: [칸, 줄, 폭, 높이] 맞으면 위 줄은 eyeFill로 덮고 아래 줄은 감은 눈 선 · weapon 자리: idle 평소, raised 치켜듦, strike 휘두름
+const MONSTER_SPECS = {
+  bug: { name: '버그', description: '더듬이 끝이 분홍인 둥근 딱정벌레 버그', map: BUG_MAP, colors: LIGHT_MONSTER_COLORS, eyes: [[6, 4, 2, 3], [12, 4, 2, 3]], breathRow: 8, pushCells: 2, lungeCells: 10, sweat: [2, 2] },
+  patchedBug: { name: '반창고 버그', description: '등딱지에 반창고를 붙인 버그', map: BUG_MAP, patch: PATCH_ON_SHELL, colors: LIGHT_MONSTER_COLORS, eyes: [[6, 4, 2, 3], [12, 4, 2, 3]], breathRow: 8, pushCells: 2, lungeCells: 10, sweat: [2, 2], greeting: '또 왔다' },
+  nullGhost: { name: '널 유령', description: '눈이 텅 빈 고리이고 배에 빈 집합 표시가 있는 유령', map: GHOST_MAP, colors: LIGHT_MONSTER_COLORS, eyes: [[4, 5, 3, 3], [9, 5, 3, 3]], breathRow: 19, pushCells: 2, lungeCells: 10, sweat: [1, 3] },
+  loopSnake: { name: '무한 루프 뱀', description: '제 꼬리를 물고 고리가 된 뱀', map: SNAKE_MAP, colors: LIGHT_MONSTER_COLORS, eyes: [[3, 5], [7, 5]], breathRow: 21, pushCells: 1, lungeCells: 7, sweat: [1, 1] },
+  bossA1: { name: '그림자', description: '가슴에 겹친 네모 표시가 있는 어두운 그림자 덩어리', map: SHADOW_MAP, colors: DARK_MONSTER_COLORS, eyes: [[9, 8], [15, 8]], breathRow: 24, pushCells: 1, lungeCells: 6, sweat: [5, 4], isBoss: true },
+  bossA2: { name: '벌레', description: '마디 다섯 개에 흰 번호 칸이 붙은 애벌레', map: WORM_MAP, colors: LIGHT_MONSTER_COLORS, eyes: [[3, 6], [7, 6]], breathRow: 18, pushCells: 1, lungeCells: 6, sweat: [1, 3], isBoss: true, beads: WORM_BEADS },
+  bossA3: { name: '기사', description: '가슴에 모래시계가 그려진 투구 쓴 딱정벌레 기사', map: KNIGHT_MAP, colors: LIGHT_MONSTER_COLORS, eyes: [[9, 6, 1, 2], [14, 6, 1, 2]], eyeFill: 'k', breathRow: 21, pushCells: 1, lungeCells: 6, sweat: [5, 2], isBoss: true,
+    weapon: { map: SWORD_MAP, idle: [2, 9], raised: [3, 5], strike: [-6, 16] } }
+};
+const POSE_MARGIN = 12; // 칸 지도 둘레 여백(칸). 휘두른 무기가 몸 밖으로 나가도 잘리지 않게
+const poseCache = new Map();
+
+function rotateCounterClockwise(map) {
+  const width = map[0].length, height = map.length, rows = [];
+  for (let row = 0; row < width; row++) { let line = ''; for (let column = 0; column < height; column++) line += map[column][width - 1 - row]; rows.push(line); }
+  return rows;
+}
+function stampCells(grid, map, originColumn, originRow) {
+  map.forEach((line, row) => [...line].forEach((letter, column) => {
+    if (letter === '.') return;
+    const gridRow = grid[originRow + row + POSE_MARGIN];
+    if (gridRow && originColumn + column + POSE_MARGIN >= 0 && originColumn + column + POSE_MARGIN < gridRow.length) gridRow[originColumn + column + POSE_MARGIN] = letter;
+  }));
+}
+// 한 줄을 지우고 그 위를 아래로 내려 숨쉬기 · 납작해지기를 만듭니다
+function sinkRows(lines, atRow, count) {
+  const result = lines.map(line => [...line]);
+  for (let step = 0; step < count; step++) { result.splice(atRow, 1); result.unshift([...'.'.repeat(result[0].length)]); }
+  return result.map(letters => letters.join(''));
+}
+function stretchRows(lines, atRow) { const result = [...lines]; result.splice(atRow, 0, lines[atRow]); result.shift(); return result; }
+function squashToHeight(lines, ratio) {
+  const height = lines.length, keep = Math.max(2, Math.round(height * ratio)), result = [];
+  for (let row = 0; row < height - keep; row++) result.push('.'.repeat(lines[0].length));
+  for (let row = 0; row < keep; row++) result.push(lines[Math.min(height - 1, Math.floor(row * height / keep))]);
+  return result;
+}
+// pose: idle, breathe, squash, windup, lunge, hurt, flat1, flat2, nervous1, nervous2 · options: flash, unit, beadsLeft, half
+function buildPose(specKey, pose, options = {}) {
+  const cacheKey = [specKey, pose, options.flash ? 1 : 0, options.unit || '', options.beadsLeft ?? '', options.half || ''].join('|');
+  if (poseCache.has(cacheKey)) return poseCache.get(cacheKey);
+  const spec = MONSTER_SPECS[specKey];
+  let lines = [...spec.map];
+  if (spec.patch) { lines = lines.map(line => [...line]); spec.patch.forEach(([column, row, letter]) => { lines[row][column] = letter; }); lines = lines.map(letters => letters.join('')); }
+  const hurtLike = pose === 'hurt' || pose === 'flat1' || pose === 'flat2';
+  if (hurtLike) {
+    if (spec.foldedEars) lines = lines.map((line, row) => spec.foldedEars[row] || line);
+    lines = lines.map(line => [...line]);
+    spec.eyes.forEach(([column, row, width = 2, height = 2]) => {
+      for (let offset = 0; offset < width; offset++) {
+        for (let line = 0; line < height - 1; line++) lines[row + line][column + offset] = spec.eyeFill || 'b';
+        lines[row + height - 1][column + offset] = 'k';
+      }
+    });
+    lines = lines.map(letters => letters.join(''));
+  }
+  let sink = 0;
+  if (pose === 'breathe') sink = 1;
+  if (pose === 'squash' || (pose === 'windup' && !spec.weapon)) sink = 2;
+  if (sink) lines = sinkRows(lines, spec.breathRow, sink);
+  if (pose === 'lunge' && !spec.weapon) lines = stretchRows(lines, spec.breathRow);
+  if (pose === 'flat1') lines = squashToHeight(lines, 0.6);
+  if (pose === 'flat2') lines = squashToHeight(lines, 0.3);
+  const width = lines[0].length + POSE_MARGIN * 2, height = lines.length + POSE_MARGIN * 2;
+  const grid = Array.from({ length: height }, () => Array(width).fill('.'));
+  const flat = pose === 'flat1' || pose === 'flat2';
+  const weaponSpot = spec.weapon && !flat ? spec.weapon[pose === 'windup' ? 'raised' : pose === 'lunge' ? 'strike' : 'idle'] : null;
+  const weaponMap = spec.weapon ? (pose === 'lunge' ? rotateCounterClockwise(spec.weapon.map) : spec.weapon.map) : null;
+  const shiftFor = row => (sink && row < spec.breathRow ? sink : 0);
+  if (weaponSpot && spec.weapon.layer === 'back') stampCells(grid, weaponMap, weaponSpot[0], weaponSpot[1] + shiftFor(weaponSpot[1]));
+  stampCells(grid, lines, 0, 0);
+  if (spec.beads && !flat) spec.beads.slice(0, options.beadsLeft ?? spec.beads.length).forEach(([column, row]) => stampCells(grid, ['tt'], column, row + shiftFor(row)));
+  if (weaponSpot && spec.weapon.layer !== 'back') stampCells(grid, weaponMap, weaponSpot[0], weaponSpot[1] + shiftFor(weaponSpot[1]));
+  if (pose === 'nervous1' || pose === 'nervous2') stampCells(grid, SWEAT_MAP, spec.sweat[0], spec.sweat[1] + (pose === 'nervous2' ? 1 : 0));
+  if (options.half) { // A1 보스가 둘로 갈라질 때 반쪽만 남깁니다
+    const middle = POSE_MARGIN + Math.floor(spec.map[0].length / 2);
+    grid.forEach(row => row.forEach((letter, column) => { if (options.half === 'left' ? column >= middle : column < middle) row[column] = '.'; }));
+  }
+  const canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height;
+  const context = canvas.getContext('2d');
+  if (context) grid.forEach((row, rowIndex) => row.forEach((letter, column) => {
+    if (letter === '.') return;
+    context.fillStyle = options.flash && letter !== 'k' ? STAGE_PALETTE.white : spec.colors[letter];
+    context.fillRect(column, rowIndex, 1, 1);
+  }));
+  const built = { canvas, grid };
+  poseCache.set(cacheKey, built);
+  return built;
+}
+
+// ---------- 연출 상태 ----------
+const stageMotion = {
+  hero: { clip: null, startedAt: 0, restFrame: HERO_FRAME.idle, drawnKey: '' },
+  monster: { specKey: 'bug', unit: 'A1', clip: null, startedAt: 0, gone: false, beadsLeft: null },
+  effects: [], pendingActions: [], frameRequest: 0, ambientTick: 0,
+  darkLevel: 0, bannerGlow: false, heartOverride: {}, floorFlashIndex: -1, shake: 0, domEffects: [], flashTimes: []
+};
+const heroSheet = new Image();
+heroSheet.onload = () => { stageMotion.hero.drawnKey = ''; drawHero(performance.now()); };
+heroSheet.src = HERO_SHEET_FILE;
+
+function prefersReducedMotion() {
+  if (save.settings.reduceMotion === true || save.settings.reduceMotion === false) return save.settings.reduceMotion;
+  return !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+}
+// 번쩍임은 1초에 3번을 넘지 않게 합니다 (WCAG 2.3.1)
+function allowFlash(atTime) {
+  if (prefersReducedMotion()) return false;
+  stageMotion.flashTimes = stageMotion.flashTimes.filter(time => atTime - time < 1000);
+  if (stageMotion.flashTimes.length >= 3) return false;
+  stageMotion.flashTimes.push(atTime); return true;
+}
+// 장면 하나: steps는 { duration, ... } 목록. 동작 줄이기에서는 마지막 장 하나만 같은 시간 동안 보여 줍니다
+function makeClip(steps, options = {}) {
+  let list = steps.map(step => ({ ...step }));
+  if (prefersReducedMotion()) {
+    const total = list.reduce((sum, step) => sum + step.duration, 0), last = list[list.length - 1];
+    list = [{ ...last, duration: total, flash: false, offsetX: 0, offsetY: 0, split: 0 }];
+  }
+  return { steps: list, total: list.reduce((sum, step) => sum + step.duration, 0), ...options };
+}
+function heroClip(sceneName, options = {}) {
+  return makeClip(HERO_SCENES[sceneName].map(([frame, duration, flash]) => ({ frame, duration, flash: !!flash })), options);
+}
+function stepAt(clip, elapsed) {
+  let passed = 0;
+  for (const step of clip.steps) { passed += step.duration; if (elapsed < passed) return step; }
+  return null;
+}
+function playHero(clip, atTime) {
+  clip.steps.forEach((step, index) => { if (step.flash && !allowFlash(atTime + clip.steps.slice(0, index).reduce((sum, item) => sum + item.duration, 0))) step.flash = false; });
+  stageMotion.hero.clip = clip; stageMotion.hero.startedAt = atTime;
+}
+function playMonster(clip, atTime) {
+  clip.steps.forEach((step, index) => { if (step.flash && !allowFlash(atTime + clip.steps.slice(0, index).reduce((sum, item) => sum + item.duration, 0))) step.flash = false; });
+  stageMotion.monster.clip = clip; stageMotion.monster.startedAt = atTime;
+}
+function schedule(delay, action) { stageMotion.pendingActions.push({ runAt: performance.now() + delay, action }); }
+function addEffect(duration, draw) { if (!prefersReducedMotion()) stageMotion.effects.push({ startedAt: performance.now(), duration, draw }); }
+
+// 「다음」을 누르면 남은 연출을 모두 마지막 장으로 건너뜁니다
+function finishMotion() {
+  let guard = 0;
+  while (stageMotion.pendingActions.length && guard++ < 200) {
+    stageMotion.pendingActions.sort((first, second) => first.runAt - second.runAt);
+    stageMotion.pendingActions.shift().action();
+  }
+  const hero = stageMotion.hero, monster = stageMotion.monster;
+  if (hero.clip) { if (hero.clip.endFrame != null) hero.restFrame = hero.clip.endFrame; hero.clip = null; }
+  if (monster.clip) { if (monster.clip.endGone) monster.gone = true; monster.clip = null; }
+  stageMotion.effects = []; stageMotion.enemyHpOverride = null; stageMotion.shake = 0; stageMotion.bannerGlow = false; stageMotion.floorFlashIndex = -1; stageMotion.heartOverride = {};
+  stageMotion.domEffects.forEach(element => element.remove()); stageMotion.domEffects = [];
+  cancelAnimationFrame(stageMotion.frameRequest); stageMotion.frameRequest = 0;
+  applyShake(); drawHero(performance.now()); drawActors(performance.now());
+}
+function ensureLoop() { if (!stageMotion.frameRequest && !document.hidden) stageMotion.frameRequest = requestAnimationFrame(motionFrame); }
+function motionFrame(now) {
+  stageMotion.frameRequest = 0;
+  stageMotion.pendingActions.sort((first, second) => first.runAt - second.runAt);
+  while (stageMotion.pendingActions.length && stageMotion.pendingActions[0].runAt <= now) stageMotion.pendingActions.shift().action();
+  const hero = stageMotion.hero, monster = stageMotion.monster;
+  if (hero.clip && now - hero.startedAt >= hero.clip.total) { if (hero.clip.endFrame != null) hero.restFrame = hero.clip.endFrame; hero.clip = null; }
+  if (monster.clip && now - monster.startedAt >= monster.clip.total) { if (monster.clip.endGone) monster.gone = true; monster.clip = null; }
+  stageMotion.effects = stageMotion.effects.filter(effect => now - effect.startedAt < effect.duration);
+  drawHero(now); drawActors(now); applyShake();
+  if (stageMotion.pendingActions.length || hero.clip || monster.clip || stageMotion.effects.length) ensureLoop();
+  else { drawStageLayers(); }
+}
+
+// ---------- 그리기 ----------
+function stageCell() { return 3 * U(); }
+function drawHero(now) {
+  const canvas = $('#heroCanvas'); if (!canvas) return;
+  const hero = stageMotion.hero, step = hero.clip ? stepAt(hero.clip, now - hero.startedAt) : null;
+  const frame = step ? step.frame : hero.restFrame, flash = !!step?.flash;
+  const key = frame + (flash ? 'f' : '') + (heroSheet.complete ? 'l' : '');
+  if (key === hero.drawnKey) return;
+  hero.drawnKey = key;
+  const context = canvas.getContext('2d'); if (!context || !heroSheet.complete || !heroSheet.naturalWidth) return;
+  context.clearRect(0, 0, HERO_CELL_WIDTH, HERO_CELL_HEIGHT);
+  context.globalCompositeOperation = 'source-over';
+  context.drawImage(heroSheet, frame * HERO_CELL_WIDTH, 0, HERO_CELL_WIDTH, HERO_CELL_HEIGHT, 0, 0, HERO_CELL_WIDTH, HERO_CELL_HEIGHT);
+  if (flash) { context.globalCompositeOperation = 'source-atop'; context.fillStyle = STAGE_PALETTE.white; context.fillRect(0, 0, HERO_CELL_WIDTH, HERO_CELL_HEIGHT); context.globalCompositeOperation = 'source-over'; }
+}
+// 몬스터 자리(칸 좌표): 화면의 빈 자리 상자를 배경 칸에 맞춰 반올림합니다
+function monsterOrigin() {
+  const body = $('#foeBody'), stage = $('.stage'); if (!body || !stage) return null;
+  const cell = stageCell(), bodyBox = body.getBoundingClientRect(), stageBox = stage.getBoundingClientRect();
+  return { column: Math.round((bodyBox.left - stageBox.left) / cell), row: Math.round((bodyBox.top - stageBox.top) / cell), cell };
+}
+function ambientPose() {
+  const nervous = run && !run.done && run.phase === 'ask' && timerId && run.left <= 5;
+  if (prefersReducedMotion()) return nervous ? 'nervous1' : 'idle';
+  if (nervous) return stageMotion.ambientTick % 2 ? 'nervous2' : 'nervous1';
+  return Math.floor(stageMotion.ambientTick / 2) % 2 ? 'breathe' : 'idle';
+}
+function drawActors(now) {
+  const canvas = $('#actors'); if (!canvas) return;
+  const context = canvas.getContext('2d'); if (!context) return;
+  context.clearRect(0, 0, canvas.width, canvas.height);
+  const origin = monsterOrigin(), monster = stageMotion.monster;
+  if (origin && monster.specKey) {
+    const step = monster.clip ? stepAt(monster.clip, now - monster.startedAt) : null;
+    const visible = step ? step.pose !== 'gone' : !monster.gone;
+    if (visible) {
+      const pose = step ? step.pose : ambientPose();
+      const leanX = !step && (pose === 'nervous1' || pose === 'nervous2') ? -1 : 0;
+      const options = { flash: !!step?.flash, unit: monster.unit, beadsLeft: step?.beadsLeft ?? monster.beadsLeft ?? undefined };
+      const baseColumn = origin.column - POSE_MARGIN + (step?.offsetX || 0) + leanX, baseRow = origin.row - POSE_MARGIN + (step?.offsetY || 0);
+      if (step?.split) {
+        context.drawImage(buildPose(monster.specKey, pose, { ...options, half: 'left' }).canvas, baseColumn - step.split, baseRow);
+        context.drawImage(buildPose(monster.specKey, pose, { ...options, half: 'right' }).canvas, baseColumn + step.split, baseRow);
+      } else context.drawImage(buildPose(monster.specKey, pose, options).canvas, baseColumn, baseRow);
+    }
+  }
+  stageMotion.effects.forEach(effect => effect.draw(context, now - effect.startedAt, origin));
+}
+function paintMap(context, map, colors, column, row) {
+  map.forEach((line, lineIndex) => [...line].forEach((letter, letterIndex) => { if (letter !== '.') { context.fillStyle = colors[letter]; context.fillRect(column + letterIndex, row + lineIndex, 1, 1); } }));
+}
+function applyShake() { const stage = $('.stage'); if (stage) stage.style.setProperty('--shake', stageMotion.shake + 'px'); }
+function drawStageLayers() { drawBg(); renderHearts(); renderFloors(); }
+
+// ---------- 효과 ----------
+function monsterSize() { const map = MONSTER_SPECS[stageMotion.monster.specKey]?.map; return map ? { width: map[0].length, height: map.length } : { width: 20, height: 16 }; }
+// 처치: 도트 조각 6~8개가 칸 단위로 튀었다가 사라집니다
+function burstFragments(extraOffsetX = 0) {
+  const size = monsterSize(), colors = MONSTER_SPECS[stageMotion.monster.specKey].colors;
+  const directions = [[-3, -2], [-1, -3], [1, -3], [3, -2], [-3, 0], [3, 0], [-2, 1], [2, 1]];
+  addEffect(300, (context, elapsed, origin) => {
+    if (!origin) return;
+    const stepIndex = Math.min(2, Math.floor(elapsed / 100)), centerColumn = origin.column + Math.floor(size.width / 2) + extraOffsetX, centerRow = origin.row + size.height - 4;
+    directions.forEach(([moveColumn, moveRow], index) => {
+      if (stepIndex === 2 && index % 2) return; // 마지막 장은 조각 절반만
+      const distance = stepIndex + 1, column = centerColumn + moveColumn * distance, row = centerRow + moveRow * distance + stepIndex * stepIndex;
+      context.fillStyle = colors.k; context.fillRect(column - 1, row - 1, 4, 4);
+      context.fillStyle = index % 3 === 0 ? colors.h : index % 3 === 1 ? colors.b : colors.d; context.fillRect(column, row, 2, 2);
+    });
+  });
+}
+function flyingWeapon() {
+  const spec = MONSTER_SPECS[stageMotion.monster.specKey]; if (!spec.weapon) return;
+  addEffect(300, (context, elapsed, origin) => {
+    if (!origin) return;
+    const stepIndex = Math.min(2, Math.floor(elapsed / 100)), path = [[2, -4], [5, -7], [8, -6]];
+    paintMap(context, spec.weapon.map, spec.colors, origin.column + spec.weapon.idle[0] + path[stepIndex][0], origin.row + spec.weapon.idle[1] + path[stepIndex][1]);
+  });
+}
+function fallingBead(column, row) {
+  addEffect(300, (context, elapsed, origin) => {
+    if (!origin) return;
+    const stepIndex = Math.min(2, Math.floor(elapsed / 100));
+    context.fillStyle = STAGE_PALETTE.white; context.fillRect(origin.column + column - stepIndex, origin.row + row + [2, 5, 9][stepIndex], 1, 1);
+  });
+}
+function hourglassMark(duration) {
+  addEffect(duration, (context, elapsed, origin) => { if (origin) paintMap(context, HOURGLASS_MAP, LIGHT_MONSTER_COLORS, origin.column + Math.floor(monsterSize().width / 2) - 2, origin.row - 9); });
+}
+// 치명타: 화면 분홍 번쩍 1장(4칸에 1칸만 찍어 약하게)과 두 배 궤적
+function pinkFlash(atTime) {
+  if (!allowFlash(atTime)) return;
+  addEffect(80, context => { const canvas = context.canvas; context.fillStyle = STAGE_PALETTE.lightPink; for (let row = 0; row < canvas.height; row += 2) for (let column = (row % 4) ? 1 : 0; column < canvas.width; column += 2) context.fillRect(column, row, 1, 1); });
+}
+function doubleSlash() {
+  addEffect(240, (context, elapsed, origin) => {
+    if (!origin) return;
+    const size = monsterSize(), stepIndex = Math.floor(elapsed / 80), length = Math.min(size.height + 4, (stepIndex + 1) * 12);
+    for (let line = 0; line < 2; line++) for (let distance = 0; distance < length; distance++) {
+      const column = origin.column + size.width - 2 - distance + line * 3, row = origin.row - 2 + distance;
+      context.fillStyle = distance % 4 === 0 ? STAGE_PALETTE.lightPink : STAGE_PALETTE.white; context.fillRect(column, row, 2, 1);
+    }
+  });
+}
+// 클리어: 분홍 도트 꽃가루
+function confetti() {
+  const canvas = $('#actors'); if (!canvas) return;
+  const pieces = Array.from({ length: 44 }, (_, index) => ({ column: Math.floor((index * 37) % canvas.width), row: -((index * 11) % 14), color: [STAGE_PALETTE.pink, STAGE_PALETTE.lightPink, STAGE_PALETTE.palePink, STAGE_PALETTE.white][index % 4], speed: 2 + (index % 3) }));
+  addEffect(1200, (context, elapsed) => {
+    const stepIndex = Math.floor(elapsed / 100);
+    pieces.forEach((piece, index) => { context.fillStyle = piece.color; context.fillRect(piece.column + ((stepIndex + index) % 4 < 2 ? 0 : 1), piece.row + stepIndex * piece.speed, 1, index % 2 ? 2 : 1); });
+  });
+}
+function shakeStage() {
+  if (prefersReducedMotion()) return;
+  stageMotion.shake = 2; schedule(60, () => { stageMotion.shake = -2; }); schedule(120, () => { stageMotion.shake = 0; });
+}
+// 도트 글자: 지금 쓰는 픽셀 글꼴 + 1칸 윤곽, 칸 단위로 떠오름
+function popText(text, kind, holdMs = 400) {
+  const foe = $('#foe'); if (!foe) return;
+  const element = document.createElement('div');
+  element.className = 'pop' + (kind ? ' ' + kind : ''); element.textContent = text; element.setAttribute('aria-hidden', 'true');
+  foe.appendChild(element); stageMotion.domEffects.push(element);
+  if (!prefersReducedMotion() && element.animate) {
+    const cell = stageCell();
+    element.animate([{ transform: 'translate(-50%, 0)' }, { transform: `translate(-50%, ${-4 * cell}px)` }], { duration: Math.min(holdMs, 400), easing: 'steps(4, end)', fill: 'forwards' });
+  }
+  schedule(holdMs + 200, () => { element.remove(); stageMotion.domEffects = stageMotion.domEffects.filter(item => item !== element); });
+}
+// 오답 상자에 넣음: 작은 쪽지가 위쪽 「오답 상자」로 날아갑니다
+function noteToBox() {
+  if (prefersReducedMotion()) return;
+  const target = document.querySelector('nav [data-go="box"]'), body = $('#foeBody');
+  if (!target || !body || !document.body.animate) return;
+  const from = body.getBoundingClientRect(), to = target.getBoundingClientRect(), cell = stageCell();
+  const note = document.createElement('div'); note.className = 'note-fly'; note.setAttribute('aria-hidden', 'true');
+  note.style.width = 4 * cell + 'px'; note.style.height = 3 * cell + 'px'; note.style.boxShadow = `0 0 0 ${cell}px ${STAGE_PALETTE.outline}`;
+  note.style.left = from.left + from.width / 2 + 'px'; note.style.top = from.top + 'px';
+  document.body.appendChild(note); stageMotion.domEffects.push(note);
+  const moveX = to.left + to.width / 2 - (from.left + from.width / 2), moveY = to.top + to.height / 2 - from.top;
+  note.animate([{ transform: 'translate(0,0)' }, { transform: `translate(${moveX}px, ${moveY}px)` }], { duration: 400, easing: 'steps(4, end)', fill: 'forwards' });
+  schedule(420, () => { note.remove(); stageMotion.domEffects = stageMotion.domEffects.filter(item => item !== note); });
+}
+// 무대 화면 읽기 문구 (aria-live polite)
+function announce(message) { const live = $('#stageLive'); if (!live) return; live.textContent = ''; setTimeout(() => { live.textContent = message; }, 30); }
+function withParticle(word, pair) { const code = word.charCodeAt(word.length - 1) - 0xAC00; const hasFinal = code >= 0 && code <= 11171 && code % 28 !== 0; return word + (hasFinal ? pair[0] : pair[1]); }
+
+// ---------- 하트 · 층 표시 ----------
+const HEART_MAP = ['.pp.pp.', 'pqppppp', 'ppppppp', '.ppppp.', '..ppp..', '...p...'];
+const HEART_CRACK = [[3, 1], [4, 2], [3, 3], [3, 4]];
+function heartSvg(variant) {
+  let cells = '';
+  const add = (column, row, color) => { cells += `<rect x="${column}" y="${row}" width="1.02" height="1.02" fill="${color}"/>`; };
+  HEART_MAP.forEach((line, row) => [...line].forEach((letter, column) => {
+    if (letter === '.') return;
+    if (variant === 'empty') { const edge = [[column - 1, row], [column + 1, row], [column, row - 1], [column, row + 1]].some(([nearColumn, nearRow]) => (HEART_MAP[nearRow]?.[nearColumn] || '.') === '.'); add(column, row, edge ? STAGE_PALETTE.slate : STAGE_PALETTE.outline); return; }
+    if (variant === 'cracked' && HEART_CRACK.some(([crackColumn, crackRow]) => crackColumn === column && crackRow === row)) { add(column, row, STAGE_PALETTE.outline); return; }
+    if (variant === 'split') { const leftHalf = column <= 3; add(column + (leftHalf ? -1 : 1), row + (leftHalf ? 1 : 2), letter === 'q' ? STAGE_PALETTE.palePink : STAGE_PALETTE.pink); return; }
+    add(column, row, letter === 'q' ? STAGE_PALETTE.palePink : STAGE_PALETTE.pink);
+  }));
+  const label = { full: '하트', cracked: '금 간 하트', split: '쪼개진 하트', empty: '빈 하트' }[variant];
+  return `<svg viewBox="0 0 7 6" overflow="visible" shape-rendering="crispEdges" role="img" aria-label="${label}">${cells}</svg>`;
+}
+function renderHearts() {
+  const hearts = $('#hearts'); if (!hearts) return;
+  const count = !run ? 3 : run.done ? run.hearts ?? 3 : run.hearts;
+  const markup = [0, 1, 2].map(index => heartSvg(stageMotion.heartOverride[index] || (index < count ? 'full' : 'empty'))).join('');
+  if (hearts.dataset.markup !== markup) { hearts.innerHTML = markup; hearts.dataset.markup = markup; }
+  hearts.setAttribute('aria-label', `남은 하트 ${count}개`);
+}
+function renderFloors() {
+  const floors = $('#floors'); if (!floors) return;
+  const list = run?.floors; if (!list) { floors.innerHTML = ''; return; }
+  const markup = list.map((floorItem, index) => {
+    const logItem = run.log[index];
+    const state = index < run.log.length ? (logItem.right ? 'done' : 'miss') : !run.done && index === run.i ? 'now' : '';
+    return `<i class="${state}${floorItem.kind === 'boss' ? ' boss' : ''}${stageMotion.floorFlashIndex === index ? ' flash' : ''}" title="${index + 1}층"></i>`;
+  }).join('');
+  if (floors.dataset.markup !== markup) { floors.innerHTML = markup; floors.dataset.markup = markup; }
+}
+
+// 적 체력: 몹 · 정예는 1칸, 보스는 답과 이유 2칸. 맞는 순간(베기 장)에 줄어듭니다
+function enemyHpNow() {
+  if (!run) return { total: 1, left: 1 };
+  if (run.done) return { total: 0, left: 0 };
+  const total = floor().kind === 'boss' ? 2 : 1, afterAnswer = run.step === 2 ? 1 : total;
+  if (run.phase !== 'feedback' || !run.r) return { total, left: afterAnswer };
+  if (run.r.right) return { total, left: 0 };
+  if (run.r.half) return { total, left: 1 };
+  return { total, left: run.r.sos ? afterAnswer : total };
+}
+function renderEnemyHp() {
+  const bar = $('#enemyHp'); if (!bar) return;
+  const health = enemyHpNow(), left = stageMotion.enemyHpOverride ?? health.left;
+  const markup = Array.from({ length: health.total }, (_, index) => `<i class="${index < left ? '' : 'empty'}"></i>`).join('');
+  if (bar.dataset.markup !== markup) { bar.innerHTML = markup; bar.dataset.markup = markup; }
+  bar.setAttribute('aria-label', `적 체력 ${left} / ${health.total}`); bar.hidden = !health.total;
+}
+
+// ---------- 몬스터 고르기 ----------
+function monsterKeyFor(floorItem, floorIndex) {
+  if (floorItem.kind === 'review') return 'patchedBug';
+  if (floorItem.kind === 'elite') return 'loopSnake';
+  if (floorItem.kind === 'boss') return MONSTER_SPECS['boss' + run.unit] ? 'boss' + run.unit : 'bossA1';
+  const mobOrder = run.floors.slice(0, floorIndex).filter(item => item.kind === 'mob').length; // 개념 몹 1~3층 버그, 4~5층 널 유령
+  return mobOrder < 3 ? 'bug' : 'nullGhost';
+}
+function monsterName(specKey, unitId) { return MONSTER_SPECS[specKey].isBoss ? UNITS.find(unit => unit.id === unitId).boss : MONSTER_SPECS[specKey].name; }
+function setMonster(specKey, unitId, label, withEntrance) {
+  const monster = stageMotion.monster, spec = MONSTER_SPECS[specKey];
+  monster.specKey = specKey; monster.unit = unitId; monster.gone = false; monster.clip = null; monster.beadsLeft = null;
+  const foe = $('#foe'), isBoss = !!spec.isBoss;
+  foe.className = 'foe' + (isBoss ? ' boss' : '');
+  $('#hudEnemy').classList.toggle('boss', isBoss);
+  foe.innerHTML = `<div class="foe-body" id="foeBody" role="img" aria-label="${esc(spec.description || spec.name)}"></div>`;
+  $('#foeName').textContent = label;
+  sizeFoe();
+  if (withEntrance) {
+    const now = performance.now();
+    playMonster(makeClip([{ pose: 'idle', offsetY: -10, duration: 80 }, { pose: 'idle', offsetY: -4, duration: 80 }, { pose: 'squash', duration: 80 }, { pose: 'idle', duration: 80 }]), now);
+    if (spec.greeting) schedule(320, () => popText(spec.greeting, 'talk', 900));
+    ensureLoop();
+  }
+  drawActors(performance.now());
+}
+
+// ---------- 장면 ----------
+function monsterAttackClip(spec, bounced) {
+  const lunge = -spec.lungeCells;
+  return makeClip([{ pose: 'windup', offsetX: 1, duration: 100 }, { pose: 'lunge', offsetX: lunge, duration: 100 }, { pose: bounced ? 'hurt' : 'idle', offsetX: bounced ? 3 : Math.round(lunge / 3), duration: 100 }]);
+}
+function playAnswerScene(questionItem, floorItem, result, lostHeart) {
+  finishMotion();
+  const now = performance.now(), monster = stageMotion.monster, spec = MONSTER_SPECS[monster.specKey], name = monsterName(monster.specKey, monster.unit);
+  const lead = result.timeout ? 200 : 0;
+  if (result.timeout) hourglassMark(200);
+  if (result.sos) {
+    playHero(heroClip('block'), now);
+    schedule(0, () => playMonster(monsterAttackClip(spec, true), performance.now()));
+    schedule(400, noteToBox);
+    announce(`방패로 막았습니다. 하트는 그대로 ${run.hearts}개이고, 이 문제는 오답 상자에 넣었습니다.`);
+  } else if (lostHeart) {
+    const heartIndex = run.hearts; // 방금 잃은 하트 자리
+    if (!prefersReducedMotion()) stageMotion.heartOverride[heartIndex] = 'full'; // 동작 줄이기면 빈 하트를 바로
+    schedule(lead, () => playMonster(monsterAttackClip(spec, false), performance.now()));
+    schedule(lead + 100, () => {
+      if (run.dead) playHero(heroClip('defeat', { endFrame: HERO_FRAME.fallen }), performance.now());
+      else playHero(heroClip('hurt'), performance.now());
+      shakeStage();
+    });
+    if (!prefersReducedMotion()) {
+      schedule(lead + 120, () => { stageMotion.heartOverride[heartIndex] = 'cracked'; renderHearts(); });
+      schedule(lead + 240, () => { stageMotion.heartOverride[heartIndex] = 'split'; renderHearts(); });
+    }
+    schedule(lead + 360, () => { delete stageMotion.heartOverride[heartIndex]; renderHearts(); });
+    if (run.dead) {
+      schedule(lead + 450, () => playMonster(makeClip([{ pose: 'idle', offsetY: -2, duration: 130 }, { pose: 'squash', duration: 130 }, { pose: 'idle', offsetY: -2, duration: 130 }, { pose: 'idle', duration: 130 }]), performance.now()));
+      [1, 2, 3].forEach(level => schedule(lead + 400 + level * 160, () => { stageMotion.darkLevel = level; drawBg(); }));
+      announce(`${result.timeout ? '시간이 다 됐습니다. ' : ''}${name}에게 맞아 하트를 모두 잃고 쓰러졌습니다.`);
+    } else {
+      schedule(lead + 400, noteToBox);
+      announce(`${result.timeout ? '시간이 다 됐습니다. ' : ''}${name}에게 맞았습니다. 하트 하나를 잃었습니다. 남은 하트 ${run.hearts}개.`);
+    }
+  } else if (result.half) {
+    holdEnemyHpUntilHit();
+    playHero(heroClip('attack'), now);
+    schedule(500, () => {
+      playMonster(makeClip([{ pose: 'hurt', flash: true, duration: 80 }, { pose: 'hurt', offsetX: 1, duration: 100 }, { pose: 'hurt', offsetX: 2, offsetY: 0, duration: 120 }, { pose: 'hurt', offsetX: 1, duration: 100 }]), performance.now());
+      popText('절반', 'half');
+    });
+    schedule(500, noteToBox);
+    announce(`${withParticle(name, ['이', '가'])} 휘청였습니다. 이유가 달라 절반 점수입니다.`);
+  } else {
+    const isBoss = floorItem.kind === 'boss';
+    holdEnemyHpUntilHit();
+    playHero(heroClip(isBoss ? 'critical' : 'attack'), now);
+    schedule(500, () => {
+      const hitTime = performance.now();
+      if (isBoss) { pinkFlash(hitTime); doubleSlash(); popText('치명타!', 'critical'); playMonster(bossDefeatClip(monster.unit), hitTime); }
+      else {
+        popText('-1');
+        playMonster(makeClip([{ pose: 'hurt', flash: true, duration: 80 }, { pose: 'hurt', offsetX: spec.pushCells, duration: 100 }, { pose: 'flat1', offsetX: spec.pushCells, duration: 100 }, { pose: 'flat2', offsetX: spec.pushCells, duration: 100 }, { pose: 'gone', duration: 300 }], { endGone: true }), hitTime);
+        schedule(280, () => { burstFragments(spec.pushCells); flyingWeapon(); });
+      }
+    });
+    announce(`${withParticle(name, ['을', '를'])} 쓰러뜨렸습니다.${isBoss ? ' 치명타입니다.' : ''}`);
+  }
+  ensureLoop();
+}
+function holdEnemyHpUntilHit() {
+  if (prefersReducedMotion()) return;
+  stageMotion.enemyHpOverride = 1; schedule(500, () => { stageMotion.enemyHpOverride = null; renderEnemyHp(); });
+}
+// 보스 전용 쓰러짐: A1 둘로 갈라짐, A2 목걸이 알이 하나씩 빠짐, A3 한 박자 늦게 무너짐
+function bossDefeatClip(unitId) {
+  const tail = [{ pose: 'flat1', duration: 100 }, { pose: 'flat2', duration: 100 }, { pose: 'gone', duration: 300 }];
+  if (unitId === 'A1') {
+    schedule(500, () => { burstFragments(-5); burstFragments(5); });
+    return makeClip([{ pose: 'hurt', flash: true, duration: 80 }, { pose: 'hurt', duration: 120 }, { pose: 'hurt', split: 1, duration: 100 }, { pose: 'hurt', split: 3, duration: 100 }, { pose: 'hurt', split: 5, duration: 100 }, { pose: 'gone', duration: 300 }], { endGone: true });
+  }
+  if (unitId === 'A2') {
+    const beads = MONSTER_SPECS.bossA2.beads, steps = [{ pose: 'hurt', flash: true, duration: 80, beadsLeft: beads.length }];
+    for (let left = beads.length - 1; left >= 0; left--) {
+      steps.push({ pose: 'hurt', beadsLeft: left, duration: 100 });
+      const [column, row] = beads[left], delay = 80 + (beads.length - 1 - left) * 100;
+      schedule(delay, () => fallingBead(column, row));
+    }
+    schedule(80 + beads.length * 100 + 200, () => burstFragments());
+    return makeClip([...steps, ...tail], { endGone: true });
+  }
+  schedule(80 + 420 + 80 + 200, () => burstFragments());
+  return makeClip([{ pose: 'hurt', flash: true, duration: 80 }, { pose: 'hurt', duration: 420 }, { pose: 'hurt', offsetX: 1, duration: 80 }, ...tail], { endGone: true });
+}
+function playClearScene() {
+  finishMotion();
+  stageMotion.hero.restFrame = HERO_FRAME.victory; stageMotion.hero.drawnKey = '';
+  stageMotion.monster.gone = true;
+  if (!prefersReducedMotion()) {
+    (run.floors || []).forEach((_, index) => schedule(index * 90, () => { stageMotion.floorFlashIndex = index; renderFloors(); }));
+    schedule((run.floors || []).length * 90, () => { stageMotion.floorFlashIndex = -1; renderFloors(); });
+    [0, 200, 400, 600, 800, 1000].forEach((delay, index) => schedule(delay, () => { stageMotion.bannerGlow = index % 2 === 0; drawBg(); }));
+    schedule(1200, () => { stageMotion.bannerGlow = false; drawBg(); });
+    confetti();
+  }
+  announce('던전을 돌파했습니다. 분홍방패가 칼을 들어 올립니다.');
+  ensureLoop(); drawHero(performance.now()); drawActors(performance.now());
+}
+function resetStageMotion() {
+  finishMotion();
+  stageMotion.hero.restFrame = HERO_FRAME.idle; stageMotion.hero.drawnKey = '';
+  stageMotion.darkLevel = 0; stageMotion.monsterKey = '';
+  drawHero(performance.now());
+}
+
+function drawStage() {
+  const tier = $('#tier');
+  if (!run || run.done) {
+    tier.textContent = run?.done ? (run.dead ? '쓰러졌습니다' : '던전을 나왔습니다') : '던전 입구';
+    if (!run && stageMotion.monsterKey !== 'home') { stageMotion.monsterKey = 'home'; setMonster('bug', 'A1', '입장을 기다리는 버그', false); }
+    if (run?.done && !run.dead) { stageMotion.monster.gone = true; $('#foeName').textContent = ''; }
+  } else {
+    tier.textContent = `${run.i + 1} / ${run.floors.length}층 · ${TIER[floor().kind]}`;
+    const monsterKey = [run.unit, run.i, run.floors.length, floor().id].join(':');
+    if (stageMotion.monsterKey !== monsterKey) {
+      stageMotion.monsterKey = monsterKey;
+      const specKey = monsterKeyFor(floor(), run.i), name = monsterName(specKey, run.unit);
+      setMonster(specKey, run.unit, name, run.phase === 'ask');
+      announce(`${run.i + 1}층. ${withParticle(name, ['이', '가'])} 나타났습니다.`);
+    }
+  }
+  renderHearts(); renderFloors(); renderEnemyHp(); updateMotionToggle();
+  if (!stageMotion.frameRequest) { drawHero(performance.now()); drawActors(performance.now()); }
+}
+function updateMotionToggle() {
+  const button = $('#motionToggle'); if (!button) return;
+  const reduced = prefersReducedMotion();
+  button.setAttribute('aria-pressed', String(reduced)); button.textContent = '동작 줄이기 · ' + (reduced ? '켬' : '끔');
+  button.title = save.settings.reduceMotion == null ? '지금은 기기 설정을 따릅니다' : '직접 고른 값입니다';
+}
+
+// ---------- 도트 배경: 벽돌 벽, 돌바닥, 분홍 깃발, 촛불 두 개 ----------
+const U = () => ($('#hero')?.clientWidth || 188) / 94; // 전사 그림 한 도트의 화면 크기(원본 282px = 94도트)
+const BAY = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
+const FLAME = [
+  ['..p..', '.pp..', '.pPp.', 'pPWPp', 'pPWPp', '.pWp.', '.ddd.'],
+  ['.p...', '..pp.', '.pPp.', 'pPWPp', 'pWWPp', '.pWp.', '.ddd.'],
+  ['...p.', '.pp..', '.pPpp', 'pPWPp', 'pPWWp', '.pWp.', '.ddd.']];
+const SCONCE = ['kkkkk', 'kmhmk', '.kmk.', '..m..', '..m..', '.kmk.', 'kmmmk'];
+const BANNER = ['kkkkkkkkkkkk', 'kddddddddddk', 'kppppppppppk', 'kppppppppppk', 'kppwwwwwwppk', 'kppwPPPPwppk', 'kppwPPPPwppk', 'kppwPPPPwppk', 'kpppwPPwpppk', 'kppppwwppppk', 'kppppppppppk', 'kppppppppppk', 'kpppp..ppppk', 'kppp....pppk', 'kpp......ppk'];
+const FC = { p: '#E8479A', P: '#ff8cc4', W: '#ffe3f1', d: '#C02F76', k: '#0d1018', m: '#5B7896', h: '#9AAEC2', w: '#F4F5F7' };
+let hudRows = 0, bgStatic = null, bgFrame = 0, bgTimer = null, bgW = 0, bgH = 0; // hudRows: 위쪽 띠 높이(칸)
+function paintCells(ctx, map, x0, y0) { map.forEach((row, y) => [...row].forEach((c, x) => { if (c !== '.') { ctx.fillStyle = FC[c]; ctx.fillRect(x0 + x, y0 + y, 1, 1); } })); }
+function buildBg() {
+  const st = $('.stage'), cv = $('#bg'); if (!st || !cv) return;
+  const cell = 3 * U(), W = Math.ceil(st.clientWidth / cell), H = Math.ceil(st.clientHeight / cell);
+  bgW = W; bgH = H;
+  cv.width = W; cv.height = H; cv.style.width = W * cell + 'px'; cv.style.height = H * cell + 'px';
+  const actorsCanvas = $('#actors');
+  if (actorsCanvas) { actorsCanvas.width = W; actorsCanvas.height = H; actorsCanvas.style.width = W * cell + 'px'; actorsCanvas.style.height = H * cell + 'px'; }
+  st.style.setProperty('--cell', cell + 'px');
+  const off = document.createElement('canvas'); off.width = W; off.height = H; const c = off.getContext('2d'); if (!c) return;
+  const floorY = Math.round(H * 0.74);
+  for (let y = 0; y < floorY; y++) for (let x = 0; x < W; x++) { // 벽돌: 6칸 높이, 14칸 폭, 줄마다 반 칸씩 엇갈림
+    const row = Math.floor(y / 6), yy = y % 6, xx = (x + (row % 2) * 7) % 14, b = BAY[y % 4][x % 4];
+    let col = '#232B3A';
+    if (yy === 5 || xx === 13) col = '#11151f';
+    else if (yy === 0) col = '#2c3648';
+    else if (yy === 4 || xx === 12) col = '#1b2230';
+    else if (b < 2 && ((x * 7 + y * 13) % 5 === 0)) col = '#1b2230';
+    c.fillStyle = col; c.fillRect(x, y, 1, 1);
+  }
+  for (let y = 0; y < floorY; y++) for (let x = 0; x < W; x++) if (BAY[y % 4][x % 4] < Math.max(0, 6 - y * 1.2)) /* 천장 쪽 그늘 */ { c.fillStyle = '#0b0e15'; c.fillRect(x, y, 1, 1); }
+  c.fillStyle = '#5B7896'; c.fillRect(0, floorY, W, 1); c.fillStyle = '#0d1018'; c.fillRect(0, floorY + 1, W, 1);
+  for (let y = floorY + 2; y < H; y++) for (let x = 0; x < W; x++) { // 돌바닥
+    const row = Math.floor((y - floorY - 2) / 4), yy = (y - floorY - 2) % 4, xx = (x + row * 5) % 12, b = BAY[y % 4][x % 4];
+    c.fillStyle = yy === 3 || xx === 11 ? '#161b27' : yy === 0 ? '#2a3446' : b < 3 ? '#1b2230' : '#1f2735'; c.fillRect(x, y, 1, 1);
+  }
+  hudRows = Math.ceil(($('.hud')?.offsetHeight || 0) / cell);
+  const bx = Math.round(W / 2 - 6), by = hudRows + 1; c.fillStyle = '#5B7896'; c.fillRect(bx - 2, by - 1, 16, 1); // 깃발 막대와 분홍 방패 깃발
+  if (W > 60) paintCells(c, BANNER, bx, by);
+  bgStatic = off; drawBg();
+}
+function torchSpots() { const half = Math.min(bgW, 1000 / (3 * U())) * 0.27, mid = bgW / 2; return [[Math.round(mid - half) - 2, hudRows + 5], [Math.round(mid + half) - 2, hudRows + 5]]; } // 촛불은 전사와 마물 사이, 가운데 깃발 양옆
+function drawBg() {
+  const cv = $('#bg'); if (!cv || !bgStatic) return; const c = cv.getContext('2d'); if (!c) return;
+  c.imageSmoothingEnabled = false; c.drawImage(bgStatic, 0, 0);
+  const f = FLAME[bgFrame % 3], r = 10 + (bgFrame % 3 === 1 ? 1 : 0);
+  const darkLevel = stageMotion.darkLevel; // 쓰러지면 촛불과 무대가 세 단계로 어두워집니다
+  torchSpots().forEach(([tx, ty]) => {
+    if (darkLevel) { paintCells(c, SCONCE, tx, ty + 7); if (darkLevel < 3) paintCells(c, FLAME[0].slice(4), tx, ty + 4); return; }
+    const cx = tx + 2, cy = ty + 4;
+    for (let y = cy - r; y <= cy + r; y++) for (let x = cx - r; x <= cx + r; x++) { // 촛불 빛: 거리에 따라 점점 성기게 찍는 도트 빛
+      const d = Math.hypot(x - cx, (y - cy) * 1.2) / r; if (d >= 1 || y < 0 || x < 0) continue;
+      if (BAY[(y + 40) % 4][(x + 40) % 4] / 16 < (1 - d) * 0.75) { c.fillStyle = 'rgba(232,71,154,.3)'; c.fillRect(x, y, 1, 1); }
+    }
+    paintCells(c, f, tx, ty); paintCells(c, SCONCE, tx, ty + 7);
+  });
+  if (stageMotion.bannerGlow && bgW > 60) paintCells(c, BANNER_GLOW, Math.round(bgW / 2 - 6), hudRows + 1);
+  if (darkLevel) {
+    c.fillStyle = '#0d1018';
+    for (let row = 0; row < bgH; row++) for (let column = 0; column < bgW; column++) if (BAY[row % 4][column % 4] < darkLevel * 3) c.fillRect(column, row, 1, 1);
+  }
+}
+const BANNER_GLOW = BANNER.map(line => line.replace(/P/g, 'W').replace(/p/g, 'P')); // 클리어 때 깃발이 빛나는 장
+function sizeFoe() { const body = $('#foeBody'); if (!body) return; const size = monsterSize(), cell = stageCell(); body.style.width = size.width * cell + 'px'; body.style.height = size.height * cell + 'px'; }
+if (window.ResizeObserver) { const stageRO = new ResizeObserver(() => { buildBg(); sizeFoe(); drawActors(performance.now()); }); stageRO.observe($('.stage')); }
+addEventListener('load', () => { buildBg(); sizeFoe(); });
+// 촛불 · 몬스터 숨쉬기는 한 타이머(260ms)로 돌고, 탭이 안 보이거나 동작 줄이기면 멈춥니다
+function startAmbient() {
+  clearInterval(bgTimer); bgTimer = null;
+  if (document.hidden || prefersReducedMotion()) { drawBg(); return; }
+  bgTimer = setInterval(() => { bgFrame++; stageMotion.ambientTick++; drawBg(); if (!stageMotion.frameRequest) drawActors(performance.now()); }, 260);
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) { clearInterval(bgTimer); bgTimer = null; finishMotion(); } else startAmbient(); });
+window.matchMedia?.('(prefers-reduced-motion: reduce)').addEventListener?.('change', () => { startAmbient(); render(); });
+startAmbient();
+
+// ---------- 화면 ----------
+let tab = 'home', listUnit = 'A1';
+function render() {
+  $$('nav button').forEach(b => b.dataset.go === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  const due = loaded ? dueList().length : 0, cnt = $('#boxCnt'); cnt.hidden = !due; cnt.textContent = due;
+  drawStage();
+  const v = $('#view');
+  if (!loaded) { v.innerHTML = '<p class="muted">문제를 불러오는 중입니다…</p>'; return; }
+  if (tab === 'box') { v.innerHTML = boxView(); return; }
+  if (tab === 'list') { v.innerHTML = listView(); return; }
+  if (run?.done) { v.innerHTML = resultView(); return; }
+  if (run) { v.innerHTML = askView(); if (run.phase === 'ask' && run.step === 1 && !timerId) startTimer(); return; }
+  v.innerHTML = homeView();
+}
+function homeView() {
+  const due = dueList().length;
+  const units = UNITS.map(u => {
+    const tags = [...new Set(Object.values(Q).filter(q => q.unit === u.id).flatMap(q => q.tags))];
+    const last = save.runs.find(r => r.unit === u.id);
+    return `<section class="unit"><h2><small>${u.id}</small>${esc(u.name)}</h2>
+      <div class="meta">${last ? `마지막 판 ${esc(last.date)} · ${last.clear ? '돌파' : '쓰러짐'} · ${last.right}/${last.total}` : '아직 들어가지 않았습니다'}</div>
+      <button class="btn" data-start="${u.id}">입장</button>
+      <div class="stars">${tags.map(t => `<span>${esc(t)} <b>${starStr(save.stars[t] || 0)}</b></span>`).join('')}</div></section>`;
+  }).join('');
+  return `<div class="intro"><div>
+    <h1>오늘의 던전을 고르세요</h1>
+    <p class="lede">한 판은 10분 안팎입니다. 개념을 아는지는 몹이, 코드를 따라 읽을 수 있는지는 정예가, 생각해서 고를 수 있는지는 보스가 묻습니다.</p>
+    <ul class="rules">
+      <li><b>층</b><span>일반 몹 5 → 정예 2 → 보스 1. 오늘 복습할 오답이 있으면 맨 앞에 나타납니다.</span></li>
+      <li><b>하트 3개</b><span>틀리면 하나씩 잃고, 다 잃으면 그 판은 끝납니다. 기록은 남습니다.</span></li>
+      <li><b>치명타</b><span>보스는 답과 이유를 함께 고릅니다. 답만 맞으면 절반 점수입니다.</span></li>
+      <li><b>SOS</b><span>모르는 문제는 찍지 말고 SOS를 누릅니다. 해설을 보여 주고, 하트는 그대로 둔 채 오답 상자에 넣습니다.</span></li>
+      <li><b>해설</b><span>맞혀도 해설을 보여 줍니다. 틀린 보기가 왜 틀렸는지까지 적었습니다.</span></li>
+      <li><b>오답 상자</b><span>틀린 문제는 1일, 3일, 7일 뒤 다시 나타나고, 세 번 이어서 맞히면 졸업합니다.</span></li>
+    </ul>
+    ${due ? `<div class="due">오늘 다시 나타날 오답이 <b>${due}</b>개 있습니다. 어느 단원에 들어가도 맨 앞에서 만납니다(한 판에 3개까지).</div>` : ''}
+    <div class="opts"><label><input type="checkbox" id="optTimer" ${save.settings.timer ? 'checked' : ''}> 몹 문제에 ${MOB_SEC}초 타이머 쓰기</label></div>
+  </div><div class="units">${units}</div></div>
+  <p class="note">지금은 A부 세 단원만 열려 있습니다. B부부터는 공부를 시작하면 차례로 엽니다.</p>`;
+}
+function head(q, f) {
+  return `<div class="qhead"><span class="tag">${esc(q.unit)}</span><span class="tag">${KIND[q.kind]}</span>${(q.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}<span class="tag draft">검토 전 초안</span>${timerId || (run.phase === 'ask' && save.settings.timer && (f.kind === 'mob' || f.kind === 'review') && run.step === 1) ? `<span class="timer" id="timer">${run.left ?? MOB_SEC}초</span>` : ''}</div>`;
+}
+function askView() {
+  const q = cur(), f = floor(), fb = run.phase === 'feedback', r = run.r;
+  let body = `<p class="q">${md(q.q)}</p>`;
+  if (q.kind === 'bug') {
+    const lines = q.code.split('\n');
+    body += `<div class="lines" role="group" aria-label="코드 줄">${lines.map((l, i) => { const n = i + 1; let c = '';
+      if (fb || run.step === 2) { if (n === q.answer) c = 'right'; else if ((run.step === 2 ? run.ans : r?.sel) === n) c = 'pick'; }
+      else if (run.sel === n) c = 'pick';
+      return `<button data-line="${n}" class="${c}" ${fb || run.step === 2 ? 'disabled' : ''}><span>${n}</span>${esc(l) || ' '}</button>`; }).join('')}</div>`;
+  } else if (q.code) body += `<pre><code>${esc(q.code)}</code></pre>`;
+
+  if (q.kind === 'order') {
+    const left = q.cards || q.items;
+    body += `<div class="seq" aria-live="polite">${run.seq.length ? run.seq.map((s, i) => `<span>${i + 1}. ${esc(s)}</span>`).join('') : '<em>아래 카드를 불리는 순서대로 누르세요</em>'}</div>
+      <div class="choices">${left.map(s => `<button data-seqpick="${esc(s)}" ${fb || run.seq.includes(s) ? 'disabled' : ''}>${esc(s)}</button>`).join('')}</div>`;
+    if (!fb) body += `<div class="row"><button class="btn" data-submit ${run.seq.length === q.items.length ? '' : 'disabled'}>확인</button><button class="btn ghost" data-reset>다시 놓기</button></div>`;
+  } else if (q.kind !== 'bug' && q.choices) {
+    const multi = q.kind === 'hypo', locked = fb || run.step === 2;
+    const chosen = run.step === 2 ? run.ans : fb ? r.sel : run.sel;
+    body += `<div class="choices${q.kind === 'ox' ? ' ox' : ''}">${q.choices.map((c, i) => { let cl = '';
+      const isAns = multi ? q.answer.includes(i) : q.answer === i, picked = multi ? (chosen || []).includes(i) : chosen === i;
+      if (locked) cl = isAns ? 'right' : picked ? 'wrong' : ''; else if (picked) cl = 'pick';
+      return `<button data-choice="${i}" class="${cl}" ${locked ? 'disabled' : ''}>${esc(c)}</button>`; }).join('')}</div>`;
+    if (!locked && multi) body += `<div class="row"><button class="btn" data-submit ${(run.sel || []).length === 2 ? '' : 'disabled'}>두 개 골랐어요</button></div>`;
+  }
+  if (q.tier === 'boss' && (run.step === 2 || (fb && r?.rsel != null))) {
+    const rs = fb ? r.rsel : run.sel;
+    body += `<p class="step">2단계 · 이유까지 맞히면 치명타</p><p class="q">${md(q.reason.q)}</p><div class="choices">${q.reason.choices.map((c, i) => { let cl = '';
+      if (fb) cl = i === q.reason.answer ? 'right' : rs === i ? 'wrong' : ''; else if (rs === i) cl = 'pick';
+      return `<button data-reason="${i}" class="${cl}" ${fb ? 'disabled' : ''}>${esc(c)}</button>`; }).join('')}</div>`;
+  }
+  if (q.tier === 'boss' && run.step === 1 && !fb) body = `<p class="step">1단계 · 답 고르기</p>` + body;
+  if (!fb) body += `<div class="row sos"><button class="btn ghost" data-sos>SOS · 모르겠어요</button><span class="sosnote">해설을 보고, 이 문제는 오답 상자에 넣습니다. 하트는 잃지 않습니다.</span></div>`;
+  if (fb) body += feedback(q, r);
+  return `<div class="card">${head(q, f)}${body}</div>`;
+}
+// 해설 아래에 접혀 있는 「PinkShield 버그 기록」 카드(영어판: PinkShield Bug Log · Same cause / Similar cause · Symptom / Cause / How found / Fix). 기록에 없는 줄은 보여 주지 않습니다
+function storyCard(question) {
+  const storyItem = question.story && STORIES[question.story];
+  if (!storyItem) return '';
+  const [year, month] = String(storyItem.date || '').split('-');
+  const dateText = year && month ? `${year}년 ${Number(month)}월` : '';
+  const fitText = question.storyFit === 'same' ? '같은 원인' : '비슷한 원인';
+  const rows = [['증상', storyItem.symptom], ['원인', storyItem.cause], ['발견', storyItem.found], ['해결', storyItem.fix]]
+    .filter(([, text]) => text).map(([label, text]) => `<dt>${label}</dt><dd>${esc(text)}</dd>`).join('');
+  const sceneLines = Array.isArray(storyItem.scene) ? storyItem.scene : [];
+  const showDetail = sceneLines.length > 0 && save.settings.storyDetail === true;
+  // 간단히 보기: 네 줄 요약 / 자세히 보기: 그때 상황을 순서대로 더 보여 줍니다
+  const viewButtons = sceneLines.length ? `<div class="story-views" role="group" aria-label="보기 방식"><button data-storyview="simple" aria-pressed="${!showDetail}">간단히 보기</button><button data-storyview="detail" aria-pressed="${showDetail}">자세히 보기</button></div>` : '';
+  const sceneList = sceneLines.length ? `<ol class="story-scene" aria-label="상황">${sceneLines.map(line => `<li>${esc(line)}</li>`).join('')}</ol>` : '';
+  return `<details class="story${showDetail ? ' detailed' : ''}"><summary>PinkShield 버그 기록 · <span class="fit">${fitText}</span>${storyItem.reviewed ? '' : '<span class="tag draft">검토 전</span>'}</summary>
+    <div class="story-body"><p class="story-meta">${esc(storyItem.project)}${dateText ? ' · ' + dateText : ''}</p>${viewButtons}${sceneList}<dl>${rows}</dl></div></details>`;
+}
+function feedback(q, r) {
+  const cls = r.right ? '' : r.half ? ' half' : ' no';
+  const title = r.sos ? 'SOS · 해설을 보고 이 문제는 오답으로 넣었습니다' : r.timeout ? '시간이 다 됐습니다' : r.right ? (q.tier === 'boss' ? '치명타! 보스를 쓰러뜨렸습니다' : '정답입니다') : r.half ? '답은 맞았지만 이유가 달라 절반만 들어갔습니다' : '빗나갔습니다';
+  let ans = '';
+  if (q.kind === 'order') ans = `정답 순서: <code>${q.items.map(esc).join(' → ')}</code>`;
+  else if (q.kind === 'bug') ans = `문제가 있는 줄: <b>${q.answer}번 줄</b>${r.sel && r.sel !== q.answer ? ` · 고른 ${r.sel}번 줄은 ${esc(q.lineNote || '')}` : ''}`;
+  else if (q.kind === 'hypo') ans = `원인 후보: <b>${q.answer.map(i => esc(q.choices[i])).join(' / ')}</b>`;
+  else ans = `정답: <b>${esc(q.choices[q.answer])}</b>`;
+  const notes = (list, answer) => list ? `<ul>${list.map((n, i) => { const ok = Array.isArray(answer) ? answer.includes(i) : answer === i; return `<li class="${ok ? 'ok' : ''}"><b>${ok ? '○' : '×'} ${esc((q.kind === 'hypo' || q.kind === 'choice' || q.kind === 'blank' || q.kind === 'output') && list === q.notes ? q.choices[i] : '')}</b>${list === q.notes ? ' — ' : ''}${esc(n)}</li>`; }).join('')}</ul>` : '';
+  let reasonPart = '';
+  if (q.reason && (r.rsel != null || r.right || r.sos)) reasonPart = `<p style="margin-top:12px">이유: <b>${esc(q.reason.choices[q.reason.answer])}</b></p><ul>${q.reason.notes.map((n, i) => `<li class="${i === q.reason.answer ? 'ok' : ''}"><b>${i === q.reason.answer ? '○' : '×'}</b> ${esc(n)}</li>`).join('')}</ul>`;
+  const last = run.dead || run.i >= run.floors.length - 1;
+  return `<div class="fb${cls}" role="status"><h3>${title}</h3><p>${ans}</p><p>${esc(q.explain || '')}</p>${notes(q.notes, q.answer)}${reasonPart}${storyCard(q)}
+    ${run.dead ? '<p style="margin-top:12px"><b>하트를 모두 잃었습니다.</b> 이 판은 여기서 끝나고, 처음부터 다시 도전할 수 있습니다.</p>' : ''}</div>
+    <div class="row"><button class="btn" data-next>${last ? '정산 보기' : '다음 층으로'}</button></div>`;
+}
+function resultView() {
+  const u = UNITS.find(x => x.id === run.unit), right = run.log.filter(l => l.right).length, half = run.log.filter(l => l.half).length, sos = run.log.filter(l => l.sos).length;
+  const wrong = run.log.filter(l => !l.right);
+  return `<div class="card result"><h2>${run.dead ? '쓰러졌습니다' : '던전을 돌파했습니다'}</h2>
+    <p class="sub">${u.id} ${esc(u.name)} · ${run.log.length}/${run.total}층까지 · 정답 ${right}${half ? ` · 절반 ${half}` : ''}${sos ? ` · SOS ${sos}` : ''}</p>
+    <div class="bars">${Object.entries(run.per).map(([t, p]) => `<div class="bar"><span>${esc(t)}</span><span class="track"><i style="width:${Math.round(p.got / p.all * 100)}%"></i></span><b>${starStr(run.stars[t])}</b></div>`).join('')}</div>
+    ${wrong.length ? `<p class="sub" style="margin-top:18px">틀린 ${wrong.length}문제는 오답 상자에 넣었습니다. 내일부터 다시 나타납니다.</p>` : '<p class="sub" style="margin-top:18px">틀린 문제가 없습니다.</p>'}
+    <div class="row"><button class="btn" data-start="${run.unit}">${run.dead ? '처음부터 다시' : '한 판 더'}</button><button class="btn ghost" data-home>단원 고르기</button></div></div>`;
+}
+function boxView() {
+  const items = Object.entries(save.box).filter(([id]) => Q[id]).sort((a, b) => a[1].due < b[1].due ? -1 : 1);
+  return `<div class="card"><h2 style="font:700 24px/1.2 var(--pix)">오답 상자</h2>
+    <p class="sub" style="color:var(--muted);margin-top:8px">틀린 문제는 1일 뒤 다시 나타나고, 맞히면 3일, 7일 뒤로 밀려납니다. 세 번 이어서 맞히면 졸업합니다.</p>
+    ${items.length ? `<ul class="list">${items.map(([id, b]) => `<li><div><div class="t">${esc(Q[id].q)}</div><div class="m">${esc(Q[id].unit)} · ${KIND[Q[id].kind]} · 틀린 횟수 ${b.miss || 1}</div></div><div class="r">${b.due <= today() ? '<b style="color:var(--pink)">오늘</b>' : esc(b.due)}<br>연속 ${b.streak}/3</div></li>`).join('')}</ul>` : '<p style="margin-top:16px">오답 상자가 비어 있습니다.</p>'}</div>`;
+}
+function listView() {
+  const qs = Object.values(Q).filter(q => q.unit === listUnit);
+  const ansText = q => q.kind === 'order' ? q.items.join(' → ') : q.kind === 'bug' ? q.answer + '번 줄' : q.kind === 'hypo' ? q.answer.map(i => q.choices[i]).join(' / ') : q.choices[q.answer];
+  return `<div class="card"><h2 style="font:700 24px/1.2 var(--pix)">문제 보기</h2>
+    <p style="color:var(--muted);margin-top:8px">검토용으로 모든 문제와 정답, 해설을 펼쳐 봅니다. 고칠 점은 채팅으로 알려 주시면 반영합니다.</p>
+    <div class="filter">${UNITS.map(u => `<button data-lu="${u.id}" aria-pressed="${u.id === listUnit}">${u.id} ${esc(u.name)}</button>`).join('')}</div>
+    ${qs.map(q => `<details class="qv"><summary><span class="tag">${esc(q.id)}</span><span class="tag">${KIND[q.kind]}</span><span>${esc(q.q)}</span></summary><div class="body">
+      ${q.code ? `<pre><code>${esc(q.code)}</code></pre>` : ''}
+      ${q.choices ? `<ol>${q.choices.map((c, i) => `<li class="${(Array.isArray(q.answer) ? q.answer.includes(i) : q.answer === i) ? 'ok' : ''}">${esc(c)}${q.notes ? ` — <span style="color:var(--muted)">${esc(q.notes[i])}</span>` : ''}</li>`).join('')}</ol>` : ''}
+      <p style="margin-top:10px">정답: <b>${esc(ansText(q))}</b></p>
+      ${q.reason ? `<p style="margin-top:10px">이유 단계: ${esc(q.reason.q)}</p><ol>${q.reason.choices.map((c, i) => `<li class="${i === q.reason.answer ? 'ok' : ''}">${esc(c)}</li>`).join('')}</ol>` : ''}
+      <p style="margin-top:10px;color:var(--muted)">${esc(q.explain || '')}</p>${storyCard(q)}</div></details>`).join('')}</div>`;
+}
+
+// ---------- 입력 ----------
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.id === 'motionToggle') { save.settings.reduceMotion = !prefersReducedMotion(); persist(); finishMotion(); startAmbient(); render(); return; }
+  if (t.dataset.go) { tab = t.dataset.go; if (tab !== 'home') stopTimer(); render(); return; }
+  if (t.dataset.lu) { listUnit = t.dataset.lu; render(); return; }
+  if (t.dataset.storyview) { // 보기 방식은 모든 카드에 함께 적용하고 기억합니다. 다시 그리지 않아 펼친 카드는 그대로입니다
+    const wantsDetail = t.dataset.storyview === 'detail';
+    save.settings.storyDetail = wantsDetail; persist();
+    $$('details.story').forEach(storyBox => { storyBox.classList.toggle('detailed', wantsDetail); storyBox.querySelectorAll('[data-storyview]').forEach(button => button.setAttribute('aria-pressed', String((button.dataset.storyview === 'detail') === wantsDetail))); });
+    return;
+  }
+  if (t.dataset.start) { tab = 'home'; startRun(t.dataset.start); scrollTo({ top: 0 }); return; }
+  if ('home' in t.dataset) { run = null; resetStageMotion(); render(); return; }
+  if (!run || run.done) return;
+  const q = cur();
+  if ('next' in t.dataset) { next(); scrollTo({ top: 0 }); return; }
+  if ('sos' in t.dataset) { stopTimer(); finish(q, floor(), { right: false, half: false, sos: true, sel: run.step === 2 ? run.ans : null }); return; }
+  if (t.dataset.line) { judge(+t.dataset.line); return; }
+  if (t.dataset.reason) { judge(+t.dataset.reason); return; }
+  if (t.dataset.choice) {
+    const i = +t.dataset.choice;
+    if (q.kind === 'hypo') { const s = new Set(run.sel || []); s.has(i) ? s.delete(i) : s.size < 2 && s.add(i); run.sel = [...s]; render(); return; }
+    judge(i); return;
+  }
+  if (t.dataset.seqpick) { run.seq.push(t.dataset.seqpick); render(); return; }
+  if ('reset' in t.dataset) { run.seq = []; render(); return; }
+  if ('submit' in t.dataset) { judge(q.kind === 'order' ? run.seq : run.sel); return; }
+});
+document.addEventListener('change', e => { if (e.target.id === 'optTimer') { save.settings.timer = e.target.checked; persist(); } });
+
+// 새 판이 올라와도 진행 중인 판이 이어지게 합니다
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ run: run && !run.done ? { ...run } : null, tab }));
+const boot = async d => { await loadQuestions(); if (d?.run && d.run.floors?.every(f => Q[f.id])) { run = d.run; run.phase = run.phase === 'feedback' ? 'feedback' : 'ask';
+    if (!run.runQuestions) { run.runQuestions = {}; if (run.phase === 'feedback' || run.step === 2) run.runQuestions[floor().id] = Q[floor().id]; } } if (d?.tab) tab = d.tab; render(); }; // 이전 판에서 이어 온 답은 기본 순서이므로, 사본이 없으면 그 층만 기본값으로 둡니다
+render();
+hot?.ready ? hot.ready(boot) : boot(hot?.data ?? {});
+}
+</script>
+</body>
+</html>

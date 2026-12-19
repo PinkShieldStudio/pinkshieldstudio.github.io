@@ -60,7 +60,7 @@ const TEXT = [
     </dl>`],
   ['#kit', 'Toolkit'],
   ['[data-view=study] .lede', 'This is where I study so I can read and judge the code AI writes. Unit by unit, I record what I learn, from coding basics to design and bug hunting.'],
-  ['[data-view=study] .dungeon', '<h2>Code Dungeon</h2><p>A quiz dungeon for learning C# and Unity basics, 10 minutes a day.</p><p class="todo">Coming soon</p>'],
+  ['[data-view=study] .dungeon', '<h2><a href="code-dungeon/">Code Dungeon</a></h2><p>A quiz dungeon for learning C# and Unity basics, 10 minutes a day. It is in Korean only for now.</p>'],
   ['[data-view=study] .units', `
     <section class="unit"><h2>A. C# basics</h2><ul>
       <li><div class="u-head"><h3>Values and references</h3><span class="todo">Coming soon</span></div><dl><dt>What I learn</dt><dd>I learn how a struct and a class are copied differently on assignment, and what null is.</dd><dt>What I try</dt><dd>I make health as a struct and as a class, assign each one, then predict the result before I check it.</dd><dt>In my projects</dt><dd>This connects to why <code>transform.position.x = 5;</code> is an error in Unity.</dd></dl></li>

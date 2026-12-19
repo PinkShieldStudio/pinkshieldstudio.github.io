@@ -1,0 +1,258 @@
+[
+ {
+  "id": "A2-m1",
+  "tier": "mob",
+  "kind": "ox",
+  "tags": [
+   "배열과 List"
+  ],
+  "q": "배열(int[])은 만든 뒤에 길이를 바꿀 수 없다.",
+  "choices": [
+   "O",
+   "X"
+  ],
+  "answer": 0,
+  "explain": "배열의 길이는 만들 때 정해집니다. Array.Resize도 사실은 새 배열을 만들어 옮깁니다. 길이가 바뀌는 목록이 필요하면 List를 씁니다."
+ },
+ {
+  "id": "A2-m2",
+  "tier": "mob",
+  "kind": "choice",
+  "tags": [
+   "Dictionary"
+  ],
+  "q": "마물 이름으로 마물 데이터를 바로 찾고 싶다. 가장 알맞은 것은?",
+  "choices": [
+   "배열",
+   "List<Monster>",
+   "Dictionary<string, Monster>",
+   "Queue<Monster>"
+  ],
+  "answer": 2,
+  "notes": [
+   "번호로 찾는 데 맞습니다. 이름으로 찾으려면 처음부터 하나씩 봐야 합니다.",
+   "List도 이름으로 찾으려면 하나씩 비교해야 합니다.",
+   "이름(키)으로 데이터(값)를 바로 찾습니다.",
+   "먼저 넣은 것부터 꺼내는 줄 세우기용입니다."
+  ],
+  "explain": "찾는 기준이 번호면 배열이나 List, 이름 같은 키면 Dictionary가 맞습니다.",
+  "story": "S07",
+  "storyFit": "similar"
+ },
+ {
+  "id": "A2-m3",
+  "tier": "mob",
+  "kind": "ox",
+  "tags": [
+   "도는 중에 지우기"
+  ],
+  "q": "foreach로 List를 도는 중에 그 List에서 Remove를 해도 문제없이 계속 돈다.",
+  "choices": [
+   "O",
+   "X"
+  ],
+  "answer": 1,
+  "explain": "도는 중에 목록이 바뀌면 InvalidOperationException이 납니다. 지울 것은 따로 모았다가 돌기가 끝난 뒤 지우거나, for를 뒤에서부터 돕니다."
+ },
+ {
+  "id": "A2-m4",
+  "tier": "mob",
+  "kind": "choice",
+  "tags": [
+   "Dictionary"
+  ],
+  "q": "Dictionary에 없는 키로 값을 읽으면(예: healthByMonsterName[\"골렘\"])?",
+  "choices": [
+   "기본값이 나온다",
+   "KeyNotFoundException이 난다",
+   "컴파일 오류가 난다",
+   "그 키로 새 항목이 생긴다"
+  ],
+  "answer": 1,
+  "notes": [
+   "기본값을 받고 싶으면 TryGetValue로 먼저 확인합니다.",
+   "읽을 때 키가 없으면 예외가 납니다. 있는지 모르면 TryGetValue로 확인합니다.",
+   "키가 있는지는 실행 중에야 알 수 있습니다.",
+   "새 항목이 생기는 것은 healthByMonsterName[\"골렘\"] = 30; 처럼 쓸 때입니다."
+  ],
+  "explain": "읽기는 예외, 쓰기는 추가 또는 덮어쓰기입니다."
+ },
+ {
+  "id": "A2-m5",
+  "tier": "mob",
+  "kind": "blank",
+  "tags": [
+   "배열과 List"
+  ],
+  "q": "List<T>에 지금 들어 있는 항목 수는 ___ 로 읽고, 배열의 길이는 Length로 읽는다.",
+  "choices": [
+   "Count",
+   "Size",
+   "Length",
+   "Capacity"
+  ],
+  "answer": 0,
+  "notes": [
+   "List의 항목 수입니다.",
+   "C#의 List에는 Size가 없습니다.",
+   "Length는 배열과 문자열에 씁니다.",
+   "Capacity는 다시 늘리지 않고 담을 수 있는 칸 수라서, 항목 수와 다를 수 있습니다."
+  ],
+  "explain": "List는 Count, 배열은 Length입니다."
+ },
+ {
+  "id": "A2-m6",
+  "tier": "mob",
+  "kind": "choice",
+  "tags": [
+   "도는 중에 지우기"
+  ],
+  "q": "List를 돌며 조건에 맞는 항목을 지우는 방법 중 안전하지 않은 것은?",
+  "choices": [
+   "for를 뒤에서 앞으로 돌며 RemoveAt",
+   "RemoveAll(조건)",
+   "지울 것을 다른 목록에 모았다가 돌기가 끝난 뒤 지우기",
+   "foreach 안에서 Remove"
+  ],
+  "answer": 3,
+  "notes": [
+   "뒤에서부터 지우면 아직 볼 항목의 번호가 바뀌지 않습니다.",
+   "List가 조건에 맞는 항목을 한 번에 지워 줍니다.",
+   "도는 동안에는 목록을 건드리지 않습니다.",
+   "도는 중에 목록이 바뀌어 예외가 납니다."
+  ],
+  "explain": "도는 중에 목록을 바꾸지 않는 것이 핵심입니다."
+ },
+ {
+  "id": "A2-m7",
+  "tier": "mob",
+  "kind": "ox",
+  "tags": [
+   "배열과 List"
+  ],
+  "q": "List<int>의 첫 항목 번호(인덱스)는 1이다.",
+  "choices": [
+   "O",
+   "X"
+  ],
+  "answer": 1,
+  "explain": "C#의 배열과 List는 0번부터 셉니다. 항목이 n개면 마지막 번호는 n-1입니다."
+ },
+ {
+  "id": "A2-e1",
+  "tier": "elite",
+  "kind": "output",
+  "tags": [
+   "도는 중에 지우기"
+  ],
+  "q": "마지막 줄이 찍는 값은?",
+  "code": "List<int> numbers = new List<int> { 2, 4, 5 };\nfor (int i = 0; i < numbers.Count; i++) {\n    if (numbers[i] % 2 == 0) {\n        numbers.RemoveAt(i);\n    }\n}\nDebug.Log(string.Join(\",\", numbers));",
+  "choices": [
+   "5",
+   "4,5",
+   "2,4,5",
+   "예외가 난다"
+  ],
+  "answer": 1,
+  "explain": "i가 0일 때 2를 지우면 4가 0번으로 당겨집니다. 그런데 i는 1로 넘어가 5를 보므로 4를 건너뜁니다. 앞에서부터 지우면 바로 뒤 항목을 건너뜁니다."
+ },
+ {
+  "id": "A2-e2",
+  "tier": "elite",
+  "kind": "output",
+  "tags": [
+   "Dictionary"
+  ],
+  "q": "마지막 줄이 찍는 값은?",
+  "code": "Dictionary<string, int> healthByMonsterName = new Dictionary<string, int>();\nhealthByMonsterName[\"슬라임\"] = 10;\nhealthByMonsterName[\"슬라임\"] = 20;\nDebug.Log(healthByMonsterName.Count + \" \" + healthByMonsterName[\"슬라임\"]);",
+  "choices": [
+   "2 20",
+   "1 20",
+   "1 10",
+   "예외가 난다"
+  ],
+  "answer": 1,
+  "notes": [
+   "같은 키는 하나만 있습니다.",
+   "healthByMonsterName[키] = 값 은 키가 있으면 덮어쓰고, 없으면 추가합니다.",
+   "두 번째 대입이 덮어썼습니다.",
+   "Add로 같은 키를 두 번 넣으면 예외가 나지만, 대입은 덮어씁니다."
+  ],
+  "explain": "대입은 덮어쓰고, Add는 중복을 막습니다."
+ },
+ {
+  "id": "A2-e3",
+  "tier": "elite",
+  "kind": "output",
+  "tags": [
+   "배열과 List"
+  ],
+  "q": "마지막 줄이 찍는 값은?",
+  "code": "int[] originalScores = { 1, 2, 3 };\nint[] copiedScores = originalScores;\ncopiedScores[0] = 9;\nDebug.Log(originalScores[0]);",
+  "choices": [
+   "1",
+   "9",
+   "오류"
+  ],
+  "answer": 1,
+  "explain": "배열은 참조 형식이라 copiedScores = originalScores 는 같은 배열을 가리키게 합니다. copiedScores[0]을 바꾸면 originalScores[0]도 9입니다. 복사본이 필요하면 (int[])originalScores.Clone()을 씁니다."
+ },
+ {
+  "id": "A2-b1",
+  "tier": "boss",
+  "kind": "bug",
+  "tags": [
+   "도는 중에 지우기"
+  ],
+  "q": "적이 쓰러지는 순간 오류가 나고, 그 프레임의 나머지 적은 처리되지 않습니다. 문제가 있는 줄을 고르세요.",
+  "code": "private List<Enemy> enemies = new List<Enemy>();\nvoid Update() {\n    foreach (Enemy enemy in enemies) {\n        if (enemy.Hp <= 0) {\n            enemies.Remove(enemy);\n            Destroy(enemy.gameObject);\n        }\n    }\n}",
+  "answer": 5,
+  "lineNote": "이 줄만으로는 오류가 나지 않습니다.",
+  "reason": {
+   "q": "그 줄이 왜 문제인가요?",
+   "choices": [
+    "foreach가 도는 중에 목록이 바뀌어 InvalidOperationException이 난다",
+    "Destroy를 먼저 해야 Remove를 할 수 있다",
+    "Hp가 음수가 되면 비교할 수 없다",
+    "Remove는 번호만 받는다"
+   ],
+   "answer": 0,
+   "notes": [
+    "맞습니다. 쓰러진 적을 따로 모았다가 돌기가 끝난 뒤 지우고 Destroy하면 됩니다.",
+    "순서를 바꿔도 도는 중에 목록이 바뀌는 문제는 그대로입니다.",
+    "음수도 0과 비교할 수 있습니다.",
+    "Remove는 항목 자체를 받고, 번호로 지우는 것은 RemoveAt입니다."
+   ]
+  },
+  "explain": "Remove 다음 차례로 넘어갈 때 foreach가 목록이 바뀐 것을 알아채고 예외를 냅니다."
+ },
+ {
+  "id": "A2-b2",
+  "tier": "boss",
+  "kind": "bug",
+  "tags": [
+   "도는 중에 지우기"
+  ],
+  "q": "이벤트를 받은 쪽이 그 안에서 같은 이벤트를 다시 알리면, 바깥쪽 알림이 도중에 오류로 멈춥니다. 문제가 있는 줄을 고르세요.",
+  "code": "static Dictionary<string, List<Action>> handlersByEvent = new Dictionary<string, List<Action>>();\nstatic List<Action> handlerBuffer = new List<Action>();\npublic static void Publish(string eventName) {\n    handlerBuffer.Clear();\n    handlerBuffer.AddRange(handlersByEvent[eventName]);\n    foreach (Action handler in handlerBuffer) {\n        handler.Invoke();\n    }\n}",
+  "answer": 4,
+  "lineNote": "이 줄만으로는 순회가 깨지지 않습니다.",
+  "reason": {
+   "q": "그 줄이 왜 문제인가요?",
+   "choices": [
+    "안쪽 Publish가 같은 static 목록을 비우고 다시 채워서, 바깥 foreach가 돌던 목록이 바뀐다",
+    "Clear는 목록의 용량까지 0으로 줄여서 느려진다",
+    "Action은 Invoke로 부를 수 없다",
+    "Dictionary에서 꺼낸 List는 다른 목록에 담을 수 없다"
+   ],
+   "answer": 0,
+   "notes": [
+    "맞습니다. 호출마다 자기 목록을 따로 쓰면 됩니다. 예를 들어 호출할 때마다 목록 복사본을 빌려 쓰고, 끝나면 돌려줍니다.",
+    "Clear는 Count만 0으로 만들고 용량은 그대로 둡니다. 속도 문제도 아닙니다.",
+    "Action은 Invoke로 부를 수 있습니다.",
+    "AddRange로 항목을 옮겨 담을 수 있습니다."
+   ]
+  },
+  "explain": "모든 호출이 static 목록 하나를 같이 쓰는 것이 원인입니다. 이벤트를 받은 쪽이 Publish를 또 부르면, 바깥 호출이 아직 돌고 있는 목록이 비워졌다가 다시 채워져 foreach가 InvalidOperationException을 냅니다."
+ }
+]

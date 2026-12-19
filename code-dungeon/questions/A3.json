@@ -1,0 +1,289 @@
+[
+ {
+  "id": "A3-m1",
+  "tier": "mob",
+  "kind": "ox",
+  "tags": [
+   "Awake와 Start"
+  ],
+  "q": "Start는 Awake보다 먼저 불린다.",
+  "choices": [
+   "O",
+   "X"
+  ],
+  "answer": 1,
+  "explain": "Awake가 먼저입니다. Awake는 오브젝트가 만들어질 때, Start는 첫 Update 바로 전에 불립니다. 자기 준비는 Awake에서, 다른 오브젝트와 연결하는 일은 Start에서 하는 경우가 많습니다.",
+  "story": "S06",
+  "storyFit": "similar"
+ },
+ {
+  "id": "A3-m2",
+  "tier": "mob",
+  "kind": "choice",
+  "tags": [
+   "매 프레임 함수"
+  ],
+  "q": "플레이어가 Update에서 움직인 뒤에 카메라가 따라가게 하려면, 카메라 코드를 어디에 두는 것이 좋나?",
+  "choices": [
+   "Awake",
+   "Start",
+   "FixedUpdate",
+   "LateUpdate"
+  ],
+  "answer": 3,
+  "notes": [
+   "Awake는 한 번만 불립니다.",
+   "Start도 한 번만 불립니다.",
+   "물리 계산용이라 프레임과 박자가 다를 수 있습니다.",
+   "모든 Update가 끝난 뒤 불려서, 플레이어가 이번 프레임에 움직인 뒤의 위치를 따라갑니다."
+  ],
+  "explain": "따라가는 쪽은 LateUpdate에 두면 떨림이 줄어듭니다.",
+  "story": "S12",
+  "storyFit": "similar"
+ },
+ {
+  "id": "A3-m3",
+  "tier": "mob",
+  "kind": "ox",
+  "tags": [
+   "매 프레임 함수"
+  ],
+  "q": "Rigidbody에 힘을 주는 코드는 보통 FixedUpdate에 둔다.",
+  "choices": [
+   "O",
+   "X"
+  ],
+  "answer": 0,
+  "explain": "FixedUpdate는 물리 계산과 같은 일정한 간격으로 불립니다. 입력은 Update에서 읽고, 힘은 FixedUpdate에서 주는 방식이 흔합니다.",
+  "story": "S11",
+  "storyFit": "same"
+ },
+ {
+  "id": "A3-m4",
+  "tier": "mob",
+  "kind": "ox",
+  "tags": [
+   "코루틴"
+  ],
+  "q": "컴포넌트를 enabled = false 로 끄면, 그 컴포넌트가 돌리던 코루틴도 멈춘다.",
+  "choices": [
+   "O",
+   "X"
+  ],
+  "answer": 1,
+  "explain": "코루틴은 컴포넌트를 꺼도 계속 돕니다. 게임오브젝트를 끄거나 파괴하면 멈추고, 직접 멈추려면 StopCoroutine을 부릅니다.",
+  "story": "S05",
+  "storyFit": "similar"
+ },
+ {
+  "id": "A3-m5",
+  "tier": "mob",
+  "kind": "choice",
+  "tags": [
+   "파괴 시점"
+  ],
+  "q": "Destroy(gameObject)를 부르면 오브젝트는 언제 사라지나?",
+  "choices": [
+   "부른 즉시, 다음 줄부터 없다",
+   "이번 프레임의 Update 루프가 끝난 뒤",
+   "다음 씬을 불러올 때",
+   "1초 뒤"
+  ],
+  "answer": 1,
+  "notes": [
+   "다음 줄에서는 아직 오브젝트가 남아 있습니다.",
+   "실제 파괴는 이번 Update 루프가 끝난 뒤, 화면을 그리기 전에 일어납니다.",
+   "씬과 관계없이 이번 프레임에 사라집니다.",
+   "시간을 두려면 Destroy(obj, 1f)처럼 두 번째 값을 넣습니다."
+  ],
+  "explain": "Destroy를 부른 뒤에도 그 프레임 안에서는 오브젝트가 남아 있다는 점을 기억해 둡니다.",
+  "story": "S01",
+  "storyFit": "similar"
+ },
+ {
+  "id": "A3-m6",
+  "tier": "mob",
+  "kind": "blank",
+  "tags": [
+   "코루틴"
+  ],
+  "q": "코루틴 안에서 다음 프레임까지 기다리려면 yield return ___ ; 를 쓴다.",
+  "choices": [
+   "null",
+   "break",
+   "return",
+   "continue"
+  ],
+  "answer": 0,
+  "notes": [
+   "다음 프레임의 Update가 끝난 뒤 이어서 실행됩니다.",
+   "yield break는 코루틴을 끝냅니다.",
+   "코루틴 안에서는 yield return 뒤에 기다릴 것을 둡니다.",
+   "continue는 반복문의 다음 차례로 넘어가는 말입니다."
+  ],
+  "explain": "초 단위로 기다리려면 yield return new WaitForSeconds(초)를 씁니다.",
+  "story": "S02",
+  "storyFit": "similar"
+ },
+ {
+  "id": "A3-m7",
+  "tier": "mob",
+  "kind": "ox",
+  "tags": [
+   "Awake와 Start"
+  ],
+  "q": "게임오브젝트는 켜져 있고 스크립트 컴포넌트만 꺼져 있어도, Awake는 불린다.",
+  "choices": [
+   "O",
+   "X"
+  ],
+  "answer": 0,
+  "explain": "게임오브젝트가 켜져 있으면, 스크립트 컴포넌트가 꺼져 있어도 Awake는 불립니다. Start와 Update는 컴포넌트가 켜져 있어야 불립니다.",
+  "story": "S05",
+  "storyFit": "similar"
+ },
+ {
+  "id": "A3-e1",
+  "tier": "elite",
+  "kind": "order",
+  "tags": [
+   "Awake와 Start",
+   "매 프레임 함수"
+  ],
+  "q": "처음 켜진 오브젝트의 첫 프레임에서 불리는 순서대로 누르세요.",
+  "items": [
+   "Awake",
+   "OnEnable",
+   "Start",
+   "FixedUpdate",
+   "Update",
+   "LateUpdate"
+  ],
+  "explain": "처음 켜진 오브젝트는 Awake → OnEnable → Start 순서로 준비하고, 그다음 FixedUpdate → Update → LateUpdate가 돕니다. FixedUpdate는 물리 간격에 따라 한 프레임에 여러 번 불리거나 한 번도 불리지 않을 수 있습니다.",
+  "story": "S03",
+  "storyFit": "similar"
+ },
+ {
+  "id": "A3-e2",
+  "tier": "elite",
+  "kind": "output",
+  "tags": [
+   "Awake와 Start"
+  ],
+  "q": "이 컴포넌트가 붙은 오브젝트가 처음 켜진 프레임에 찍히는 순서는?",
+  "code": "private void Awake()     { Debug.Log(\"[LifecycleTest] Awake\"); }\nprivate void Start()     { Debug.Log(\"[LifecycleTest] Start\"); }\nprivate void OnEnable()  { Debug.Log(\"[LifecycleTest] OnEnable\"); }\nprivate void Update()    { Debug.Log(\"[LifecycleTest] Update\"); enabled = false; }\nprivate void OnDisable() { Debug.Log(\"[LifecycleTest] OnDisable\"); }",
+  "choices": [
+   "Awake → OnEnable → Start → Update → OnDisable",
+   "Awake → Start → OnEnable → Update → OnDisable",
+   "OnEnable → Awake → Start → Update → OnDisable",
+   "Awake → OnEnable → Start → Update"
+  ],
+  "answer": 0,
+  "notes": [
+   "Awake, OnEnable, Start, 첫 Update 순서이고, enabled = false 가 되는 순간 OnDisable이 불립니다.",
+   "OnEnable은 Start보다 먼저입니다.",
+   "Awake가 OnEnable보다 먼저입니다.",
+   "컴포넌트를 끄면 그 자리에서 OnDisable이 불립니다."
+  ],
+  "explain": "코드에 적힌 순서가 아니라 Unity가 부르는 순서대로 찍힙니다.",
+  "story": "S06",
+  "storyFit": "similar"
+ },
+ {
+  "id": "A3-e3",
+  "tier": "elite",
+  "kind": "output",
+  "tags": [
+   "코루틴"
+  ],
+  "q": "첫 두 프레임 동안 찍히는 순서는?",
+  "code": "private IEnumerator Start() {\n    Debug.Log(\"[CoroutineTest] Start 앞부분\");\n    yield return null;\n    Debug.Log(\"[CoroutineTest] Start 뒷부분\");\n}\nprivate void Update() { Debug.Log(\"[CoroutineTest] Update\"); }",
+  "choices": [
+   "Start 앞부분 → Start 뒷부분 → Update → Update",
+   "Start 앞부분 → Update → Start 뒷부분 → Update",
+   "Start 앞부분 → Update → Update → Start 뒷부분",
+   "Update → Start 앞부분 → Update → Start 뒷부분"
+  ],
+  "answer": 2,
+  "explain": "Start가 코루틴이면 앞부분을 실행하고 yield return null에서 멈춥니다. 첫 프레임의 Update가 찍히고, 다음 프레임에는 Update가 먼저 찍힌 뒤 코루틴이 이어져 Start 뒷부분을 찍습니다.",
+  "story": "S02",
+  "storyFit": "similar"
+ },
+ {
+  "id": "A3-b1",
+  "tier": "boss",
+  "kind": "hypo",
+  "tags": [
+   "코루틴",
+   "가설 세우기"
+  ],
+  "q": "증상: 적이 쓰러지는 연출이 나오는 동안에도 플레이어가 피해를 받습니다. 원인 후보 두 개를 고르세요.",
+  "choices": [
+   "쓰러진 뒤에도 공격 코루틴이 멈추지 않았다",
+   "쓰러짐 상태인데도 Update의 공격 판정이 그대로 돈다",
+   "피해 숫자가 화면에 늦게 뜬다",
+   "쓰러지는 연출의 색이 바뀌지 않았다"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "notes": [
+   "코루틴은 컴포넌트를 꺼도 멈추지 않습니다. 쓰러질 때 StopCoroutine을 부르지 않으면 공격이 이어집니다.",
+   "Update에 상태 확인이 없으면 쓰러지는 연출 중에도 공격합니다. B2 상태로 생각하기와 이어집니다.",
+   "증상은 피해를 실제로 받는다는 것이라, 표시가 늦은 것만으로는 설명되지 않습니다.",
+   "색은 피해와 관계가 없습니다."
+  ],
+  "reason": {
+   "q": "두 후보를 가르기 위해 먼저 찍어 볼 로그는?",
+   "choices": [
+    "피해를 주는 함수에서 적의 상태와, 그 함수를 부른 곳(코루틴인지 Update인지)을 찍는다",
+    "플레이어의 이동 속도를 찍는다",
+    "매 프레임 모든 오브젝트의 이름을 찍는다",
+    "로그 없이 적 코드를 처음부터 다시 짠다"
+   ],
+   "answer": 0,
+   "notes": [
+    "두 후보를 한 번에 가를 수 있습니다. 쓰러짐 상태에서 이 로그가 찍히면, 누가 불렀는지로 원인이 갈립니다.",
+    "피해와 관계없는 값입니다.",
+    "로그가 너무 많아 필요한 줄을 찾기 어렵습니다.",
+    "원인을 모른 채 다시 짜면 같은 버그가 다시 생길 수 있습니다."
+   ]
+  },
+  "explain": "가설은 두 개 이상 세우고, 그 둘을 한 번에 가를 수 있는 로그부터 찍습니다. 「뒤통수를 조심해」에서 실제 원인은 따로 있었습니다. 넉다운 연출을 기다리는 1.8초 동안 콜라이더가 살아 있어 상태 전환이 다시 불렸고, 상태 전환 맨 앞에 IsKnockDown 가드를 두어 막았습니다.",
+  "story": "S01",
+  "storyFit": "same"
+ },
+ {
+  "id": "A3-e4",
+  "tier": "elite",
+  "kind": "bug",
+  "tags": [
+   "코루틴"
+  ],
+  "q": "적이 3초 동안 둘러본 뒤 순찰로 돌아가야 하는데, 1초 만에 움직입니다. 문제가 있는 줄을 고르세요.",
+  "code": "private const float LookAroundSeconds = 3f;\nprivate const float StepSeconds = 1f;\nIEnumerator LookAround() {\n    float totalTimer = 0f;\n    while (totalTimer < StepSeconds) {\n        totalTimer += Time.deltaTime;\n        yield return null;\n    }\n    ChangeState(EnemyState.Patrol);\n}",
+  "answer": 5,
+  "lineNote": "이 줄은 의도대로 동작합니다.",
+  "explain": "반복 조건에 LookAroundSeconds가 아니라 StepSeconds를 써서 1초가 지나면 반복이 끝납니다. 기다리는 시간이 이상하면 totalTimer를 로그로 찍어 보면 어디서 멈추는지 바로 보입니다.",
+  "story": "S02",
+  "storyFit": "same"
+ },
+ {
+  "id": "A3-m8",
+  "tier": "mob",
+  "kind": "ox",
+  "tags": [
+   "매 프레임 함수"
+  ],
+  "q": "컴포넌트를 enabled = false로 끄면 OnTriggerEnter도 더 이상 불리지 않는다.",
+  "choices": [
+   "O",
+   "X"
+  ],
+  "answer": 1,
+  "explain": "꺼진 MonoBehaviour도 OnTriggerEnter 같은 충돌 이벤트는 받습니다. 끈 동안 반응하지 않게 하려면 함수 맨 앞에서 enabled를 확인합니다.",
+  "story": "S05",
+  "storyFit": "same"
+ }
+]

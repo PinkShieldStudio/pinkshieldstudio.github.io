@@ -118,7 +118,7 @@ dl { margin: 0; } dt { color: var(--ps-muted); font-size: 15px; } dd { margin: 0
 .units { max-width: 820px; } .unit ul { list-style: none; margin: 14px 0 0; padding: 0; }
 .unit li { padding: 16px 0; border-top: 1px solid var(--ps-line); } .unit .u-head { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; align-items: baseline; } .unit h3 { font-size: 19px; }
 .unit dl { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 4px 16px; margin-top: 8px; font-size: 16px; line-height: 1.7; } .unit dt { padding-top: 1px; } .unit dd { margin: 0; }
-/* 코드 던전 자리: 지금은 건우 계정에서만 열리는 링크입니다. 공개 전에 자리를 옮깁니다 */
+/* 코드 던전 자리: 같은 사이트의 code-dungeon/ 폴더로 이어집니다 */
 .dungeon { max-width: 820px; margin-top: 36px; padding: 20px 24px; border: 1px solid var(--ps-line); border-radius: var(--radius); } .dungeon h2 { margin-top: 0; font-size: 20px; } .dungeon h2 a::after { content: ' \2197'; color: var(--ps-muted); } .dungeon p { margin-top: 6px; }
 .tool { margin-top: 36px; max-width: 820px; } .tool header { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: space-between; margin-bottom: 6px; }
 .tool h2 { font-size: 20px; margin: 0; } .tool p { margin: 0 0 12px; color: var(--ps-muted); font-size: 16px; }
@@ -284,7 +284,7 @@ footer { border-top: 1px solid var(--ps-line); padding: 28px 0 44px; color: var(
 <section data-view="study" hidden><div class="wrap page">
   <h1>PinkShield Study</h1>
   <p class="lede">AI가 쓴 코드를 제가 읽고 판단하려고 공부하는 곳입니다. 코딩 기초부터 설계, 버그 찾기까지 단원마다 배운 것을 남깁니다.</p>
-  <section class="dungeon"><h2>코드 던전</h2><p>C#과 Unity 기초를 하루 10분씩 익히는 퀴즈 던전입니다.</p><p class="todo">준비 중</p></section><!-- 공개 주소가 생기면 h2에 링크를 답니다 -->
+  <section class="dungeon"><h2><a href="code-dungeon/">코드 던전</a></h2><p>C#과 Unity 기초를 하루 10분씩 익히는 퀴즈 던전입니다.</p></section>
   <div class="units">
     <section class="unit"><h2>A. C# 기초</h2><ul>
       <li><div class="u-head"><h3>값과 참조</h3><span class="todo">준비 중</span></div><dl><dt>배우는 것</dt><dd>struct와 class가 대입될 때 어떻게 다르게 복사되는지, null이 무엇인지 배웁니다.</dd><dt>해 볼 것</dt><dd>체력을 struct와 class로 각각 만들고, 대입한 뒤 결과를 먼저 예측하고 확인합니다.</dd><dt>내 프로젝트에서</dt><dd>Unity에서 <code>transform.position.x = 5;</code>가 오류 나는 이유와 이어집니다.</dd></dl></li>
