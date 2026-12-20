@@ -15,11 +15,11 @@ const TEXT = [
   ['.bar nav a[href="#goodnible"]', 'Projects'],
   ['.bar nav a[href="#club"]', 'PinkShield Devlog'],
   ['.hero h1', '<span>I make games,</span> <span>and share how I make them</span>'],
-  ['.hero .say > p', 'PinkShield Studio is a new one-person game studio. Right now I’m working with AI on Goodnible, a game where a party joins forces to take down bosses.'],
-  ['.hero .btn', 'See how far Goodnible has come'],
+  ['.hero .say > p', 'PinkShield Studio is a new one-person game studio. Right now I’m working with AI on Goodnevil, a game where a party joins forces to take down bosses.'],
+  ['.hero .btn', 'See how far Goodnevil has come'],
   ['.origin > h2', 'How PinkShield Started'],
   ['.origin > p:nth-of-type(1)', 'Hi, I’m PinkShield.'],
-  ['.origin > p:nth-of-type(2)', 'In a World of Warcraft (WoW) dungeon, the fun is the whole party pulling together to bring the boss down. I’m turning that into a game that players who know WoW can pick up and enjoy. That game is Goodnible.'],
+  ['.origin > p:nth-of-type(2)', 'In a World of Warcraft (WoW) dungeon, the fun is the whole party pulling together to bring the boss down. I’m turning that into a game that players who know WoW can pick up and enjoy. That game is Goodnevil.'],
   ['.origin > p:nth-of-type(3)', 'PinkShield is the name of my YouTube channel and of my pink-haired Gnome Warrior on WoW Classic Hardcore, where a character who dies is gone for good. Every time the character died, I started over from level 1, and I streamed that run with my viewers. The name became a second identity for me.'],
   // 선생님 이름: 2026-12-20 이름을 뺌(선택 기준 4). 쌤이 괜찮다고 하시면 되돌림 (index.html 같은 문단도)
   ['.origin > p:nth-of-type(4)', 'In middle school, I wanted to be a game developer. In late April 2026, I picked that up again by joining a game development academy. At first I split my time between WoW streams and development. Then my instructor told me to “give it one real month,” and from November I focused only on development. Since then I’ve been making games with AI, and I finished the course on December 15.'],
@@ -34,15 +34,15 @@ const TEXT = [
         <li><time>Level 57</time>Killed by Archmage Allistarj, a quest mob that’s hard to survive unless you know what’s coming.</li>
         <li><time>Level 60 (max level)</time>Died twice at max level after first reaching it, once in a raid after stepping out of the healer’s line of sight. The current PinkShield has stayed alive since.</li>
       `],
-  ['[data-view=studio] .sec:nth-of-type(2) > h2', 'Goodnible'],
+  ['[data-view=studio] .sec:nth-of-type(2) > h2', 'Goodnevil'],
   ['[data-view=studio] .sec:nth-of-type(2) .more', 'See full development progress'],
   ['[data-view=studio] .sec:nth-of-type(3) > h2', 'PinkShield Devlog'],
   ['[data-view=studio] .sec:nth-of-type(3) > p', 'Problems I ran into while making games with AI, plus the rules and templates I made to fix them. No sign-up. Read them, copy them, and use them right away.'],
   ['[data-view=studio] .sec:nth-of-type(3) > .more', 'See all posts and the toolkit'],
   ['[data-view=studio] .sec:nth-of-type(4) > h2', 'What is PinkShield Studio?'],
   ['[data-view=studio] .sec:nth-of-type(4) .two > p:nth-child(1)', '“PinkShield Studio” is the name of the game company I plan to found. It isn’t registered yet. I design, play, and fix things on my own. I decide what to build and how it’s designed. AI handles the implementation.'],
-  ['[data-view=studio] .sec:nth-of-type(4) .two > p:nth-child(2)', 'The Warrior in Goodnible also uses “Pink Shield,” a skill that briefly blocks all damage.<br><a class="more" href="https://pinkshield.github.io/portfolio/">See my earlier games in my portfolio ↗</a>'],
-  ['[data-view=goodnible] h1', 'Goodnible <span class="muted" style="font-weight:800">구드니블</span>'],
+  ['[data-view=studio] .sec:nth-of-type(4) .two > p:nth-child(2)', 'The Warrior in Goodnevil also uses “Pink Shield,” a skill that briefly blocks all damage.<br><a class="more" href="https://pinkshield.github.io/portfolio/">See my earlier games in my portfolio ↗</a>'],
+  ['[data-view=goodnible] h1', 'Goodnevil <span class="muted" style="font-weight:800">구드니블</span>'],
   ['[data-view=goodnible] .page > h2', 'Six milestones to launch'],
   ['[data-view=goodnible] .page > h2 + .muted', 'Each milestone is defined by what a player can do once it’s done. I keep fixing finished milestones as I play.'],
   ['[data-view=goodnible] .two:last-child > div:nth-child(1) h2', 'Recently done'],
@@ -64,22 +64,22 @@ const TEXT = [
   ['[data-view=study] .units', `
     <section class="unit"><h2>A. C# basics</h2><ul>
       <li><div class="u-head"><h3>Values and references</h3><span class="todo">Coming soon</span></div><dl><dt>What I learn</dt><dd>I learn how a struct and a class are copied differently on assignment, and what null is.</dd><dt>What I try</dt><dd>I make health as a struct and as a class, assign each one, then predict the result before I check it.</dd><dt>In my projects</dt><dd>This connects to why <code>transform.position.x = 5;</code> is an error in Unity.</dd></dl></li>
-      <li><div class="u-head"><h3>Collections and loops</h3><span class="todo">Coming soon</span></div><dl><dt>What I learn</dt><dd>I learn how arrays, List, and Dictionary differ, and what goes wrong when an item is removed from a list in the middle of a loop over it.</dd><dt>What I try</dt><dd>I build a manager that safely removes defeated enemies from a list.</dd><dt>In my projects</dt><dd>This connects to managing the list of monsters in Goodnible.</dd></dl></li>
+      <li><div class="u-head"><h3>Collections and loops</h3><span class="todo">Coming soon</span></div><dl><dt>What I learn</dt><dd>I learn how arrays, List, and Dictionary differ, and what goes wrong when an item is removed from a list in the middle of a loop over it.</dd><dt>What I try</dt><dd>I build a manager that safely removes defeated enemies from a list.</dd><dt>In my projects</dt><dd>This connects to managing the list of monsters in Goodnevil.</dd></dl></li>
       <li><div class="u-head"><h3>Unity execution order</h3><span class="todo">Coming soon</span></div><dl><dt>What I learn</dt><dd>I learn the order in which Awake, OnEnable, Start, Update, FixedUpdate, and LateUpdate are called, and when coroutines and objects go away.</dd><dt>What I try</dt><dd>I log the order, put it in a table, and stop a coroutine at the right time.</dd><dt>In my projects</dt><dd>This connects to the bug in Watch Your Back where a defeated enemy kept attacking.</dd></dl></li>
     </ul></section>
     <section class="unit"><h2>B. Computational thinking</h2><ul>
-      <li><div class="u-head"><h3>Breaking problems down</h3><span class="todo">Coming soon</span></div><dl><dt>What I learn</dt><dd>I learn to break a big problem into small ones, find similar shapes, keep only the core, and put the steps in order. These four are called computational thinking.</dd><dt>What I try</dt><dd>Before writing code, I write one feature as 10 lines of pseudocode (plain-language steps written in order, like code).</dd><dt>In my projects</dt><dd>This connects to redesigning the chest flow in Goodnible.</dd></dl></li>
+      <li><div class="u-head"><h3>Breaking problems down</h3><span class="todo">Coming soon</span></div><dl><dt>What I learn</dt><dd>I learn to break a big problem into small ones, find similar shapes, keep only the core, and put the steps in order. These four are called computational thinking.</dd><dt>What I try</dt><dd>Before writing code, I write one feature as 10 lines of pseudocode (plain-language steps written in order, like code).</dd><dt>In my projects</dt><dd>This connects to redesigning the chest flow in Goodnevil.</dd></dl></li>
       <li><div class="u-head"><h3>Thinking in states</h3><span class="todo">Coming soon</span></div><dl><dt>What I learn</dt><dd>I build a state machine (a structure that is in only one state at a time) with enum and switch, and I learn the State pattern.</dd><dt>What I try</dt><dd>I build an enemy AI with four states: idle, chase, attack, and defeated. In the defeated state, it does nothing.</dd><dt>In my projects</dt><dd>I look at the defeated-enemy bug from the Unity execution order unit again, this time from the state side.</dd></dl></li>
       <li><div class="u-head"><h3>Hunting bugs with hypotheses</h3><span class="todo">Coming soon</span></div><dl><dt>What I learn</dt><dd>I learn to find bugs in order (observe, hypothesize, verify) and to narrow down a suspect section by cutting it in half.</dd><dt>What I try</dt><dd>I find three bugs planted on purpose, using the “Log for bugs that took over 30 minutes” template.</dd><dt>In my projects</dt><dd>I use that template from the PinkShield Devlog toolkit myself.</dd></dl></li>
     </ul></section>
     <section class="unit"><h2>C. Design basics</h2><ul>
       <li><div class="u-head"><h3>Splitting responsibilities</h3><span class="todo">Coming soon</span></div><dl><dt>What I learn</dt><dd>I learn the single responsibility principle (SRP: a class should have one reason to change), cohesion and coupling, and giant classes.</dd><dt>What I try</dt><dd>I draw how to split a 400-line example class before I write any code.</dd><dt>In my projects</dt><dd>This connects to the 1,044-line CardRevealer case in PinkShield Devlog.</dd></dl></li>
-      <li><div class="u-head"><h3>Events and dependency direction</h3><span class="todo">Coming soon</span></div><dl><dt>What I learn</dt><dd>I learn C# event and Action, the Observer pattern (one side announces what happened, and whoever cares listens), and who needs to know about whom.</dd><dt>What I try</dt><dd>When health reaches 0, I make the UI, sound, and score each react on their own. The health code knows nothing about those three.</dd><dt>In my projects</dt><dd>This connects to the co-op bonus notice in Goodnible.</dd></dl></li>
-      <li><div class="u-head"><h3>Interfaces and polymorphism</h3><span class="todo">Coming soon</span></div><dl><dt>What I learn</dt><dd>I learn interface and the Strategy pattern (a structure for swapping in different ways to do the same job).</dd><dt>What I try</dt><dd>I make each monster react to mud in its own way.</dd><dt>In my projects</dt><dd>This connects to the rule in Goodnible that each monster reacts to mud differently.</dd></dl></li>
-      <li><div class="u-head"><h3>Separating data from logic</h3><span class="todo">Coming soon</span></div><dl><dt>What I learn</dt><dd>I learn ScriptableObject (a Unity asset that holds data) and how to read values from a table.</dd><dt>What I try</dt><dd>I move weapon stats into a ScriptableObject and tune the balance without changing code.</dd><dt>In my projects</dt><dd>This connects to the chest and weather values in Goodnible.</dd></dl></li>
+      <li><div class="u-head"><h3>Events and dependency direction</h3><span class="todo">Coming soon</span></div><dl><dt>What I learn</dt><dd>I learn C# event and Action, the Observer pattern (one side announces what happened, and whoever cares listens), and who needs to know about whom.</dd><dt>What I try</dt><dd>When health reaches 0, I make the UI, sound, and score each react on their own. The health code knows nothing about those three.</dd><dt>In my projects</dt><dd>This connects to the co-op bonus notice in Goodnevil.</dd></dl></li>
+      <li><div class="u-head"><h3>Interfaces and polymorphism</h3><span class="todo">Coming soon</span></div><dl><dt>What I learn</dt><dd>I learn interface and the Strategy pattern (a structure for swapping in different ways to do the same job).</dd><dt>What I try</dt><dd>I make each monster react to mud in its own way.</dd><dt>In my projects</dt><dd>This connects to the rule in Goodnevil that each monster reacts to mud differently.</dd></dl></li>
+      <li><div class="u-head"><h3>Separating data from logic</h3><span class="todo">Coming soon</span></div><dl><dt>What I learn</dt><dd>I learn ScriptableObject (a Unity asset that holds data) and how to read values from a table.</dd><dt>What I try</dt><dd>I move weapon stats into a ScriptableObject and tune the balance without changing code.</dd><dt>In my projects</dt><dd>This connects to the chest and weather values in Goodnevil.</dd></dl></li>
     </ul></section>
     <section class="unit"><h2>D. Finding bugs myself</h2><ul>
-      <li><div class="u-head"><h3>Playtesting</h3><span class="todo">Coming soon</span></div><dl><dt>What I learn</dt><dd>I learn repro steps (the steps that make a bug happen again), test scenarios, and edge cases (what happens at the extremes, like when a value is 0 or at its largest).</dd><dt>What I try</dt><dd>For one feature AI built, I write five “this will probably break it” scenarios and play them myself.</dd><dt>In my projects</dt><dd>This connects to the Day 3 boss scene in the Goodnible demo.</dd></dl></li>
+      <li><div class="u-head"><h3>Playtesting</h3><span class="todo">Coming soon</span></div><dl><dt>What I learn</dt><dd>I learn repro steps (the steps that make a bug happen again), test scenarios, and edge cases (what happens at the extremes, like when a value is 0 or at its largest).</dd><dt>What I try</dt><dd>For one feature AI built, I write five “this will probably break it” scenarios and play them myself.</dd><dt>In my projects</dt><dd>This connects to the Day 3 boss scene in the Goodnevil demo.</dd></dl></li>
       <li><div class="u-head"><h3>Debug logs</h3><span class="todo">Coming soon</span></div><dl><dt>What I learn</dt><dd>I learn what to log, logs that fire only when a condition is met, log levels (info, warning, error), and how to log only when state changes.</dd><dt>What I try</dt><dd>I design state-change logs for an enemy AI and find the cause of a bug from the logs alone.</dd><dt>In my projects</dt><dd>This connects to the bug where the tutorial repeated without end.</dd></dl></li>
       <li><div class="u-head"><h3>Code analysis</h3><span class="todo">Coming soon</span></div><dl><dt>What I learn</dt><dd>I learn code reading, a review checklist, a feel for spotting slow code (a loop inside a loop, Find every frame), and EditMode tests (automated tests that run without playing).</dd><dt>What I try</dt><dd>I judge one piece of AI-written code with the checklist and write three tests.</dd><dt>In my projects</dt><dd>This connects to the four incidents I found in 19 commits AI pushed overnight.</dd></dl></li>
     </ul></section>
@@ -179,7 +179,7 @@ const ATTR = [
   ['.bar nav', 'aria-label', 'Main menu'],
   // 게시판 설명 (마우스를 올리면 보이는 한 줄). 새 게시판을 더하면 여기도 함께 씁니다
   ['.bar nav a[href="#studio"]', 'data-tip', 'What it is and how it started.'],
-  ['.bar nav a[href="#goodnible"]', 'data-tip', 'How far Goodnible has come.'],
+  ['.bar nav a[href="#goodnible"]', 'data-tip', 'How far Goodnevil has come.'],
   ['.bar nav a[href="#club"]', 'data-tip', 'I design, AI builds.'],
   ['.bar nav a[href="#study"]', 'data-tip', 'Understand it before AI builds it.'],
   ['.hero .char img', 'alt', 'Pixel art of a pink-haired warrior blocking an attack with a pink shield and striking back with a sword'],
@@ -257,7 +257,7 @@ function swapGame(en) {
   document.querySelectorAll('[data-now]').forEach(dl => { const dt = dl.querySelectorAll('dt'); ['Working on now', 'Up next', 'Last checked'].forEach((t, i) => dt[i] && (dt[i].textContent = t)); });
   document.querySelectorAll('[data-shield]').forEach(fig => {
     const svg = fig.querySelector('svg'), flag = fig.querySelectorAll('.flag text'), cap = fig.querySelector('figcaption');
-    if (svg) svg.setAttribute('aria-label', `Goodnible development: ${GAME.stage - 1} of 6 milestones done. Now on milestone ${GAME.stage}, “${name}.”`);
+    if (svg) svg.setAttribute('aria-label', `Goodnevil development: ${GAME.stage - 1} of 6 milestones done. Now on milestone ${GAME.stage}, “${name}.”`);
     if (flag[1]) flag[1].textContent = 'In progress';
     if (cap) cap.textContent = `The number on each plank is the milestone number. Planks turn pink from the bottom as each milestone is finished. The plank with the flag is the current milestone, “${name}.”`;
   });
