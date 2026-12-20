@@ -20,27 +20,18 @@ const TEXT = [
   ['.origin > h2', 'How PinkShield Started'],
   ['.origin > p:nth-of-type(1)', 'Hi, I’m PinkShield.'],
   ['.origin > p:nth-of-type(2)', 'In a World of Warcraft (WoW) dungeon, the fun is the whole party pulling together to bring the boss down. I’m turning that into a game that players who know WoW can pick up and enjoy. That game is Goodnevil.'],
-  ['.origin > p:nth-of-type(3)', 'PinkShield is the name of my YouTube channel and of my pink-haired Gnome Warrior on WoW Classic Hardcore, where a character who dies is gone for good. Every time the character died, I started over from level 1, and I streamed that run with my viewers. The name became a second identity for me.'],
+  ['.origin > p:nth-of-type(3)', 'PinkShield is the name I use on my WoW streams. My WoW Hardcore run is in the “<a href="https://www.youtube.com/playlist?list=PL1kgQYIsTqj46dIanfdtn3ZWOGYTU1cF6" target="_blank" rel="noopener">분홍방패의 시작</a>” (How PinkShield Started) playlist on YouTube.'],
   // 선생님 이름: 2026-12-20 이름을 뺌(선택 기준 4). 쌤이 괜찮다고 하시면 되돌림 (index.html 같은 문단도)
   ['.origin > p:nth-of-type(4)', 'In middle school, I wanted to be a game developer. In late April 2026, I picked that up again by joining a game development academy. At first I split my time between WoW streams and development. Then my instructor told me to “give it one real month,” and from November I focused only on development. Since then I’ve been making games with AI, and I finished the course on December 15.'],
   ['.origin > p:nth-of-type(5)', 'It took about 20 years to come back to a dream I had set aside. PinkShield Studio is where I keep going with it.'],
   ['.origin > p:nth-of-type(6)', 'I hope the games I make carry the love and grace of Jesus.'],
-  ['.journey summary', 'A pink-haired Gnome Warrior’s Hardcore run'],
-  ['.journey .log', `
-        <li><time>2019</time>First played WoW Classic.</li>
-        <li><time>2023</time>First try at Hardcore. Quit before level 30.</li>
-        <li><time>Late August 2024</time>Saw a video saying the new expansion was getting good reviews, came back to WoW, and made a pink-haired Gnome Warrior. Retail WoW plays very differently from Classic, so I moved to the Classic Hardcore realms I knew.</li>
-        <li><time>Level 5</time>First death. Inside a cave. Then a Defias Pillager’s Fireball in Westfall. More restarts followed.</li>
-        <li><time>Level 57</time>Killed by Archmage Allistarj, a quest mob that’s hard to survive unless you know what’s coming.</li>
-        <li><time>Level 60 (max level)</time>Died twice at max level after first reaching it, once in a raid after stepping out of the healer’s line of sight. The current PinkShield has stayed alive since.</li>
-      `],
   ['[data-view=studio] .sec:nth-of-type(2) > h2', 'Goodnevil'],
   ['[data-view=studio] .sec:nth-of-type(2) .more', 'See full development progress'],
   ['[data-view=studio] .sec:nth-of-type(3) > h2', 'PinkShield Devlog'],
   ['[data-view=studio] .sec:nth-of-type(3) > p', 'Problems I ran into while making games with AI, plus the rules and templates I made to fix them. No sign-up. Read them, copy them, and use them right away.'],
   ['[data-view=studio] .sec:nth-of-type(3) > .more', 'See all posts and the toolkit'],
-  ['[data-view=studio] .sec:nth-of-type(4) > h2', 'What is PinkShield Studio?'],
-  ['[data-view=studio] .sec:nth-of-type(4) .two > p:nth-child(1)', '“PinkShield Studio” is the name of the game company I plan to found. It isn’t registered yet. I design, play, and fix things on my own. I decide what to build and how it’s designed. AI handles the implementation.'],
+  ['[data-view=studio] .sec:nth-of-type(4) > h2', 'The name PinkShield'],
+  ['[data-view=studio] .sec:nth-of-type(4) .two > p:nth-child(1)', '“PinkShield Studio” is the name of the game company I plan to found. It isn’t registered yet.'],
   ['[data-view=studio] .sec:nth-of-type(4) .two > p:nth-child(2)', 'The Warrior in Goodnevil also uses “Pink Shield,” a skill that briefly blocks all damage.<br><a class="more" href="https://pinkshield.github.io/portfolio/">See my earlier games in my portfolio ↗</a>'],
   ['[data-view=goodnible] h1', 'Goodnevil <span class="muted" style="font-weight:800">구드니블</span>'],
   ['[data-view=goodnible] .page > h2', 'Six milestones to launch'],
