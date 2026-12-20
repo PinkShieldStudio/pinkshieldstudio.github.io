@@ -21,8 +21,8 @@ const TEXT = [
   ['.origin > p:nth-of-type(1)', 'Hi, I’m PinkShield.'],
   ['.origin > p:nth-of-type(2)', 'In a World of Warcraft (WoW) dungeon, the fun is the whole party pulling together to bring the boss down. I’m turning that into a game that players who know WoW can pick up and enjoy. That game is Goodnible.'],
   ['.origin > p:nth-of-type(3)', 'PinkShield is the name of my YouTube channel and of my pink-haired Gnome Warrior on WoW Classic Hardcore, where a character who dies is gone for good. Every time the character died, I started over from level 1, and I streamed that run with my viewers. The name became a second identity for me.'],
-  // Koohoo 쌤 이름: 빼 달라고 하시면 "Then my instructor, Koohoo, told me" → "Then my instructor told me" (index.html 같은 문단도)
-  ['.origin > p:nth-of-type(4)', 'In middle school, I wanted to be a game developer. In late April 2026, I picked that up again by joining a game development academy. At first I split my time between WoW streams and development. Then my instructor, Koohoo, told me to “give it one real month,” and from November I focused only on development. Since then I’ve been making games with AI, and I finished the course on December 15.'],
+  // 선생님 이름: 2026-12-20 이름을 뺌(선택 기준 4). 쌤이 괜찮다고 하시면 되돌림 (index.html 같은 문단도)
+  ['.origin > p:nth-of-type(4)', 'In middle school, I wanted to be a game developer. In late April 2026, I picked that up again by joining a game development academy. At first I split my time between WoW streams and development. Then my instructor told me to “give it one real month,” and from November I focused only on development. Since then I’ve been making games with AI, and I finished the course on December 15.'],
   ['.origin > p:nth-of-type(5)', 'It took about 20 years to come back to a dream I had set aside. PinkShield Studio is where I keep going with it.'],
   ['.origin > p:nth-of-type(6)', 'I hope the games I make carry the love and grace of Jesus.'],
   ['.journey summary', 'A pink-haired Gnome Warrior’s Hardcore run'],
