@@ -145,7 +145,13 @@ details.story.detailed .story-scene{display:block}
 .intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
 .intro h1{font:700 34px/1.2 var(--pix);color:var(--ink)}
 .intro .lede{margin-top:12px;color:var(--muted);font-size:17px}
-.rules{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+/* 규칙은 「규칙 보기」로 접고 핵심 한 줄만 늘 보입니다 (꼬리 점검 6) */
+.core{margin-top:14px;font-size:16px;color:var(--ink)}
+.rulebox{margin-top:6px}
+.rulebox summary{cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px;font:400 15px/1.4 var(--pix);color:var(--pink);list-style:none}
+.rulebox summary::-webkit-details-marker{display:none}
+.rulebox summary::before{content:'▸'}.rulebox[open] summary::before{content:'▾'}
+.rules{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:8px}
 .rules li{display:flex;gap:10px;font-size:15px}
 .rules b{font:400 14px/1.6 var(--pix);color:var(--pink);min-width:5.5em;flex:none}
 .units{display:grid;gap:14px}
@@ -186,6 +192,9 @@ details.qv .body ol{margin:10px 0 0;padding-left:22px}
 details.qv .body li{margin:4px 0}
 details.qv .body li.ok{color:var(--good)}
 footer{border-top:1px solid #2f3a4d;padding:22px 0 40px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}footer a{color:var(--ink);text-underline-offset:4px}
+/* 머리글 왼쪽: 스튜디오 사이트로 돌아가는 길 */
+.back{display:inline-flex;align-items:center;min-height:44px;font:400 14px/1.4 var(--pix);color:var(--muted);text-decoration:none}.back:hover{color:var(--ink)}
 
 @media (max-width:760px){
   .intro{grid-template-columns:minmax(0,1fr)}
@@ -199,6 +208,7 @@ footer{border-top:1px solid #2f3a4d;padding:22px 0 40px;font-size:14px;color:var
 </head>
 <body>
 <header><div class="wrap">
+  <a class="back" href="../#study">← PinkShield Study</a><!-- 퀴즈로 바로 들어온 사람도 스튜디오 사이트로 돌아갈 수 있게 (꼬리 점검 2) -->
   <div class="logo">코딩 던전<small>PinkShield Study · 하루 10분 한 판</small></div>
   <nav aria-label="메뉴">
     <button data-go="home" aria-current="page">던전</button>
@@ -225,7 +235,7 @@ footer{border-top:1px solid #2f3a4d;padding:22px 0 40px;font-size:14px;color:var
 </section>
 
 <main><div class="wrap" id="view"></div></main>
-<footer><div class="wrap">문제는 모두 AI가 쓴 검토 전 초안입니다. <span id="saveNote">기록은 이 기기의 브라우저에만 남습니다.</span></div></footer>
+<footer><div class="wrap"><p>문제는 모두 AI가 쓴 검토 전 초안입니다. <span id="saveNote">기록은 이 기기의 브라우저에만 남습니다.</span></p><a href="../">PinkShield Studio 홈</a></div></footer>
 
 <script>
 {
@@ -1258,7 +1268,15 @@ window.matchMedia?.('(prefers-reduced-motion: reduce)').addEventListener?.('chan
 startAmbient();
 
 // ---------- 화면 ----------
-let tab = 'home', listUnit = 'A1';
+let tab = 'home', listUnit = 'A1', rulesOpen = false;
+// 사이트의 「A1부터 입장」(code-dungeon/?unit=A1)으로 들어오면 그 단원 판을 바로 엽니다. 이어 하던 판이 있으면 그 판이 먼저입니다
+function startFromLink() {
+  const params = new URLSearchParams(location.search), want = params.get('unit');
+  if (!want) return;
+  params.delete('unit'); history.replaceState(null, '', location.pathname + (params.size ? '?' + params : '') + location.hash); // 새로 고침하면 첫 화면
+  if (run || !UNITS.some(u => u.id === want) || !Object.values(Q).some(q => q.unit === want)) return;
+  tab = 'home'; startRun(want);
+}
 function render() {
   $$('nav button').forEach(b => b.dataset.go === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   const due = loaded ? dueList().length : 0, cnt = $('#boxCnt'); cnt.hidden = !due; cnt.textContent = due;
@@ -1284,14 +1302,15 @@ function homeView() {
   return `<div class="intro"><div>
     <h1>오늘의 던전을 고르세요</h1>
     <p class="lede">한 판은 10분 안팎입니다. 개념을 아는지는 몹이, 코드를 따라 읽을 수 있는지는 정예가, 생각해서 고를 수 있는지는 보스가 묻습니다.</p>
-    <ul class="rules">
+    <p class="core">틀리면 하트가 줄고, 모르면 SOS를 누릅니다.</p>
+    <details class="rulebox"${rulesOpen ? ' open' : ''}><summary>규칙 보기</summary><ul class="rules">
       <li><b>층</b><span>일반 몹 5 → 정예 2 → 보스 1. 오늘 복습할 오답이 있으면 맨 앞에 나타납니다.</span></li>
       <li><b>하트 3개</b><span>틀리면 하나씩 잃고, 다 잃으면 그 판은 끝납니다. 기록은 남습니다.</span></li>
       <li><b>치명타</b><span>보스는 답과 이유를 함께 고릅니다. 답만 맞으면 절반 점수입니다.</span></li>
       <li><b>SOS</b><span>모르는 문제는 찍지 말고 SOS를 누릅니다. 해설을 보여 주고, 하트는 그대로 둔 채 오답 상자에 넣습니다.</span></li>
       <li><b>해설</b><span>맞혀도 해설을 보여 줍니다. 틀린 보기가 왜 틀렸는지까지 적었습니다.</span></li>
       <li><b>오답 상자</b><span>틀린 문제는 1일, 3일, 7일 뒤 다시 나타나고, 세 번 이어서 맞히면 졸업합니다.</span></li>
-    </ul>
+    </ul></details>
     ${due ? `<div class="due">오늘 다시 나타날 오답이 <b>${due}</b>개 있습니다. 어느 단원에 들어가도 맨 앞에서 만납니다(한 판에 3개까지).</div>` : ''}
     <div class="opts"><label><input type="checkbox" id="optTimer" ${save.settings.timer ? 'checked' : ''}> 몹 문제에 ${MOB_SEC}초 타이머 쓰기</label></div>
   </div><div class="units">${units}</div></div>`;
@@ -1427,12 +1446,15 @@ document.addEventListener('click', e => {
   if ('submit' in t.dataset) { judge(q.kind === 'order' ? run.seq : run.sel); return; }
 });
 document.addEventListener('change', e => { if (e.target.id === 'optTimer') { save.settings.timer = e.target.checked; persist(); } });
+// 첫 화면을 다시 그려도 펼친 규칙은 펼친 채로 둡니다
+document.addEventListener('toggle', e => { if (e.target.classList?.contains('rulebox')) rulesOpen = e.target.open; }, true);
 
 // 새 판이 올라와도 진행 중인 판이 이어지게 합니다
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({ run: run && !run.done ? { ...run } : null, tab }));
 const boot = async d => { await loadQuestions(); if (d?.run && d.run.floors?.every(f => Q[f.id])) { run = d.run; run.phase = run.phase === 'feedback' ? 'feedback' : 'ask';
-    if (!run.runQuestions) { run.runQuestions = {}; if (run.phase === 'feedback' || run.step === 2) run.runQuestions[floor().id] = Q[floor().id]; } } if (d?.tab) tab = d.tab; render(); }; // 이전 판에서 이어 온 답은 기본 순서이므로, 사본이 없으면 그 층만 기본값으로 둡니다
+    if (!run.runQuestions) { run.runQuestions = {}; if (run.phase === 'feedback' || run.step === 2) run.runQuestions[floor().id] = Q[floor().id]; } } if (d?.tab) tab = d.tab; render(); // 이전 판에서 이어 온 답은 기본 순서이므로, 사본이 없으면 그 층만 기본값으로 둡니다
+  startFromLink(); };
 render();
 hot?.ready ? hot.ready(boot) : boot(hot?.data ?? {});
 }
