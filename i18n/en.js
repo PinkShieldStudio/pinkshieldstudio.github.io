@@ -69,12 +69,17 @@ const TEXT = [
   `],
   ['#kit + .muted', 'Templates I made after running into problems while making games. Copy them and use them as-is.'],
   ['.tool:nth-of-type(1) h2', 'A rule that stops giant classes'],
-  ['.tool:nth-of-type(1) > p', 'Keeps one class from growing as it takes on many jobs. Paste this into your project’s <code>CLAUDE.md</code>, the rules file Claude Code reads every time it works. <a href="#post">The case behind this rule</a>'],
+  ['.tool:nth-of-type(1) > p', 'Keeps one class from growing as it takes on many jobs. Paste this into your project’s <code>CLAUDE.md</code>, the rules file Claude Code reads every time it works. At first it had the AI ask at 300 and 400 lines, but the AI started splitting files just to hit the number, so on December 22 I switched to a data-based rule. <a href="#post">The case behind this rule</a>'],
   ['.tool:nth-of-type(1) pre', `## Code design rules
 - New features go in new classes by default. To add to an existing class, give a reason.
-- 300 lines is a checkpoint. Past it, check whether the new code is that class's job,
-  and if other work is mixed in, ask whether to split it first.
-- Past 400 lines, ask about splitting even if it is the class's job.
+- Before deciding where code goes, decide what kind of data it changes:
+  value (equal if the contents are equal, never changes) · state (changes over time) ·
+  settings (read from a table, fixed during play) · calculation (value in, value out)
+- Keep values immutable (readonly struct). Only one class changes a given state.
+- One class holds one group of state that changes together. When a group that
+  changes for a different reason shows up, move it into a new class.
+- Don't split by line count. Ask first only when a second class would change the state,
+  or when switching between struct and class.
 - If there's more than one piece of feedback, commit each feature separately.`],
   ['.tool:nth-of-type(2) h2', 'Asking AI to build a feature'],
   ['.tool:nth-of-type(2) > p', 'Instead of giving the AI a role, write down the structure to build and when it counts as done.'],
@@ -116,7 +121,7 @@ Result:           Before/after numbers under the same conditions`],
       <li>Why 300 and 400 lines mean “ask,” not “split”: Line count alone can’t tell me whether jobs are mixed. So I use it only as a signal for when to look, and I decide whether to split.</li>
     `],
   ['.post > h2:nth-of-type(4)', 'What I changed'],
-  ['.post > h2:nth-of-type(4) + p', 'I wrote thresholds into <code>CLAUDE.md</code>, the rules file the AI reads every time it works. Here’s what I use now.'],
+  ['.post > h2:nth-of-type(4) + p', 'I wrote thresholds into <code>CLAUDE.md</code>, the rules file the AI reads every time it works. Here’s what I wrote then. On December 22 I replaced the line-count thresholds with a data-based rule; the current text is in the toolkit.'],
   ['.post > h2:nth-of-type(4) + p + .scroll', `<table>
       <thead><tr><th>When</th><th>What the AI does</th></tr></thead>
       <tbody>
@@ -144,7 +149,7 @@ Result:           Before/after numbers under the same conditions`],
   ['.post > h2:nth-of-type(6)', 'Using this in your project'],
   ['.post > ol', `
       <li>End your request with “first suggest which class each part goes in, and commit each feature separately.”</li>
-      <li>Write line-count thresholds into your rules file. Past a threshold, have the AI ask instead of splitting on its own.</li>
+      <li>In your rules file, write: “Before placing code, decide whether the data it changes is a value or state, and give each group of state that changes together its own class.” I no longer use line-count thresholds, because the AI ends up chasing the number.</li>
       <li>For files that are already big, group code that changes for the same reason, not by line count.</li>
     `],
   ['.post > ol + p', '<a href="#club-kit">Copy the rule text from the toolkit</a>'],
