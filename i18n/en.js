@@ -3,7 +3,7 @@
  * 말투 규칙: site-i18n/translation-style.md (1인칭 I, 과장 없이, 단계 설명은 조건만(상태 낱말 없이), 와우 이름은 영어판 원래 이름)
  * 언어 고르기: 방문자가 직접 고른 언어(localStorage ps-lang) → 없으면 브라우저 언어 · 시간대로 한국 방문자는 한국어, 나머지는 영어
  * 현황(STATUS) 영어: 자동 반영이 쓰는 STATUS.en 짝을 먼저, 없으면 STATUS_EN 짝을 씁니다. 둘 다 없는 새 문장은 한국어로 보입니다
- * index.html 본문 스크립트 다음에 불러옵니다 (GAME · WORD · POSTS · drawGame · drawPosts를 씁니다)
+ * index.html 본문 스크립트 다음에 불러옵니다 (GAME · WORD · POSTS · drawGame · drawPosts · drawTaglines · label을 씁니다)
  */
 {
 const KEY = 'ps-lang', root = document.documentElement;
@@ -261,10 +261,8 @@ function swapChart(en) {
     }
   });
 }
-// 테마 단추와 복사 단추 글자
-const toggle = document.querySelector('.toggle');
-const themeLabel = () => { if (lang === 'en' && toggle) toggle.textContent = PSTheme.current() === 'dark' ? 'Light mode' : 'Dark mode'; };
-if (toggle) new MutationObserver(() => { if (lang === 'en' && /화면/.test(toggle.textContent)) themeLabel(); }).observe(toggle, { childList: true });
+// 복사 단추 글자 (테마 단추 글자는 index.html의 label()이 html lang을 보고 고릅니다)
+const toggle = document.querySelector('.toggle.theme');
 const COPY = { ko: ['복사', '복사했습니다', 'Ctrl+C를 누르세요'], en: ['Copy', 'Copied', 'Press Ctrl+C'] };
 document.querySelectorAll('.copy').forEach(b => b.onclick = async () => { const pre = b.closest('.tool').querySelector('pre'), w = COPY[lang];
   try { await navigator.clipboard.writeText(pre.textContent); b.textContent = w[1]; } catch { getSelection().selectAllChildren(pre); b.textContent = w[2]; }
@@ -281,7 +279,7 @@ function apply(next) {
   root.lang = en ? 'en' : 'ko';
   swapStatic(en); drawTaglines(); swapGame(en); swapPosts(en); swapChart(en);
   document.querySelectorAll('.copy').forEach(b => b.textContent = COPY[lang][0]);
-  if (en) themeLabel(); else if (toggle) toggle.textContent = PSTheme.current() === 'dark' ? '밝은 화면' : '어두운 화면';
+  label();
   keep(document, 'title', document.title); document.title = en ? 'PinkShield Studio' : saved.get(document).title;
   btn.textContent = en ? '한국어' : 'English'; btn.lang = en ? 'ko' : 'en';
   btn.setAttribute('aria-label', en ? '한국어로 보기' : 'View in English');
