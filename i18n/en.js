@@ -3,7 +3,7 @@
  * 말투 규칙: site-i18n/translation-style.md (1인칭 I, 과장 없이, 단계 설명은 조건만(상태 낱말 없이), 와우 이름은 영어판 원래 이름)
  * 언어 고르기: 방문자가 직접 고른 언어(localStorage ps-lang) → 없으면 브라우저 언어 · 시간대로 한국 방문자는 한국어, 나머지는 영어
  * 현황(STATUS) 영어: 자동 반영이 쓰는 STATUS.en 짝을 먼저, 없으면 STATUS_EN 짝을 씁니다. 둘 다 없는 새 문장은 한국어로 보입니다
- * index.html 본문 스크립트 다음에 불러옵니다 (GAME · WORD · POSTS · drawGame · drawPosts · drawTaglines · label을 씁니다)
+ * index.html 본문 스크립트 다음에 불러옵니다 (GAME · WORD · POSTS · drawGame · drawPosts · drawTaglines를 씁니다)
  */
 {
 const KEY = 'ps-lang', root = document.documentElement;
@@ -14,6 +14,7 @@ const TEXT = [
   ['.bar nav a[href="#studio"]', 'About'],
   ['.bar nav a[href="#goodnible"]', 'Projects'],
   ['.bar nav a[href="#club"]', 'PinkShield Devlog'],
+  ['.bar nav a[href="#play"]', 'Play'],
   ['.hero h1', '<span>I make games,</span> <span>and share how I make them</span>'],
   ['.hero .say > p:not(.tagline)', 'At PinkShield Studio, I make games on my own. Right now I’m making Goodnevil with AI, a game where a party joins forces to take down bosses.'],
   ['.hero .btn:not(.ghost)', 'See how far Goodnevil has come'],
@@ -24,17 +25,27 @@ const TEXT = [
   // 선생님 이름: 2026-12-20 이름을 뺌(선택 기준 4). 쌤이 괜찮다고 하시면 되돌림 (index.html 같은 문단도)
   ['.origin > p:nth-of-type(3)', 'In middle school, I wanted to be a game developer. In late April 2026, I picked that up again by joining a game development academy. At first I split my time between WoW streams and development. Then my instructor told me to “give it one real month,” and from November I focused only on development. Since then I’ve been making games with AI, and I finished the course on December 15.<br><a class="more" href="https://pinkshield.github.io/portfolio/">See the games I made at the academy in my portfolio ↗</a>'],
   ['.origin > p:nth-of-type(4)', 'I’m a developer who believes in Jesus.'],
-  ['[data-view=studio] .sec:nth-of-type(2) > h2', 'Goodnevil'],
-  ['[data-view=studio] .sec:nth-of-type(2) .more', 'See full development progress'],
-  ['[data-view=studio] .sec:nth-of-type(3) > h2', 'PinkShield Devlog'],
-  ['[data-view=studio] .sec:nth-of-type(3) > p', 'Problems I ran into while making games with AI, plus the rules and templates I made to fix them. No sign-up. Read them, copy them, and use them right away.'],
-  ['[data-view=studio] .sec:nth-of-type(3) > .more', 'See all posts and the toolkit'],
-  ['[data-view=studio] .sec:nth-of-type(4) > h2', 'The name PinkShield'],
-  ['[data-view=studio] .sec:nth-of-type(4) .two > p', 'The Warrior in Goodnevil also uses “Pink Shield,” a skill that briefly blocks all damage.'],
+  ['[data-view=studio] .s-game > h2', 'Goodnevil'],
+  ['[data-view=studio] .s-game .more', 'See full development progress'],
+  ['[data-view=studio] .s-devlog > h2', 'PinkShield Devlog'],
+  ['[data-view=studio] .s-devlog > p', 'Problems I ran into while making games with AI, plus the rules and templates I made to fix them. No sign-up. Read them, copy them, and use them right away.'],
+  ['[data-view=studio] .s-devlog > .more', 'See all posts and the toolkit'],
+  ['[data-view=studio] .s-name > h2', 'The name PinkShield'],
+  ['[data-view=studio] .s-name .two > p', 'The Warrior in Goodnevil also uses “Pink Shield,” a skill that briefly blocks all damage.'],
   ['[data-view=goodnible] h1', 'Goodnevil <span class="muted" style="font-weight:800">구드니블</span>'],
   ['[data-view=goodnible] .page > h2', 'Six milestones to launch'],
   ['[data-view=goodnible] .page > h2 + .muted', 'Each milestone is defined by what a player can do once it’s done. I keep fixing finished milestones as I play.'],
   ['[data-view=goodnible] .two:last-child > div:nth-child(1) h2', 'Recently done'],
+  ['[data-view=play] h1', 'Playtest &amp; Community'],
+  ['[data-view=play] .lede', 'Play PinkShield Studio’s in-development builds first, and help raise their quality with your honest feedback.'],
+  ['[data-view=play] .card:nth-child(1) h2', 'Join the test build'],
+  ['[data-view=play] .card:nth-child(1) .body', '<p>You can download the in-development prototype and update builds from the link below.</p>'],
+  ['[data-view=play] .card:nth-child(1) .btn', 'Get the test build'],
+  ['[data-view=play] .card:nth-child(2) h2', 'Feedback we’re looking for'],
+  ['[data-view=play] .card:nth-child(2) .body', '<ul><li>How the controls feel</li><li>Balance</li><li>UI readability</li><li>Steps to reproduce a bug</li></ul><p>Feedback from players in Korea and around the world is welcome.</p>'],
+  ['[data-view=play] .card:nth-child(3) h2', 'Send feedback &amp; connect'],
+  ['[data-view=play] .card:nth-child(3) .body', '<p>Send your thoughts after playing, or questions about swapping QA, to the contact below.</p>'],
+  ['[data-view=play] .card:nth-child(3) .btn', 'Get in touch'],
   ['[data-view=club] h1', 'PinkShield Devlog'],
   ['[data-view=club] .lede', 'What happened as I designed and AI built, and the templates I made along the way. If you make games with AI, you can read and use all of it with no sign-up. Every number in the posts was checked against my work logs.'],
   ['.faq', `
@@ -84,7 +95,7 @@ Testing:          What you did to rule out each one
 Cause:            The hypothesis left standing
 Fix:              What you changed
 Result:           Before/after numbers under the same conditions`],
-  ['.post > h1', 'AI grew one class to 1,044 lines'],
+  ['.post > h1', 'Splitting responsibilities out of a 1,044-line class: a refactor with AI'],
   ['.post .meta', 'Case study · Slime Card Shop VR · Claude Code, Unity 6<br>Numbers checked Dec 16, 2026'],
   ['.post .answer', 'When I handed a feature to AI and only said “what,” the code piled up in the file that already had every reference it needed. Also say “first suggest which class each part goes in.”'],
   ['.post > h2:nth-of-type(1)', 'What happened'],
@@ -101,7 +112,7 @@ Result:           Before/after numbers under the same conditions`],
   ['.post > h2:nth-of-type(3)', 'What I decided'],
   ['.post > h2:nth-of-type(3) + ul', `
       <li>How to split: I grouped code that changes for the same reason. Feedback about effects should touch only the effects code, and feedback about the results screen only the results-screen code. It’s the same test as the Single Responsibility Principle (SRP): a class should have one reason to change.</li>
-      <li>The shape after splitting: <code>CardRevealer</code> kept only the flow. Input, effects, the card deck, and the results screen came out one at a time.</li>
+      <li>The shape after splitting: I decided <code>CardRevealer</code> would keep only the flow, with input, effects, the card deck, and the results screen pulled out one at a time.</li>
       <li>Why 300 and 400 lines mean “ask,” not “split”: Line count alone can’t tell me whether jobs are mixed. So I use it only as a signal for when to look, and I decide whether to split.</li>
     `],
   ['.post > h2:nth-of-type(4)', 'What I changed'],
@@ -113,7 +124,7 @@ Result:           Before/after numbers under the same conditions`],
         <tr><td>Over 300 lines</td><td>Checks whether the new code is that class’s job. If it’s something else, asks whether to split.</td></tr>
         <tr><td>Over 400 lines</td><td>Asks whether to split, even if it’s the class’s job.</td></tr>
       </tbody></table>`],
-  ['.post > h2:nth-of-type(4) + p + .scroll + p', 'Then I pulled them out one at a time, following the test in “What I decided.”'],
+  ['.post > h2:nth-of-type(4) + p + .scroll + p', 'Then AI pulled them out one at a time, following the test in “What I decided.”'],
   ['.post > h2:nth-of-type(5)', 'Results'],
   ['.post > h2:nth-of-type(5) + .scroll', `<table>
       <thead><tr><th>Part</th><th>Before splitting (Nov 18)</th><th>After splitting</th></tr></thead>
@@ -154,6 +165,7 @@ const ATTR = [
   ['.bar nav a[href="#goodnible"]', 'data-tip', 'How far Goodnevil has come.'],
   ['.bar nav a[href="#club"]', 'data-tip', 'I design, AI builds.'],
   ['.bar nav a[href="#study"]', 'data-tip', 'Understand it before AI builds it.'],
+  ['.bar nav a[href="#play"]', 'data-tip', 'Play it first, then tell us'],
   ['.hero .char img', 'alt', 'Pixel art of a pink-haired warrior blocking an attack with a pink shield and striking back with a sword'],
   ['.filter', 'aria-label', 'Filter by type']
 ];
@@ -187,7 +199,7 @@ const date = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); return 
 const WORD_EN = { done: 'Done', now: 'In progress', 'todo-s': 'Not started' };
 const KIND = { '전체': 'All', '사례': 'Case study', '방법': 'How-to', '도구함': 'Toolkit' };
 const POSTS_EN = [
-  ['AI grew one class to 1,044 lines', 'What happened after I handed over four pieces of feedback at once, and the rule I made', 'Slime Card Shop VR'],
+  ['Splitting responsibilities out of a 1,044-line class: a refactor with AI', 'How I split the class by reason to change: I set the rules, and AI did the build', 'Slime Card Shop VR'],
   ['A checklist before starting a new project', 'What to decide before writing any code', 'General'],
   ['The bug where a defeated enemy kept hitting me', 'Enemies kept attacking during a cutscene', 'Watch Your Back'],
   ['Hand features to AI in two passes', 'One pass to finish the feature, one to fit it into the existing code', 'General'],
@@ -261,8 +273,7 @@ function swapChart(en) {
     }
   });
 }
-// 복사 단추 글자 (테마 단추 글자는 index.html의 label()이 html lang을 보고 고릅니다)
-const toggle = document.querySelector('.toggle.theme');
+// 복사 단추 글자
 const COPY = { ko: ['복사', '복사했습니다', 'Ctrl+C를 누르세요'], en: ['Copy', 'Copied', 'Press Ctrl+C'] };
 document.querySelectorAll('.copy').forEach(b => b.onclick = async () => { const pre = b.closest('.tool').querySelector('pre'), w = COPY[lang];
   try { await navigator.clipboard.writeText(pre.textContent); b.textContent = w[1]; } catch { getSelection().selectAllChildren(pre); b.textContent = w[2]; }
@@ -270,8 +281,8 @@ document.querySelectorAll('.copy').forEach(b => b.onclick = async () => { const 
 
 /* ---------- 언어 단추 ---------- */
 const btn = document.createElement('button');
-btn.type = 'button'; btn.className = 'toggle lang'; btn.style.marginLeft = '8px';
-toggle ? toggle.after(btn) : document.querySelector('.bar .wrap')?.append(btn);
+btn.type = 'button'; btn.className = 'toggle lang'; // 자리 · 간격은 index.html의 .toggle 규칙
+document.querySelector('.bar .wrap')?.append(btn);
 
 function apply(next) {
   if (next === lang) return;
@@ -279,7 +290,6 @@ function apply(next) {
   root.lang = en ? 'en' : 'ko';
   swapStatic(en); drawTaglines(); swapGame(en); swapPosts(en); swapChart(en);
   document.querySelectorAll('.copy').forEach(b => b.textContent = COPY[lang][0]);
-  label();
   keep(document, 'title', document.title); document.title = en ? 'PinkShield Studio' : saved.get(document).title;
   btn.textContent = en ? '한국어' : 'English'; btn.lang = en ? 'ko' : 'en';
   btn.setAttribute('aria-label', en ? '한국어로 보기' : 'View in English');
