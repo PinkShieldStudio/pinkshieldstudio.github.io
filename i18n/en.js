@@ -151,7 +151,7 @@ Result:           Before/after numbers under the same conditions`],
   ['.post > h2:nth-of-type(7)', 'What I did, what AI did'],
   ['.post > h2:nth-of-type(7) + .scroll', `<table>
       <thead><tr><th>Me</th><th>Claude Code</th></tr></thead>
-      <tbody><tr><td>Spotted the same shape in three games, asked for the analysis, decided how to split (group code that changes for the same reason), decided the rule to ask at 300 and 400 lines</td><td>Analyzed what the three files shared and why, drafted the rule text, implemented the class split</td></tr></tbody></table>`],
+      <tbody><tr><td>Spotted the same shape in three games, asked for the analysis, understood and adopted the split rule AI suggested (group code that changes for the same reason) and its rule to ask at 300 and 400 lines</td><td>Analyzed what the three files shared and why, suggested the split rule and the 300/400-line rule, drafted the rule text, implemented the class split</td></tr></tbody></table>`],
   ['.post .end', '<a href="#club">Back to all PinkShield Devlog posts</a>'],
   ['footer .wrap > span', 'PinkShield Studio'],
   ['footer a[href*="portfolio"]', 'Portfolio']
@@ -199,7 +199,7 @@ const date = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); return 
 const WORD_EN = { done: 'Done', now: 'In progress', 'todo-s': 'Not started' };
 const KIND = { '전체': 'All', '사례': 'Case study', '방법': 'How-to', '도구함': 'Toolkit' };
 const POSTS_EN = [
-  ['Splitting responsibilities out of a 1,044-line class: a refactor with AI', 'How I split the class by reason to change: I set the rules, and AI did the build', 'Slime Card Shop VR'],
+  ['Splitting responsibilities out of a 1,044-line class: a refactor with AI', 'AI suggested splitting by reason to change. I figured out why it worked, then went with it.', 'Slime Card Shop VR'],
   ['A checklist before starting a new project', 'What to decide before writing any code', 'General'],
   ['The bug where a defeated enemy kept hitting me', 'Enemies kept attacking during a cutscene', 'Watch Your Back'],
   ['Hand features to AI in two passes', 'One pass to finish the feature, one to fit it into the existing code', 'General'],
