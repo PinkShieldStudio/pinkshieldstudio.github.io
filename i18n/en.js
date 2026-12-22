@@ -15,8 +15,9 @@ const TEXT = [
   ['.bar nav a[href="#goodnible"]', 'Projects'],
   ['.bar nav a[href="#club"]', 'PinkShield Devlog'],
   ['.hero h1', '<span>I make games,</span> <span>and share how I make them</span>'],
-  ['.hero .say > p', 'At PinkShield Studio, I make games on my own. Right now I’m making Goodnevil with AI, a game where a party joins forces to take down bosses.'],
-  ['.hero .btn', 'See how far Goodnevil has come'],
+  ['.hero .say > p:not(.tagline)', 'At PinkShield Studio, I make games on my own. Right now I’m making Goodnevil with AI, a game where a party joins forces to take down bosses.'],
+  ['.hero .btn:not(.ghost)', 'See how far Goodnevil has come'],
+  ['.hero .btn.ghost', 'Play a round of the Coding Dungeon'],
   ['.origin > h2', 'How PinkShield Started'],
   ['.origin > p:nth-of-type(1)', 'Hi, I’m PinkShield.'],
   ['.origin > p:nth-of-type(2)', 'PinkShield is the name I use on my WoW streams. My WoW Hardcore run is in the “<a href="https://www.youtube.com/playlist?list=PL1kgQYIsTqj46dIanfdtn3ZWOGYTU1cF6" target="_blank" rel="noopener">분홍방패의 시작</a>” (How PinkShield Started) playlist on YouTube.'],
@@ -47,7 +48,7 @@ const TEXT = [
     </dl>`],
   ['#kit', 'Toolkit'],
   ['[data-view=study] .lede', 'This is where I study so I can read and judge the code AI writes. Right now you can play three C# basics units in the Coding Dungeon.'],
-  ['[data-view=study] .dungeon', '<h2><a href="code-dungeon/">Coding Dungeon</a></h2><p>A quiz dungeon for learning C# and Unity basics, 10 minutes a day. It is in Korean only for now.</p>'],
+  ['[data-view=study] .dungeon', '<h2><a href="code-dungeon/">Coding Dungeon</a></h2><p>A quiz dungeon for learning C# and Unity basics, 10 minutes a day. It is in Korean only for now.</p><a class="btn" href="code-dungeon/?unit=A1">Start from A1</a>'],
   ['[data-view=study] .units', `
     <section class="unit"><h2>A. C# basics</h2><ul>
       <li><div class="u-head"><h3>Values and references</h3><a class="more" href="code-dungeon/">Play in the Coding Dungeon</a></div><dl><dt>What I learn</dt><dd>I learn how a struct and a class are copied differently on assignment, and what null is.</dd><dt>What I try</dt><dd>I make health as a struct and as a class, assign each one, then predict the result before I check it.</dd><dt>In my projects</dt><dd>This connects to why <code>transform.position.x = 5;</code> is an error in Unity.</dd></dl></li>
