@@ -53,6 +53,9 @@ p { margin: 0; } [hidden] { display: none !important; }
 .bar nav a[data-tip]::after { content: attr(data-tip); position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 11; width: max-content; max-width: 260px; padding: 8px 12px; background: var(--ps-bg); color: var(--ps-fg); border: 1px solid var(--ps-line); border-radius: 4px; font-size: 14px; font-weight: 400; line-height: 1.6; white-space: normal; text-align: left; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s; }
 .bar nav a[data-tip]:last-child::after { left: auto; right: 0; transform: none; }
 .bar nav a[data-tip]:hover::after, .bar nav a[data-tip]:focus-visible::after { opacity: 1; visibility: visible; }
+.bar nav a.tip-off::after { opacity: 0 !important; visibility: hidden !important; } /* 누른 뒤에는 포커스가 남아도 닫습니다. 마우스가 나갔다 다시 오거나 포커스가 빠지면 다시 보입니다 */
+/* 같은 설명을 각 화면 제목 바로 아래에도 글로 둡니다(.tagline). 마우스를 올릴 수 없는 휴대폰에서도 읽힙니다 */
+.tagline { margin-top: 8px; color: var(--ps-muted); font-size: 15px; line-height: 1.6; }
 @media (hover: none) { .bar nav a[data-tip]::after { display: none; } } .bar nav a[aria-current] { color: var(--ps-fg); box-shadow: inset 0 -2px var(--ps-fg); }
 
 /* 스튜디오 (첫 화면) */
@@ -95,7 +98,7 @@ dl { margin: 0; } dt { color: var(--ps-muted); font-size: 15px; } dd { margin: 0
 
 /* 구드니블 */
 .page { padding-top: 48px; padding-bottom: 72px; } .page > h1 { font-size: clamp(30px, 4vw, 42px); font-weight: 800; }
-.page > .lede { margin-top: 14px; max-width: var(--w-read); }
+.page > .lede { margin-top: 14px; max-width: var(--w-read); } .page > .tagline { max-width: var(--w-read); }
 .stages { list-style: none; margin: 24px 0 0; padding: 0; }
 .stages li { display: grid; grid-template-columns: 34px 150px minmax(0, 1fr) minmax(96px, max-content); gap: 4px 18px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--ps-line); }
 .stages .n { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--ps-line); color: var(--ps-muted); font: 800 14px/1 var(--en); }
@@ -190,6 +193,7 @@ footer { border-top: 1px solid var(--ps-line); padding: 28px 0 44px; color: var(
 <g data-part="secondary" fill="#5B7896" style="fill: var(--ps-studio, #5B7896)"><rect x="8" y="144" width="32" height="8"/><rect x="216" y="144" width="40" height="8"/><rect x="432" y="144" width="8" height="8"/><rect x="464" y="144" width="8" height="8"/><rect x="648" y="144" width="32" height="8"/><rect x="864" y="144" width="24" height="8"/><rect x="1072" y="144" width="24" height="8"/><rect x="0" y="152" width="8" height="8"/><rect x="232" y="152" width="8" height="8"/><rect x="432" y="152" width="8" height="8"/><rect x="464" y="152" width="8" height="8"/><rect x="648" y="152" width="8" height="8"/><rect x="680" y="152" width="8" height="8"/><rect x="872" y="152" width="8" height="8"/><rect x="1064" y="152" width="8" height="8"/><rect x="1096" y="152" width="8" height="8"/><rect x="0" y="160" width="8" height="8"/><rect x="232" y="160" width="8" height="8"/><rect x="432" y="160" width="8" height="8"/><rect x="464" y="160" width="8" height="8"/><rect x="648" y="160" width="8" height="8"/><rect x="680" y="160" width="8" height="8"/><rect x="872" y="160" width="8" height="8"/><rect x="1064" y="160" width="8" height="8"/><rect x="1096" y="160" width="8" height="8"/><rect x="8" y="168" width="24" height="8"/><rect x="232" y="168" width="8" height="8"/><rect x="432" y="168" width="8" height="8"/><rect x="464" y="168" width="8" height="8"/><rect x="648" y="168" width="8" height="8"/><rect x="680" y="168" width="8" height="8"/><rect x="872" y="168" width="8" height="8"/><rect x="1064" y="168" width="8" height="8"/><rect x="1096" y="168" width="8" height="8"/><rect x="32" y="176" width="8" height="8"/><rect x="232" y="176" width="8" height="8"/><rect x="432" y="176" width="8" height="8"/><rect x="464" y="176" width="8" height="8"/><rect x="648" y="176" width="8" height="8"/><rect x="680" y="176" width="8" height="8"/><rect x="872" y="176" width="8" height="8"/><rect x="1064" y="176" width="8" height="8"/><rect x="1096" y="176" width="8" height="8"/><rect x="32" y="184" width="8" height="8"/><rect x="232" y="184" width="8" height="8"/><rect x="432" y="184" width="8" height="8"/><rect x="464" y="184" width="8" height="8"/><rect x="648" y="184" width="8" height="8"/><rect x="680" y="184" width="8" height="8"/><rect x="872" y="184" width="8" height="8"/><rect x="1064" y="184" width="8" height="8"/><rect x="1096" y="184" width="8" height="8"/><rect x="0" y="192" width="32" height="8"/><rect x="232" y="192" width="8" height="8"/><rect x="440" y="192" width="24" height="8"/><rect x="648" y="192" width="32" height="8"/><rect x="864" y="192" width="24" height="8"/><rect x="1072" y="192" width="24" height="8"/></g>
 </svg>
       <h1><span>게임을 만들고,</span> <span>만드는 방법을 나눕니다</span></h1>
+      <p class="tagline"></p>
       <p>PinkShield Studio에서 혼자 게임을 만들고 있습니다. 지금은 AI와 함께, 파티가 힘을 모아 보스를 쓰러뜨리는 게임 「구드니블」을 만듭니다.</p>
       <a class="btn" href="#goodnible">구드니블이 어디까지 왔는지 보기</a>
     </div>
@@ -218,6 +222,7 @@ footer { border-top: 1px solid var(--ps-line); padding: 28px 0 44px; color: var(
 
 <section data-view="goodnible" hidden><div class="wrap page">
   <h1>Goodnevil <span class="muted" style="font-weight:800">구드니블</span></h1>
+  <p class="tagline"></p>
   <p class="lede" data-pitch></p>
   <!-- 대표 화면(16:9): 실제 플레이 화면이 생기면 <div class="two"><img …><dl data-now></dl></div> 모양으로 다시 넣습니다 (.ph 스타일은 남겨 둠) -->
   <dl data-now style="margin-top:28px; max-width:var(--w-read)"></dl>
@@ -231,6 +236,7 @@ footer { border-top: 1px solid var(--ps-line); padding: 28px 0 44px; color: var(
 
 <section data-view="club" hidden><div class="wrap page">
   <h1>PinkShield Devlog</h1>
+  <p class="tagline"></p>
   <p class="lede">제가 설계하고 AI가 구현하며 겪은 일과, 그때 만든 양식을 나눕니다. AI로 게임을 만드는 분이 가입 없이 읽고 가져다 쓸 수 있습니다. 글에 나오는 숫자는 작업 기록에서 직접 확인했습니다.</p>
   <section class="faq"><h2>이 게시판을 읽기 전에</h2>
     <p>AI로 게임을 만든다고 하면 자주 받는 질문이 있습니다. 제가 어떤 자세로 개발하고 있는지 먼저 적어 둡니다.</p>
@@ -274,6 +280,7 @@ footer { border-top: 1px solid var(--ps-line); padding: 28px 0 44px; color: var(
 
 <section data-view="study" hidden><div class="wrap page">
   <h1>PinkShield Study</h1>
+  <p class="tagline"></p>
   <p class="lede">AI가 쓴 코드를 제가 읽고 판단하려고 공부하는 곳입니다. 지금은 C# 기초 세 단원을 코딩 던전에서 풀어 볼 수 있습니다.</p>
   <section class="dungeon"><h2><a href="code-dungeon/">코딩 던전</a></h2><p>C#과 Unity 기초를 하루 10분씩 익히는 퀴즈 던전입니다.</p><a class="btn" href="code-dungeon/?unit=A1">A1부터 입장</a></section>
   <div class="units">
@@ -535,6 +542,14 @@ $$('.copy').forEach(b => b.onclick = async () => { const pre = $('pre', b.closes
   setTimeout(() => b.textContent = '복사', 1800); });
 const label = () => $('.toggle').textContent = PSTheme.current() === 'dark' ? '밝은 화면' : '어두운 화면';
 document.addEventListener('ps-theme-change', label); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label); label();
+// 화면 제목 아래 설명 줄: 메뉴의 data-tip 한 줄을 그대로 씁니다(설명은 한곳에서만 고칩니다). 영어판은 data-tip을 바꾼 뒤 다시 부릅니다
+const drawTaglines = () => $$('.bar nav a[data-tip]').forEach(a => $$(`[data-view=${a.getAttribute('href').slice(1)}] .tagline`).forEach(p => p.textContent = a.dataset.tip));
+drawTaglines();
+// 메뉴 말풍선: 누른 뒤에는 포커스가 남아도 닫고, 마우스가 나갔다 다시 오거나 포커스가 빠지면 다시 보이게 합니다
+$$('.bar nav a').forEach(a => { a.addEventListener('click', () => { a.classList.add('tip-off'); delete a.dataset.left; });
+  a.addEventListener('pointerleave', () => { if (a.classList.contains('tip-off')) a.dataset.left = '1'; });
+  a.addEventListener('pointerenter', () => { if (a.dataset.left) { a.classList.remove('tip-off'); delete a.dataset.left; } });
+  a.addEventListener('blur', () => { a.classList.remove('tip-off'); delete a.dataset.left; }); });
 // 도트 그림은 정수 픽셀 자리에 놓아야 칸 폭이 고릅니다
 const snap = () => $$('.ps-wordmark, .char, .shield svg').forEach(e => { e.style.translate = ''; const b = e.getBoundingClientRect(), x = b.x + scrollX, y = b.y + scrollY; e.style.translate = `${Math.round(x) - x}px ${Math.round(y) - y}px`; });
 addEventListener('resize', snap); addEventListener('load', snap); addEventListener('hashchange', () => requestAnimationFrame(snap)); document.fonts.ready.then(snap);

@@ -279,7 +279,7 @@ function apply(next) {
   if (next === lang) return;
   lang = next; const en = lang === 'en';
   root.lang = en ? 'en' : 'ko';
-  swapStatic(en); swapGame(en); swapPosts(en); swapChart(en);
+  swapStatic(en); drawTaglines(); swapGame(en); swapPosts(en); swapChart(en);
   document.querySelectorAll('.copy').forEach(b => b.textContent = COPY[lang][0]);
   if (en) themeLabel(); else if (toggle) toggle.textContent = PSTheme.current() === 'dark' ? '밝은 화면' : '어두운 화면';
   keep(document, 'title', document.title); document.title = en ? 'PinkShield Studio' : saved.get(document).title;
