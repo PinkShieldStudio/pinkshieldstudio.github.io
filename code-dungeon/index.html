@@ -202,7 +202,7 @@ footer{border-top:1px solid #2f3a4d;padding:22px 0 40px;font-size:14px;color:var
   <nav aria-label="메뉴">
     <button data-go="home" aria-current="page">던전</button>
     <button data-go="box">오답 상자<span class="cnt" id="boxCnt" hidden></span></button>
-    <button data-go="list" hidden>문제 보기</button><!-- 정답을 모두 보여 주는 검토용 탭: 건우 아티팩트(claude 환경)에서만 보입니다 -->
+    <button data-go="list" hidden>문제 보기</button><!-- 정답을 모두 보여 주는 검토용 탭: Claude 아티팩트에서만 보입니다 -->
     <button class="motion" id="motionToggle" aria-pressed="false">동작 줄이기 · 끔</button>
   </nav>
 </div></header>
@@ -224,7 +224,7 @@ footer{border-top:1px solid #2f3a4d;padding:22px 0 40px;font-size:14px;color:var
 </section>
 
 <main><div class="wrap" id="view"></div></main>
-<footer><div class="wrap">문제는 모두 AI가 쓴 검토 전 초안입니다. 몹과 정예 문제는 건우가 검토해 고치고, 보스 문제는 단원을 마친 뒤 건우가 직접 고쳐 씁니다. <span id="saveNote">기록은 이 기기의 브라우저에만 남습니다.</span></div></footer>
+<footer><div class="wrap">문제는 모두 AI가 쓴 검토 전 초안입니다. <span id="saveNote">기록은 이 기기의 브라우저에만 남습니다.</span></div></footer>
 
 <script>
 {
@@ -1293,8 +1293,7 @@ function homeView() {
     </ul>
     ${due ? `<div class="due">오늘 다시 나타날 오답이 <b>${due}</b>개 있습니다. 어느 단원에 들어가도 맨 앞에서 만납니다(한 판에 3개까지).</div>` : ''}
     <div class="opts"><label><input type="checkbox" id="optTimer" ${save.settings.timer ? 'checked' : ''}> 몹 문제에 ${MOB_SEC}초 타이머 쓰기</label></div>
-  </div><div class="units">${units}</div></div>
-  <p class="note">지금은 A부 세 단원만 열려 있습니다. B부부터는 공부를 시작하면 차례로 엽니다.</p>`;
+  </div><div class="units">${units}</div></div>`;
 }
 function head(q, f) {
   return `<div class="qhead"><span class="tag">${esc(q.unit)}</span><span class="tag">${KIND[q.kind]}</span>${(q.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}<span class="tag draft">검토 전 초안</span>${timerId || (run.phase === 'ask' && save.settings.timer && (f.kind === 'mob' || f.kind === 'review') && run.step === 1) ? `<span class="timer" id="timer">${run.left ?? MOB_SEC}초</span>` : ''}</div>`;

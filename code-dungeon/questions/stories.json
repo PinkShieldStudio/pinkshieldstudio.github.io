@@ -7,13 +7,12 @@
   "cause": "연출을 기다리는 동안 콜라이더가 살아 있어 상태 전환이 다시 불림",
   "found": "공격 소리를 넣은 뒤, 넉다운 컷씬 중에도 공격 소리가 나는 것을 듣고 발견",
   "fix": "공격 판정과 뒤통수 판정에 넉다운 확인을 넣고, 뒤에 ChangeState 맨 위에 IsKnockDown 가드 추가",
-  "source": "Drive 「적 AI 및 전투 판정 시스템 기술 문서」·「Enemy AI Technical Spec & Retrospective」·「게임 개발 중 생긴 문제점 및 해결 방안」, 공개 저장소 커밋 (설계 문서 3장 S01) / 12-19 상황 보강 근거: portfolio src/1-watch-your-back/기술문서.md, 3rd-2D-Project 저장소",
   "reviewed": false,
   "scene": [
    "플레이어가 적의 뒤통수를 치면 「SLAP!」 컷씬이 1.8초 동안 나옴.",
    "그런데 적이 맞기 직전에 시작한 공격 판정이 컷씬 도중 플레이어에게 닿음. 적이 쓰러지는 장면 위에 플레이어가 맞는 장면이 겹치고, 이긴 판이 게임오버로 끝남.",
    "주로 적을 쓰러뜨린 뒤 가만히 서 있을 때 일어남.",
-   "7월 4일 공격 소리를 넣은 뒤, 쓰러지는 컷씬 동안에도 공격 소리가 계속 나는 것을 듣고 알아챔.",
+   "공격 소리를 넣은 뒤, 쓰러지는 컷씬 동안에도 공격 소리가 계속 나는 것을 듣고 알아챔.",
    "감시자가 보스를 부르는 도중에 보스를 쓰러뜨리면, 출동 상태가 넉다운을 덮어쓰는 경우도 있었음."
   ]
  },
@@ -25,7 +24,6 @@
   "cause": "3초 상수를 선언해 두고 비교는 1초 값으로 함",
   "found": "AI 코드 리뷰가 짚은 줄을 Debug.Log(totalTimer)로 재서 확인(278번 모두 약 1초)",
   "fix": "아직 고치지 않음",
-  "source": "Drive 「적 AI 및 전투 판정 시스템 기술 문서」·「Enemy AI Technical Spec & Retrospective」·「게임 개발 중 생긴 문제점 및 해결 방안」, 공개 저장소 커밋 (설계 문서 3장 S02) / 12-19 상황 보강 근거: portfolio src/1-watch-your-back/기술문서.md, 3rd-2D-Project 저장소",
   "reviewed": false,
   "scene": [
    "기획대로라면 적은 멈춰서 주위를 둘러본 뒤 순찰로 돌아가야 함.",
@@ -42,7 +40,6 @@
   "cause": "두 넉다운 로직이 따로 돎",
   "found": null,
   "fix": "먼저 판정한 쪽만 인정하는 잠금을 걸고 LateUpdate에서 풂",
-  "source": "Drive 「적 AI 및 전투 판정 시스템 기술 문서」·「Enemy AI Technical Spec & Retrospective」·「게임 개발 중 생긴 문제점 및 해결 방안」, 공개 저장소 커밋 (설계 문서 3장 S03) / 12-19 상황 보강 근거: portfolio src/1-watch-your-back/기술문서.md, 3rd-2D-Project 저장소",
   "reviewed": false,
   "scene": [
    "적과 플레이어의 넉다운 로직이 서로 따로 돌아서, 같은 순간에 서로 맞으면 넉다운이 겹침.",
@@ -59,7 +56,6 @@
   "cause": "정수 나눗셈 때문에 -30°를 두 번 보고 -60°는 보지 않음",
   "found": "각도를 로그로 하나씩 재서 확인",
   "fix": "아직 고치지 않음",
-  "source": "Drive 「적 AI 및 전투 판정 시스템 기술 문서」·「Enemy AI Technical Spec & Retrospective」·「게임 개발 중 생긴 문제점 및 해결 방안」, 공개 저장소 커밋 (설계 문서 3장 S04) / 12-19 상황 보강 근거: portfolio src/1-watch-your-back/기술문서.md, 3rd-2D-Project 저장소",
   "reviewed": false,
   "scene": [
    "플레이어를 놓친 랫만이 장애물에 걸려 한 방향으로만 계속 걸어감. 앨리만이 가구 앞에서 4초 동안 제자리걸음하는 모습도 녹화에 찍힘.",
@@ -76,13 +72,12 @@
   "cause": "꺼진 MonoBehaviour도 OnTrigger 이벤트는 받음",
   "found": null,
   "fix": "조건에 enabled 확인을 추가",
-  "source": "WeGotOne 공개 저장소 커밋(건우 커밋) (설계 문서 3장 S05) / 12-19 상황 보강 근거: portfolio src/2-teamproject-hs/기술문서.md, 3rd-TeamProject-HS 커밋",
   "reviewed": false,
   "scene": [
-   "8월 30일 저녁, 게스트 화면에서 물고기 컴포넌트를 모두 꺼 두었는데도 물고기가 계속 움직임. 팀에서는 「좀비 물고기 사태」라고 부름.",
+   "게스트 화면에서 물고기 컴포넌트를 모두 꺼 두었는데도 물고기가 계속 움직임. 팀에서는 「좀비 물고기 사태」라고 부름.",
    "프로파일러와 호출 스택 로그로는 원인이 잡히지 않음.",
    "원인은 물 감지 센서(WaterLayerAlert)의 OnTrigger가 꺼진 상태 기계를 다시 깨운 것.",
-   "이 팀 프로젝트에서 건우는 수정과 게스트 쪽 잠금을 맡음."
+   "이 팀 프로젝트에서 저는 수정과 게스트 쪽 잠금을 맡음."
   ]
  },
  {
@@ -93,7 +88,6 @@
   "cause": "생성과 잠금 사이에 프레임 하나가 낌",
   "found": null,
   "fix": "Instantiate 직후 같은 프레임에 잠금",
-  "source": "WeGotOne 공개 저장소 커밋(건우 커밋) (설계 문서 3장 S06) / 12-19 상황 보강 근거: portfolio src/2-teamproject-hs/기술문서.md, 3rd-TeamProject-HS 커밋",
   "reviewed": false,
   "scene": [
    "실제로 물고기가 움직인 기록은 없는 예방 수정임.",
@@ -109,11 +103,10 @@
   "cause": "게스트가 직접 무작위로 뽑고, 번호도 큰 분류 기준으로 계산함",
   "found": "첫 빌드 테스트에서 발견해 버그 목록에 올림",
   "fix": "개별 Key 기준으로 맞추고, 다르면 다시 생성",
-  "source": "WeGotOne 공개 저장소 커밋(건우 커밋) (설계 문서 3장 S07) / 12-19 상황 보강 근거: portfolio src/2-teamproject-hs/기술문서.md, 3rd-TeamProject-HS 커밋",
   "reviewed": false,
   "scene": [
-   "8월 29일 첫 빌드 테스트에서, 게스트 화면에 나무가 물고기로 보이고 같은 자리에 호스트와 게스트가 서로 다른 물고기를 봄.",
-   "건우가 이를 첫 빌드 테스트 버그 목록에 올림.",
+   "첫 빌드 테스트에서, 게스트 화면에 나무가 물고기로 보이고 같은 자리에 호스트와 게스트가 서로 다른 물고기를 봄.",
+   "제가 이를 첫 빌드 테스트 버그 목록에 올림.",
    "게스트가 무작위로 직접 뽑고, 종류도 Plank·Rope·Fish 같은 큰 분류로만 맞춘 것이 원인.",
    "다음 날 개별 Key로 맞추고, 다르면 파괴한 뒤 올바른 프리팹으로 다시 만들게 함. 나무 쪽도 같은 방식으로 마무리함."
   ]
@@ -126,7 +119,6 @@
   "cause": "소리 컴포넌트가 프리팹에 붙어 있지 않음",
   "found": "플레이 테스트 중 발견",
   "fix": "없으면 실행 중에 붙이게 고치고, 직접 플레이해 소리를 확인",
-  "source": "Drive 「포트폴리오 수정 피드백 및 분석」 트러블슈팅 절, HIVE PURGE 공개 저장소 커밋 (설계 문서 3장 S09) / 12-19 상황 보강 근거: portfolio src/4-team-even/기술문서.md",
   "reviewed": false,
   "scene": [
    "플레이 테스트 중 플레이어의 발소리와 맞는 소리 등이 전혀 나지 않음.",
@@ -142,7 +134,6 @@
   "cause": "파일 이름과 클래스 이름이 달라 프리팹에 스크립트가 빠진 채 저장됨",
   "found": "실기기라 로그 대신 프리팹 파일에서 비어 있는 스크립트 자리를 찾아 확인",
   "fix": "파일을 나누고, 빠진 스크립트가 0개인지 보는 테스트를 추가",
-  "source": "슬라임 카드샵 VR 공개 저장소 DevLog/bugs (설계 문서 3장 S10) / 12-19 상황 보강 근거: 3rd-xr-project develop DevLog/bugs (BUG-001, 003, 071)",
   "reviewed": false,
   "scene": [
    "Quest 실기기 빌드의 상점 장면에서, 선반의 카드 팩을 그립으로 집고 트리거를 당김.",
@@ -159,7 +150,6 @@
   "cause": "Rigidbody 보간 중에 Transform만 옮겨 물리 위치가 다시 덮어씀",
   "found": "프레임별 로그로 확인",
   "fix": "Transform과 Rigidbody를 함께 옮김",
-  "source": "슬라임 카드샵 VR 공개 저장소 DevLog/bugs (설계 문서 3장 S11) / 12-19 상황 보강 근거: 3rd-xr-project develop DevLog/bugs (BUG-001, 003, 071)",
   "reviewed": false,
   "scene": [
    "왼손으로 팩을 눈앞에 띄우고 오른손으로 잘라 개봉함.",
@@ -177,7 +167,6 @@
   "cause": "이름표가 카드 화면이 열린 것을 모르고, 맨 위 층에 그려짐",
   "found": null,
   "fix": "고침(실행 확인 전)",
-  "source": "슬라임 카드샵 VR 공개 저장소 DevLog/bugs (설계 문서 3장 S12) / 12-19 상황 보강 근거: 3rd-xr-project develop DevLog/bugs (BUG-001, 003, 071)",
   "reviewed": false,
   "scene": [
    "PC 모드에서 퇴근 후 카드 팩을 뜯어 카드 넘기기 화면에 들어감.",
