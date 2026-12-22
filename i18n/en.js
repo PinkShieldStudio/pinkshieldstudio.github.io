@@ -172,17 +172,12 @@ const GAME_EN = {
 // 현황 칸(STATUS)은 자동 반영이 한국어로 고칩니다. 같은 한국어 문장의 영어 짝을 여기에 둡니다
 const STATUS_EN = {
   '처음 하는 플레이어가 설명 없이 3일차까지 갈 수 있게 튜토리얼을 다듬고 있습니다.': 'Polishing the tutorial so a first-time player can reach Day 3 with no instructions.',
-  '3일차 보스가 나타나는 장면을 다듬습니다.': 'Polishing the scene where the Day 3 boss appears.',
   '데모의 첫 보스를 새 보스로 바꿨습니다.': 'Replaced the demo’s first boss with a new one.',
   '데모 마지막 날인 3일차에 만나는 보스가 달라졌습니다.': 'Day 3, the last day of the demo, now has a different boss.',
   '동료가 지식을 익혀 전투에서 더 잘 판단하게 됐습니다.': 'Party members can now learn knowledge that improves their calls in combat.',
   '궤짝에서 얻은 지식을 정비 시간에 동료에게 읽히면, 그 동료가 적의 기술을 막거나 치유를 시작하는 판단이 달라집니다. 직접 조종하지 않는 동료도 다른 플레이어처럼 함께 싸우게 하려고 넣었습니다.': 'Have a party member read knowledge from a chest during prep time, and they make different calls on when to interrupt enemy casts or start healing. I added this so the members you don’t control fight like other players.',
   '장비를 세트로 모으면 추가 효과를 받게 됐습니다.': 'Collecting gear sets now grants set bonuses.',
-  '파티 네 명이 낀 세트 조각을 합쳐서 세고, 효과는 파티 모두가 받습니다. 한 명이 아니라 파티가 함께 갖추는 장비입니다.': 'Set pieces are counted across all four party members, and the whole party gets the bonus. The party gears up together, not one member alone.',
-  '소리와 음악': 'Sound and music',
-  '저장하고 이어서 하기': 'Save and continue',
-  '엔딩': 'Ending',
-  '다른 사람의 7일 완주 확인': 'Someone else finishing all seven days'
+  '파티 네 명이 낀 세트 조각을 합쳐서 세고, 효과는 파티 모두가 받습니다. 한 명이 아니라 파티가 함께 갖추는 장비입니다.': 'Set pieces are counted across all four party members, and the whole party gets the bonus. The party gears up together, not one member alone.'
 };
 // 자동 반영이 STATUS.en에 { 한국어 문장: 영어 문장 } 짝을 함께 쓰면 그 짝을 먼저 씁니다
 const tr = s => (s && ((GAME.en && GAME.en[s]) || STATUS_EN[s])) || s;
@@ -214,11 +209,11 @@ function swapStatic(en) {
   }
 }
 function swapGame(en) {
-  if (!ko.game) ko.game = { pitch: GAME.pitch, stages: GAME.stages, checked: GAME.checked, now: GAME.now, next: GAME.next, recent: GAME.recent, notyet: GAME.notyet };
+  if (!ko.game) ko.game = { pitch: GAME.pitch, stages: GAME.stages, checked: GAME.checked, now: GAME.now, recent: GAME.recent };
   const k = ko.game;
   Object.assign(GAME, en ? {
-    ...GAME_EN, checked: date(k.checked), now: tr(k.now), next: tr(k.next),
-    recent: k.recent.map(([d, t, more]) => [date(d), tr(t), tr(more)]), notyet: k.notyet.map(([d, t]) => [date(d), tr(t)])
+    ...GAME_EN, checked: date(k.checked), now: tr(k.now),
+    recent: k.recent.map(([d, t, more]) => [date(d), tr(t), tr(more)])
   } : k);
   Object.assign(WORD, en ? WORD_EN : ko.word);
   drawGame();
