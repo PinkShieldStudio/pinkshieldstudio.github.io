@@ -32,6 +32,7 @@ nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 nav button{font:400 15px/1 var(--pix);padding:12px 14px;border-radius:4px;color:var(--muted);min-height:44px}
 nav button[aria-current]{color:var(--ink);box-shadow:inset 0 -3px var(--pink)}
 nav .cnt{display:inline-block;min-width:22px;padding:2px 6px;margin-left:6px;border-radius:10px;background:var(--deep);color:var(--ink);font-size:12px}
+nav .cnt[hidden]{display:none} /* 위 display가 hidden 속성을 덮어 오답이 없어도 「0」이 보이던 것을 막습니다 */
 
 /* 무대: 전사와 마물이 마주 섭니다. 벽돌 · 바닥 · 촛불은 캔버스에 도트로 그리고, 한 칸은 전사 도트의 3배입니다 */
 .stage{position:relative;overflow:hidden;background:#11151f;border-bottom:2px solid var(--line)}
