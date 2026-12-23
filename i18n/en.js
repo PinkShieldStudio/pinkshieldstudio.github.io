@@ -67,6 +67,8 @@ const TEXT = [
       <li id="study-A3"><div class="u-head"><h3>Unity execution order</h3><a class="more" href="code-dungeon/">Play in the Coding Dungeon</a></div><dl><dt>What I learn</dt><dd>I learn the order in which Awake, OnEnable, Start, Update, FixedUpdate, and LateUpdate are called, and when coroutines and objects go away.</dd><dt>What I try</dt><dd>I log the order, put it in a table, and stop a coroutine at the right time.</dd><dt>In my projects</dt><dd>This connects to the bug in Watch Your Back where a defeated enemy kept attacking.</dd></dl></li>
     </ul></section>
   `],
+  ['[data-giscus] h2', 'Questions and comments'],
+  ['[data-giscus] p', 'Leave a question about a unit or a Coding Dungeon problem. You sign in with GitHub, and posts are kept in this site repository’s Discussions.'],
   ['#kit + .muted', 'Templates I made after running into problems while making games. Copy them and use them as-is.'],
   ['.tool:nth-of-type(1) h2', 'A rule that stops giant classes'],
   ['.tool:nth-of-type(1) > p', 'Keeps one class from growing as it takes on many jobs. Paste this into your project’s <code>CLAUDE.md</code>, the rules file Claude Code reads every time it works. At first it had the AI ask at 300 and 400 lines, but the AI started splitting files just to hit the number, so on December 22 I switched to a data-based rule. <a href="#post">The case behind this rule</a>'],
