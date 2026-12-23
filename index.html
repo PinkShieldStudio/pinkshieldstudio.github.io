@@ -319,9 +319,9 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--m
   <section class="dungeon"><h2><a href="code-dungeon/">코딩 던전</a></h2><p>C#과 Unity 기초를 하루 10분씩 익히는 퀴즈 던전입니다.</p><a class="btn" href="code-dungeon/?unit=A1">A1부터 입장</a></section>
   <div class="units">
     <section class="unit"><h2>A. C# 기초</h2><ul>
-      <li><div class="u-head"><h3>값과 참조</h3><a class="more" href="code-dungeon/">코딩 던전에서 풀기</a></div><dl><dt>배우는 것</dt><dd>struct와 class가 대입될 때 어떻게 다르게 복사되는지, null이 무엇인지 배웁니다.</dd><dt>해 볼 것</dt><dd>체력을 struct와 class로 각각 만들고, 대입한 뒤 결과를 먼저 예측하고 확인합니다.</dd><dt>내 프로젝트에서</dt><dd>Unity에서 <code>transform.position.x = 5;</code>가 오류 나는 이유와 이어집니다.</dd></dl></li>
-      <li><div class="u-head"><h3>컬렉션과 반복</h3><a class="more" href="code-dungeon/">코딩 던전에서 풀기</a></div><dl><dt>배우는 것</dt><dd>배열, List, Dictionary의 차이와, 목록을 도는 중에 항목을 지우면 생기는 문제를 배웁니다.</dd><dt>해 볼 것</dt><dd>쓰러진 적을 목록에서 안전하게 빼는 관리자를 만듭니다.</dd><dt>내 프로젝트에서</dt><dd>구드니블의 마물 목록 관리와 이어집니다.</dd></dl></li>
-      <li><div class="u-head"><h3>Unity 실행 순서</h3><a class="more" href="code-dungeon/">코딩 던전에서 풀기</a></div><dl><dt>배우는 것</dt><dd>Awake, OnEnable, Start, Update, FixedUpdate, LateUpdate가 불리는 순서와, 코루틴과 오브젝트가 사라지는 시점을 배웁니다.</dd><dt>해 볼 것</dt><dd>순서를 로그로 찍어 표로 정리하고, 코루틴을 제때 멈춥니다.</dd><dt>내 프로젝트에서</dt><dd>「뒤통수를 조심해」에서 쓰러진 적이 계속 공격하던 버그와 이어집니다.</dd></dl></li>
+      <li id="study-A1"><div class="u-head"><h3>값과 참조</h3><a class="more" href="code-dungeon/">코딩 던전에서 풀기</a></div><dl><dt>배우는 것</dt><dd>struct와 class가 대입될 때 어떻게 다르게 복사되는지, null이 무엇인지 배웁니다.</dd><dt>해 볼 것</dt><dd>체력을 struct와 class로 각각 만들고, 대입한 뒤 결과를 먼저 예측하고 확인합니다.</dd><dt>내 프로젝트에서</dt><dd>Unity에서 <code>transform.position.x = 5;</code>가 오류 나는 이유와 이어집니다.</dd></dl></li>
+      <li id="study-A2"><div class="u-head"><h3>컬렉션과 반복</h3><a class="more" href="code-dungeon/">코딩 던전에서 풀기</a></div><dl><dt>배우는 것</dt><dd>배열, List, Dictionary의 차이와, 목록을 도는 중에 항목을 지우면 생기는 문제를 배웁니다.</dd><dt>해 볼 것</dt><dd>쓰러진 적을 목록에서 안전하게 빼는 관리자를 만듭니다.</dd><dt>내 프로젝트에서</dt><dd>구드니블의 마물 목록 관리와 이어집니다.</dd></dl></li>
+      <li id="study-A3"><div class="u-head"><h3>Unity 실행 순서</h3><a class="more" href="code-dungeon/">코딩 던전에서 풀기</a></div><dl><dt>배우는 것</dt><dd>Awake, OnEnable, Start, Update, FixedUpdate, LateUpdate가 불리는 순서와, 코루틴과 오브젝트가 사라지는 시점을 배웁니다.</dd><dt>해 볼 것</dt><dd>순서를 로그로 찍어 표로 정리하고, 코루틴을 제때 멈춥니다.</dd><dt>내 프로젝트에서</dt><dd>「뒤통수를 조심해」에서 쓰러진 적이 계속 공격하던 버그와 이어집니다.</dd></dl></li>
     </ul></section>
   </div>
 </div></section>
@@ -572,10 +572,13 @@ function route(first) {
   const h = location.hash.slice(1); if (h === 'main') return;
   const views = ['goodnible', 'club', 'post', 'study', ...(PLAY_BUILD_URL ? ['play'] : [])];
   if (h === 'play' && !PLAY_BUILD_URL) { console.info('[play] PLAY_BUILD_URL이 비어 있어 #play를 첫 화면으로 보냅니다'); history.replaceState(null, '', location.pathname + location.search); }
-  const id = h === 'club-kit' ? 'club' : views.includes(h) ? h : 'studio', menu = id === 'post' ? 'club' : id;
+  const studyUnit = /^study-[A-D]\d$/.test(h) ? h : null; // 코딩 던전 오답 노트의 「공부할 곳」 링크(#study-A1)는 Study 화면의 그 단원으로 갑니다
+  const id = h === 'club-kit' ? 'club' : studyUnit ? 'study' : views.includes(h) ? h : 'studio', menu = id === 'post' ? 'club' : id;
   $$('[data-view]').forEach(v => v.hidden = v.dataset.view !== id);
   $$('.bar nav a').forEach(a => a.getAttribute('href') === '#' + menu ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  if (h === 'club-kit') $('#kit').scrollIntoView({ behavior: 'instant' }); else if (first !== true) scrollTo({ top: 0, behavior: 'instant' });
+  if (h === 'club-kit') $('#kit').scrollIntoView({ behavior: 'instant' });
+  else if (studyUnit) { const unitItem = document.getElementById(studyUnit); if (unitItem) unitItem.scrollIntoView({ behavior: 'instant' }); else { scrollTo({ top: 0, behavior: 'instant' }); console.info(`[study] ${studyUnit} 단원이 아직 없어 Study 맨 위를 보여 줍니다`); } }
+  else if (first !== true) scrollTo({ top: 0, behavior: 'instant' });
 }
 $$('.copy').forEach(b => b.onclick = async () => { const pre = $('pre', b.closest('.tool'));
   try { await navigator.clipboard.writeText(pre.textContent); b.textContent = '복사했습니다'; } catch { getSelection().selectAllChildren(pre); b.textContent = 'Ctrl+C를 누르세요'; }
