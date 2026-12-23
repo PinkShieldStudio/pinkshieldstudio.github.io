@@ -12,14 +12,15 @@ const WrongNote = (() => {
   // 공부할 Study 단원. onSite: 사이트 Study 화면에 그 단원이 지금 있는지. 없으면 링크 대신 문제가 나온 던전 단원으로 보냅니다
   const STUDY_UNITS = {
     A1: { name: '값과 참조', onSite: true }, A2: { name: '컬렉션과 반복', onSite: true }, A3: { name: 'Unity 실행 순서', onSite: true },
-    B3: { name: '가설로 버그 잡기', onSite: true }, D3: { name: '코드 분석', onSite: false }
+    B3: { name: '가설로 버그 잡기', onSite: true }, D3: { name: '코드 분석', onSite: true }
   };
   // 개념(태그) → Study 단원. 새 단원을 열 때 줄만 더합니다
   const STUDY_LINKS = {
     '값 형식과 참조 형식': 'A1', 'Unity의 struct': 'A1', 'null': 'A1', '매개변수 전달': 'A1', '정수 나눗셈': 'A1',
     '배열과 List': 'A2', 'Dictionary': 'A2', '도는 중에 지우기': 'A2',
     'Awake와 Start': 'A3', '매 프레임 함수': 'A3', '코루틴': 'A3', '파괴 시점': 'A3',
-    '가설 세우기': 'B3', '증상 적기': 'B3', '재현 조건': 'B3', '가르는 실험': 'B3', '반씩 좁히기': 'B3'
+    '가설 세우기': 'B3', '증상 적기': 'B3', '재현 조건': 'B3', '가르는 실험': 'B3', '반씩 좁히기': 'B3',
+    '코드 읽기': 'D3', '리뷰 체크리스트': 'D3', '느린 코드': 'D3', 'EditMode 테스트': 'D3'
   };
   // 문제 형태 8개 → 능력 세 가지. 약한 능력은 함께 권할 단원으로 이어 줍니다
   const ABILITY_OF_KIND = { ox: 'concept', choice: 'concept', blank: 'concept', output: 'trace', order: 'trace', bug: 'judgment', hypo: 'judgment', design: 'judgment' };
@@ -55,13 +56,13 @@ const WrongNote = (() => {
     return STUDY_UNITS[unitId]?.onSite ? unitId : runUnit;
   }
 
-  // 약점 분석: 개념(무엇을) · 형태(어떤 문제에서) · 방식(어떻게 틀렸나)
   // 한글 끝 글자에 받침이 있으면 「이」, 없으면 「가」(예: 개념 알기가 · 코드 따라 읽기가)
   function subjectParticle(word) {
     const code = word.charCodeAt(word.length - 1) - 0xAC00;
     return code >= 0 && code <= 11171 && code % 28 !== 0 ? '이' : '가';
   }
 
+  // 약점 분석: 개념(무엇을) · 형태(어떤 문제에서) · 방식(어떻게 틀렸나)
   function analyze(entries, context) {
     const { tagStats = {}, questionById = {}, units = [], runs = [], runUnit } = context;
     const byTag = {};
