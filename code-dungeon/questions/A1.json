@@ -199,7 +199,7 @@
   ],
   "q": "스페이스를 누르면 높이를 바꾸려는 코드가 컴파일되지 않습니다. 문제가 있는 줄을 고르세요.",
   "code": "public class Jumper : MonoBehaviour {\n    [SerializeField] private float jumpHeight = 2f;\n    void Update() {\n        if (Input.GetKeyDown(KeyCode.Space)) {\n            Vector3 currentPosition = transform.position;\n            transform.position.y = jumpHeight;\n            Debug.Log(\"[Jumper] \" + currentPosition.y);\n        }\n    }\n}",
-  "answer": 5,
+  "answer": 6,
   "lineNote": "이 줄은 문법에 맞습니다. 컴파일러가 막는 줄은 따로 있습니다.",
   "reason": {
    "q": "그 줄이 왜 문제인가요?",
