@@ -56,6 +56,12 @@ const WrongNote = (() => {
   }
 
   // 약점 분석: 개념(무엇을) · 형태(어떤 문제에서) · 방식(어떻게 틀렸나)
+  // 한글 끝 글자에 받침이 있으면 「이」, 없으면 「가」(예: 개념 알기가 · 코드 따라 읽기가)
+  function subjectParticle(word) {
+    const code = word.charCodeAt(word.length - 1) - 0xAC00;
+    return code >= 0 && code <= 11171 && code % 28 !== 0 ? '이' : '가';
+  }
+
   function analyze(entries, context) {
     const { tagStats = {}, questionById = {}, units = [], runs = [], runUnit } = context;
     const byTag = {};
@@ -161,7 +167,7 @@ const WrongNote = (() => {
         story: story ? { project: story.project, month: monthText(story.date), problemNumber: problemNumberOf(item.storyQuestionId) } : null };
     });
     const abilityTips = note.analysis.weakAbilities.map(key => ABILITY[key]).filter(ability => ability.studyUnit && STUDY_UNITS[ability.studyUnit]?.onSite)
-      .map(ability => `${ability.name}이 약했습니다. ${STUDY_UNITS[ability.studyUnit].name} 단원을 함께 보세요.`);
+      .map(ability => `${ability.name}${subjectParticle(ability.name)} 약했습니다. ${STUDY_UNITS[ability.studyUnit].name} 단원을 함께 보세요.`);
     const nextUnit = context.units.find(item => item.id === note.analysis.nextUnit);
     const explainNumbers = problems.filter(problem => problem.result === 'wrong' || problem.result === 'half').map(problem => problem.number);
     const todo = [];
