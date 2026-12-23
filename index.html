@@ -316,7 +316,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--m
 <section data-view="study" hidden><div class="wrap page">
   <h1>PinkShield Study</h1>
   <p class="tagline"></p>
-  <p class="lede">AI가 쓴 코드를 제가 읽고 판단하려고 공부하는 곳입니다. 지금은 7개 단원을 코딩 던전에서 풀어 볼 수 있습니다.</p>
+  <p class="lede">AI가 쓴 코드를 제가 읽고 판단하려고 공부하는 곳입니다. 지금은 13개 단원을 코딩 던전에서 풀어 볼 수 있습니다.</p>
   <section class="dungeon"><h2><a href="code-dungeon/">코딩 던전</a></h2><p>C#과 Unity 기초를 하루 10분씩 익히는 퀴즈 던전입니다.</p><a class="btn" href="code-dungeon/?unit=A1">A1부터 입장</a></section>
   <div class="units">
     <section class="unit"><h2>A. C# 기초</h2><ul>
@@ -329,7 +329,15 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--m
       <li id="study-B2"><div class="u-head"><h3>상태로 생각하기</h3><a class="more" href="code-dungeon/?unit=B2">코딩 던전에서 풀기</a></div><dl><dt>배우는 것</dt><dd>enum과 switch로 상태 기계(한 번에 한 상태에만 있게 하는 구조)를 만들고, 상태 패턴을 배웁니다.</dd><dt>해 볼 것</dt><dd>적 AI를 대기, 추적, 공격, 쓰러짐 네 상태로 만들고, 쓰러짐 상태에서는 아무것도 하지 않게 합니다.</dd><dt>내 프로젝트에서</dt><dd>Unity 실행 순서 단원의 쓰러진 적 버그를 이번에는 상태 쪽에서 다시 봅니다.</dd></dl></li>
       <li id="study-B3"><div class="u-head"><h3>가설로 버그 잡기</h3><a class="more" href="code-dungeon/?unit=B3">코딩 던전에서 풀기</a></div><dl><dt>배우는 것</dt><dd>관찰, 가설, 검증 순서로 버그를 찾고, 의심 가는 구간을 반씩 나눠 좁히는 방법을 배웁니다.</dd><dt>해 볼 것</dt><dd>일부러 넣은 버그 3개를 「30분 넘게 걸린 버그 기록」 양식으로 찾습니다.</dd><dt>내 프로젝트에서</dt><dd>PinkShield Devlog 도구함에 있는 그 양식을 직접 써 봅니다.</dd></dl></li>
     </ul></section>
+    <section class="unit"><h2>C. 설계 기초</h2><ul>
+      <li id="study-C1"><div class="u-head"><h3>책임 나누기</h3><a class="more" href="code-dungeon/?unit=C1">코딩 던전에서 풀기</a></div><dl><dt>배우는 것</dt><dd>단일 책임 원칙(SRP, 클래스가 바뀌어야 할 이유는 하나), 응집도와 결합도, 거대 클래스를 배웁니다.</dd><dt>해 볼 것</dt><dd>400줄짜리 예제 클래스를 어떻게 나눌지 코드보다 먼저 그림으로 그립니다.</dd><dt>내 프로젝트에서</dt><dd>PinkShield Devlog의 CardRevealer 1,044줄 사례와 이어집니다.</dd></dl></li>
+      <li id="study-C2"><div class="u-head"><h3>이벤트와 의존 방향</h3><a class="more" href="code-dungeon/?unit=C2">코딩 던전에서 풀기</a></div><dl><dt>배우는 것</dt><dd>C#의 event와 Action, 옵저버 패턴(일이 생기면 알리고 관심 있는 쪽이 듣는 구조), 누가 누구를 알아야 하는지를 배웁니다.</dd><dt>해 볼 것</dt><dd>체력이 0이 되면 UI, 소리, 점수가 각자 반응하게 만듭니다. 체력 코드는 그 셋을 모르게 합니다.</dd><dt>내 프로젝트에서</dt><dd>구드니블의 협동 보너스 알림과 이어집니다.</dd></dl></li>
+      <li id="study-C3"><div class="u-head"><h3>인터페이스와 다형성</h3><a class="more" href="code-dungeon/?unit=C3">코딩 던전에서 풀기</a></div><dl><dt>배우는 것</dt><dd>interface와 전략 패턴(같은 일을 하는 방법을 갈아 끼우는 구조)을 배웁니다.</dd><dt>해 볼 것</dt><dd>진흙에 반응하는 방식을 마물마다 다르게 만듭니다.</dd><dt>내 프로젝트에서</dt><dd>구드니블에서 마물마다 진흙에 다르게 반응하는 규칙과 이어집니다.</dd></dl></li>
+      <li id="study-C4"><div class="u-head"><h3>데이터와 로직 나누기</h3><a class="more" href="code-dungeon/?unit=C4">코딩 던전에서 풀기</a></div><dl><dt>배우는 것</dt><dd>ScriptableObject(Unity에서 데이터를 담아 두는 에셋)와 표에서 값을 읽어 오는 방법을 배웁니다.</dd><dt>해 볼 것</dt><dd>무기 수치를 ScriptableObject로 옮겨, 코드를 고치지 않고 밸런스를 조정합니다.</dd><dt>내 프로젝트에서</dt><dd>구드니블의 궤짝과 날씨 수치와 이어집니다.</dd></dl></li>
+    </ul></section>
     <section class="unit"><h2>D. 버그를 내가 찾는 힘</h2><ul>
+      <li id="study-D1"><div class="u-head"><h3>플레이 테스트</h3><a class="more" href="code-dungeon/?unit=D1">코딩 던전에서 풀기</a></div><dl><dt>배우는 것</dt><dd>버그를 다시 일으키는 절차(재현 절차), 테스트 시나리오, 경계 상황(값이 0이거나 가장 클 때처럼 끝자락에서 생기는 일)을 배웁니다.</dd><dt>해 볼 것</dt><dd>AI가 만든 기능 하나에 「이렇게 하면 깨질 것」 같은 시나리오 5개를 쓰고 직접 플레이합니다.</dd><dt>내 프로젝트에서</dt><dd>구드니블 데모의 3일차 보스 장면과 이어집니다.</dd></dl></li>
+      <li id="study-D2"><div class="u-head"><h3>디버그 로그</h3><a class="more" href="code-dungeon/?unit=D2">코딩 던전에서 풀기</a></div><dl><dt>배우는 것</dt><dd>무엇을 찍을지, 조건이 맞을 때만 찍는 로그, 로그 단계(정보·경고·오류), 상태가 바뀔 때만 찍는 방법을 배웁니다.</dd><dt>해 볼 것</dt><dd>적 AI의 상태 변화 로그를 설계하고, 로그만 보고 버그 원인을 찾습니다.</dd><dt>내 프로젝트에서</dt><dd>튜토리얼이 끝없이 되풀이되던 버그와 이어집니다.</dd></dl></li>
       <li id="study-D3"><div class="u-head"><h3>코드 분석</h3><a class="more" href="code-dungeon/?unit=D3">코딩 던전에서 풀기</a></div><dl><dt>배우는 것</dt><dd>코드 읽기, 리뷰 체크리스트, 느려지는 코드를 알아보는 감각(반복 속 반복, 매 프레임 Find), EditMode 테스트(플레이하지 않고 돌리는 자동 테스트)를 배웁니다.</dd><dt>해 볼 것</dt><dd>AI가 짠 코드 하나를 체크리스트로 판정하고, 테스트 3개를 씁니다.</dd><dt>내 프로젝트에서</dt><dd>밤사이 AI가 올린 커밋 19개에서 찾은 사고 네 건과 이어집니다.</dd></dl></li>
     </ul></section>
   </div>

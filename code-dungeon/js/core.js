@@ -6,6 +6,12 @@ const UNITS = [
   { id: 'B1', part: 'B. 프로그래밍적 사고', name: '쪼개기', boss: '뭉친 덩어리' },
   { id: 'B2', part: 'B. 프로그래밍적 사고', name: '상태로 생각하기', boss: '멈추지 않는 기계' },
   { id: 'B3', part: 'B. 프로그래밍적 사고', name: '가설로 버그 잡기', boss: '말없는 오류' },
+  { id: 'C1', part: 'C. 설계 기초', name: '책임 나누기', boss: '천 줄 골렘' },
+  { id: 'C2', part: 'C. 설계 기초', name: '이벤트와 의존 방향', boss: '얽힌 실타래' },
+  { id: 'C3', part: 'C. 설계 기초', name: '인터페이스와 다형성', boss: '가면 쓴 마물' },
+  { id: 'C4', part: 'C. 설계 기초', name: '데이터와 로직 나누기', boss: '숫자 새긴 석상' },
+  { id: 'D1', part: 'D. 버그를 내가 찾는 힘', name: '플레이 테스트', boss: '끝자락 파수꾼' },
+  { id: 'D2', part: 'D. 버그를 내가 찾는 힘', name: '디버그 로그', boss: '침묵하는 콘솔' },
   { id: 'D3', part: 'D. 버그를 내가 찾는 힘', name: '코드 분석', boss: '느려지는 거인' }
 ];
 const TIER = { review: '다시 나타난 몹 · 오답 복습', mob: '일반 몹 · 개념', elite: '정예 · 코드 추적', boss: '보스 · 사고' };

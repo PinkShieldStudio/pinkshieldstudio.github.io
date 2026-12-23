@@ -12,7 +12,7 @@ const WrongNote = (() => {
   // 공부할 Study 단원. onSite: 사이트 Study 화면에 그 단원이 지금 있는지. 없으면 링크 대신 문제가 나온 던전 단원으로 보냅니다
   const STUDY_UNITS = {
     A1: { name: '값과 참조', onSite: true }, A2: { name: '컬렉션과 반복', onSite: true }, A3: { name: 'Unity 실행 순서', onSite: true },
-    B1: { name: '쪼개기', onSite: true }, B2: { name: '상태로 생각하기', onSite: true }, B3: { name: '가설로 버그 잡기', onSite: true }, D3: { name: '코드 분석', onSite: true }
+    B1: { name: '쪼개기', onSite: true }, B2: { name: '상태로 생각하기', onSite: true }, B3: { name: '가설로 버그 잡기', onSite: true }, C1: { name: '책임 나누기', onSite: true }, C2: { name: '이벤트와 의존 방향', onSite: true }, C3: { name: '인터페이스와 다형성', onSite: true }, C4: { name: '데이터와 로직 나누기', onSite: true }, D1: { name: '플레이 테스트', onSite: true }, D2: { name: '디버그 로그', onSite: true }, D3: { name: '코드 분석', onSite: true }
   };
   // 개념(태그) → Study 단원. 새 단원을 열 때 줄만 더합니다
   const STUDY_LINKS = {
@@ -22,6 +22,12 @@ const WrongNote = (() => {
     '가설 세우기': 'B3', '증상 적기': 'B3', '재현 조건': 'B3', '가르는 실험': 'B3', '반씩 좁히기': 'B3',
     '문제 나누기': 'B1', '패턴 찾기': 'B1', '핵심만 남기기': 'B1', '순서 세우기': 'B1', '의사코드': 'B1',
     'enum 상태': 'B2', 'switch 분기': 'B2', '상태 전환': 'B2', '상태 가드': 'B2', '상태 패턴': 'B2',
+    '단일 책임': 'C1', '응집도': 'C1', '결합도': 'C1', '거대 클래스': 'C1',
+    'event와 Action': 'C2', '옵저버 패턴': 'C2', '의존 방향': 'C2', '구독 해제': 'C2',
+    'interface': 'C3', '다형성': 'C3', '전략 패턴': 'C3', '추상 클래스': 'C3',
+    'ScriptableObject': 'C4', '표 데이터': 'C4', '하드코딩': 'C4', '데이터 검증': 'C4',
+    '재현 절차': 'D1', '테스트 시나리오': 'D1', '경계 상황': 'D1', '확인 목록': 'D1',
+    '무엇을 찍을지': 'D2', '조건 로그': 'D2', '로그 단계': 'D2', '상태 변화 로그': 'D2',
     '코드 읽기': 'D3', '리뷰 체크리스트': 'D3', '느린 코드': 'D3', 'EditMode 테스트': 'D3'
   };
   // 문제 형태 8개 → 능력 세 가지. 약한 능력은 함께 권할 단원으로 이어 줍니다
