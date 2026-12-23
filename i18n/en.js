@@ -58,7 +58,7 @@ const TEXT = [
       <dt>Then doesn’t your skill as a developer stop growing?</dt><dd>To judge AI’s code, I have to understand it. So I study programming basics and computational thinking on my own. You can try what I’ve studied in the <a href="code-dungeon/">Coding Dungeon</a> on PinkShield Study.</dd>
     </dl>`],
   ['#kit', 'Toolkit'],
-  ['[data-view=study] .lede', 'This is where I study so I can read and judge the code AI writes. Right now you can play three C# basics units in the Coding Dungeon.'],
+  ['[data-view=study] .lede', 'This is where I study so I can read and judge the code AI writes. Right now you can play three C# basics units and one bug-hunting unit in the Coding Dungeon.'],
   ['[data-view=study] .dungeon', '<h2><a href="code-dungeon/">Coding Dungeon</a></h2><p>A quiz dungeon for learning C# and Unity basics, 10 minutes a day. It is in Korean only for now.</p><a class="btn" href="code-dungeon/?unit=A1">Start from A1</a>'],
   ['[data-view=study] .units', `
     <section class="unit"><h2>A. C# basics</h2><ul>
@@ -66,6 +66,9 @@ const TEXT = [
       <li id="study-A2"><div class="u-head"><h3>Collections and loops</h3><a class="more" href="code-dungeon/">Play in the Coding Dungeon</a></div><dl><dt>What I learn</dt><dd>I learn how arrays, List, and Dictionary differ, and what goes wrong when an item is removed from a list in the middle of a loop over it.</dd><dt>What I try</dt><dd>I build a manager that safely removes defeated enemies from a list.</dd><dt>In my projects</dt><dd>This connects to managing the list of monsters in Goodnevil.</dd></dl></li>
       <li id="study-A3"><div class="u-head"><h3>Unity execution order</h3><a class="more" href="code-dungeon/">Play in the Coding Dungeon</a></div><dl><dt>What I learn</dt><dd>I learn the order in which Awake, OnEnable, Start, Update, FixedUpdate, and LateUpdate are called, and when coroutines and objects go away.</dd><dt>What I try</dt><dd>I log the order, put it in a table, and stop a coroutine at the right time.</dd><dt>In my projects</dt><dd>This connects to the bug in Watch Your Back where a defeated enemy kept attacking.</dd></dl></li>
     </ul></section>
+    <section class="unit"><h2>B. Computational thinking</h2><ul>
+      <li id="study-B3"><div class="u-head"><h3>Hunting bugs with hypotheses</h3><a class="more" href="code-dungeon/?unit=B3">Play in the Coding Dungeon</a></div><dl><dt>What I learn</dt><dd>I learn to find bugs in order (observe, hypothesize, verify) and to narrow down a suspect section by cutting it in half.</dd><dt>What I try</dt><dd>I find three bugs planted on purpose, using the “Log for bugs that took over 30 minutes” template.</dd><dt>In my projects</dt><dd>I use that template from the PinkShield Devlog toolkit myself.</dd></dl></li>
+    
   `],
   ['[data-giscus] h2', 'Questions and comments'],
   ['[data-giscus] p', 'Leave a question about a unit or a Coding Dungeon problem. You sign in with GitHub, and posts are kept in this site repository’s Discussions.'],

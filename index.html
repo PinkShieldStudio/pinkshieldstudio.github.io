@@ -316,13 +316,16 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--m
 <section data-view="study" hidden><div class="wrap page">
   <h1>PinkShield Study</h1>
   <p class="tagline"></p>
-  <p class="lede">AI가 쓴 코드를 제가 읽고 판단하려고 공부하는 곳입니다. 지금은 C# 기초 세 단원을 코딩 던전에서 풀어 볼 수 있습니다.</p>
+  <p class="lede">AI가 쓴 코드를 제가 읽고 판단하려고 공부하는 곳입니다. 지금은 C# 기초 세 단원과 버그 잡기 한 단원을 코딩 던전에서 풀어 볼 수 있습니다.</p>
   <section class="dungeon"><h2><a href="code-dungeon/">코딩 던전</a></h2><p>C#과 Unity 기초를 하루 10분씩 익히는 퀴즈 던전입니다.</p><a class="btn" href="code-dungeon/?unit=A1">A1부터 입장</a></section>
   <div class="units">
     <section class="unit"><h2>A. C# 기초</h2><ul>
       <li id="study-A1"><div class="u-head"><h3>값과 참조</h3><a class="more" href="code-dungeon/">코딩 던전에서 풀기</a></div><dl><dt>배우는 것</dt><dd>struct와 class가 대입될 때 어떻게 다르게 복사되는지, null이 무엇인지 배웁니다.</dd><dt>해 볼 것</dt><dd>체력을 struct와 class로 각각 만들고, 대입한 뒤 결과를 먼저 예측하고 확인합니다.</dd><dt>내 프로젝트에서</dt><dd>Unity에서 <code>transform.position.x = 5;</code>가 오류 나는 이유와 이어집니다.</dd></dl></li>
       <li id="study-A2"><div class="u-head"><h3>컬렉션과 반복</h3><a class="more" href="code-dungeon/">코딩 던전에서 풀기</a></div><dl><dt>배우는 것</dt><dd>배열, List, Dictionary의 차이와, 목록을 도는 중에 항목을 지우면 생기는 문제를 배웁니다.</dd><dt>해 볼 것</dt><dd>쓰러진 적을 목록에서 안전하게 빼는 관리자를 만듭니다.</dd><dt>내 프로젝트에서</dt><dd>구드니블의 마물 목록 관리와 이어집니다.</dd></dl></li>
       <li id="study-A3"><div class="u-head"><h3>Unity 실행 순서</h3><a class="more" href="code-dungeon/">코딩 던전에서 풀기</a></div><dl><dt>배우는 것</dt><dd>Awake, OnEnable, Start, Update, FixedUpdate, LateUpdate가 불리는 순서와, 코루틴과 오브젝트가 사라지는 시점을 배웁니다.</dd><dt>해 볼 것</dt><dd>순서를 로그로 찍어 표로 정리하고, 코루틴을 제때 멈춥니다.</dd><dt>내 프로젝트에서</dt><dd>「뒤통수를 조심해」에서 쓰러진 적이 계속 공격하던 버그와 이어집니다.</dd></dl></li>
+    </ul></section>
+    <section class="unit"><h2>B. 프로그래밍적 사고</h2><ul>
+      <li id="study-B3"><div class="u-head"><h3>가설로 버그 잡기</h3><a class="more" href="code-dungeon/?unit=B3">코딩 던전에서 풀기</a></div><dl><dt>배우는 것</dt><dd>관찰, 가설, 검증 순서로 버그를 찾고, 의심 가는 구간을 반씩 나눠 좁히는 방법을 배웁니다.</dd><dt>해 볼 것</dt><dd>일부러 넣은 버그 3개를 「30분 넘게 걸린 버그 기록」 양식으로 찾습니다.</dd><dt>내 프로젝트에서</dt><dd>PinkShield Devlog 도구함에 있는 그 양식을 직접 써 봅니다.</dd></dl></li>
     </ul></section>
   </div>
   <!-- 질문 · 댓글(giscus): 스크립트 맨 위 GISCUS의 repoId · categoryId가 비어 있으면 이 칸은 숨습니다(2026-12-23 결정: 자리만 먼저) -->
