@@ -74,18 +74,24 @@ function shuffledCards(items) {
   while (cards.join('|') === items.join('|')) cards = shuffle(items);
   return cards;
 }
+// 문제에 숫자 변형 값을 넣은 사본(보기 순서는 기본 그대로). 오답 노트가 그 판에 본 숫자로 문제를 다시 쓸 때도 씁니다
+function questionWithNumbers(baseQuestion, numberMap, codeScope) {
+  if (!numberMap || !baseQuestion.choices) return baseQuestion;
+  if (codeScope === undefined) codeScope = NUMBER_VARIANTS[baseQuestion.id]?.().codeScope; // 코드에서 숫자를 바꾸는 범위는 문제마다 같습니다
+  return { ...baseQuestion,
+    code: codeScope ? baseQuestion.code.replace(codeScope, codePart => replaceNumbers(codePart, numberMap)) : replaceNumbers(baseQuestion.code, numberMap),
+    choices: baseQuestion.choices.map(choice => replaceNumbers(choice, numberMap)),
+    notes: baseQuestion.notes && baseQuestion.notes.map(note => replaceNumbers(note, numberMap)),
+    explain: baseQuestion.explain && replaceNumbers(baseQuestion.explain, numberMap),
+    numberMap };
+}
 // 이번 판에 나올 문제 사본을 만듭니다(Q는 바꾸지 않습니다)
 function makeRunQuestion(baseQuestion) {
   let question = { ...baseQuestion };
   const numberVariant = NUMBER_VARIANTS[question.id];
   if (numberVariant && question.choices) {
     const { numberMap, codeScope } = numberVariant();
-    const changed = { ...question,
-      code: codeScope ? question.code.replace(codeScope, codePart => replaceNumbers(codePart, numberMap)) : replaceNumbers(question.code, numberMap),
-      choices: question.choices.map(choice => replaceNumbers(choice, numberMap)),
-      notes: question.notes && question.notes.map(note => replaceNumbers(note, numberMap)),
-      explain: question.explain && replaceNumbers(question.explain, numberMap),
-      numberMap };
+    const changed = questionWithNumbers(question, numberMap, codeScope || null);
     if (new Set(changed.choices).size === changed.choices.length) question = changed; // 보기가 겹치면 이번 판은 기본값으로 둡니다
   }
   if (question.kind === 'order') question.cards = shuffledCards(question.items);

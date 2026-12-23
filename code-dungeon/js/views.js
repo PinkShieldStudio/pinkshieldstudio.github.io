@@ -126,12 +126,13 @@ function resultView() {
     <p class="sub">${u.id} ${esc(u.name)} · ${run.log.length}/${run.total}층까지 · 정답 ${right}${half ? ` · 절반 ${half}` : ''}${sos ? ` · SOS ${sos}` : ''}</p>
     <div class="bars">${Object.entries(run.per).map(([t, p]) => `<div class="bar"><span>${esc(t)}</span><span class="track"><i style="width:${Math.round(p.got / p.all * 100)}%"></i></span><b>${starStr(run.stars[t])}</b></div>`).join('')}</div>
     ${wrong.length ? `<p class="sub" style="margin-top:18px">틀린 ${wrong.length}문제는 오답 상자에 넣었습니다. 내일부터 다시 나타납니다.</p>` : '<p class="sub" style="margin-top:18px">틀린 문제가 없습니다.</p>'}
-    <div class="row"><button class="btn" data-start="${run.unit}">${run.dead ? '처음부터 다시' : '한 판 더'}</button><button class="btn ghost" data-home>단원 고르기</button></div></div>`;
+    <div class="row"><button class="btn" data-start="${run.unit}">${run.dead ? '처음부터 다시' : '한 판 더'}</button>${run.note ? `<button class="btn ghost" data-noteopen="${esc(run.note.id)}">오답 노트 다시 보기</button>` : ''}<button class="btn ghost" data-home>단원 고르기</button></div></div>`;
 }
 function boxView() {
   const items = Object.entries(save.box).filter(([id]) => Q[id]).sort((a, b) => a[1].due < b[1].due ? -1 : 1);
   return `<div class="card"><h2 style="font:700 24px/1.2 var(--pix)">오답 상자</h2>
     <p class="sub" style="color:var(--muted);margin-top:8px">틀린 문제는 1일 뒤 다시 나타나고, 맞히면 3일, 7일 뒤로 밀려납니다. 세 번 이어서 맞히면 졸업합니다.</p>
+    ${WrongNote.pastNotesHtml(save.notes)}
     ${items.length ? `<ul class="list">${items.map(([id, b]) => `<li><div><div class="t">${esc(Q[id].q)}</div><div class="m">${esc(Q[id].unit)} · ${KIND[Q[id].kind]} · 틀린 횟수 ${b.miss || 1}</div></div><div class="r">${b.due <= today() ? '<b style="color:var(--pink)">오늘</b>' : esc(b.due)}<br>연속 ${b.streak}/3</div></li>`).join('')}</ul>` : '<p style="margin-top:16px">오답 상자가 비어 있습니다.</p>'}</div>`;
 }
 function listView() {
