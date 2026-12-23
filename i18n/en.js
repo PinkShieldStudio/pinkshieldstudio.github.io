@@ -58,7 +58,7 @@ const TEXT = [
       <dt>Then doesn’t your skill as a developer stop growing?</dt><dd>To judge AI’s code, I have to understand it. So I study programming basics and computational thinking on my own. You can try what I’ve studied in the <a href="code-dungeon/">Coding Dungeon</a> on PinkShield Study.</dd>
     </dl>`],
   ['#kit', 'Toolkit'],
-  ['[data-view=study] .lede', 'This is where I study so I can read and judge the code AI writes. Right now you can play 6 units in the Coding Dungeon.'],
+  ['[data-view=study] .lede', 'This is where I study so I can read and judge the code AI writes. Right now you can play 7 units in the Coding Dungeon.'],
   ['[data-view=study] .dungeon', '<h2><a href="code-dungeon/">Coding Dungeon</a></h2><p>A quiz dungeon for learning C# and Unity basics, 10 minutes a day. It is in Korean only for now.</p><a class="btn" href="code-dungeon/?unit=A1">Start from A1</a>'],
   ['[data-view=study] .units', `
     <section class="unit"><h2>A. C# basics</h2><ul>
@@ -68,6 +68,7 @@ const TEXT = [
     </ul></section>
     <section class="unit"><h2>B. Computational thinking</h2><ul>
       <li id="study-B1"><div class="u-head"><h3>Breaking problems down</h3><a class="more" href="code-dungeon/?unit=B1">Play in the Coding Dungeon</a></div><dl><dt>What I learn</dt><dd>I learn to break a big problem into small ones, find similar shapes, keep only the core, and put the steps in order. These four are called computational thinking.</dd><dt>What I try</dt><dd>Before writing code, I write one feature as 10 lines of pseudocode (plain-language steps written in order, like code).</dd><dt>In my projects</dt><dd>This connects to redesigning the chest flow in Goodnevil.</dd></dl></li>
+      <li id="study-B2"><div class="u-head"><h3>Thinking in states</h3><a class="more" href="code-dungeon/?unit=B2">Play in the Coding Dungeon</a></div><dl><dt>What I learn</dt><dd>I build a state machine (a structure that is in only one state at a time) with enum and switch, and I learn the State pattern.</dd><dt>What I try</dt><dd>I build an enemy AI with four states: idle, chase, attack, and defeated. In the defeated state, it does nothing.</dd><dt>In my projects</dt><dd>I look at the defeated-enemy bug from the Unity execution order unit again, this time from the state side.</dd></dl></li>
       <li id="study-B3"><div class="u-head"><h3>Hunting bugs with hypotheses</h3><a class="more" href="code-dungeon/?unit=B3">Play in the Coding Dungeon</a></div><dl><dt>What I learn</dt><dd>I learn to find bugs in order (observe, hypothesize, verify) and to narrow down a suspect section by cutting it in half.</dd><dt>What I try</dt><dd>I find three bugs planted on purpose, using the “Log for bugs that took over 30 minutes” template.</dd><dt>In my projects</dt><dd>I use that template from the PinkShield Devlog toolkit myself.</dd></dl></li>
     </ul></section>
     <section class="unit"><h2>D. Finding bugs myself</h2><ul>

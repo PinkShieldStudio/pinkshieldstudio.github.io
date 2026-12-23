@@ -4,6 +4,7 @@ const UNITS = [
   { id: 'A2', part: 'A. C# 기초', name: '컬렉션과 반복', boss: '목록을 갉는 벌레' },
   { id: 'A3', part: 'A. C# 기초', name: 'Unity 실행 순서', boss: '늦게 쓰러지는 기사' },
   { id: 'B1', part: 'B. 프로그래밍적 사고', name: '쪼개기', boss: '뭉친 덩어리' },
+  { id: 'B2', part: 'B. 프로그래밍적 사고', name: '상태로 생각하기', boss: '멈추지 않는 기계' },
   { id: 'B3', part: 'B. 프로그래밍적 사고', name: '가설로 버그 잡기', boss: '말없는 오류' },
   { id: 'D3', part: 'D. 버그를 내가 찾는 힘', name: '코드 분석', boss: '느려지는 거인' }
 ];
